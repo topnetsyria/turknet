@@ -17,6 +17,20 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - name: Create Windows icon from website logo
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $source = Join-Path $env:GITHUB_WORKSPACE "assets/turknet-favicon.png"
+          $image = [System.Drawing.Image]::FromFile($source)
+          $bitmap = New-Object System.Drawing.Bitmap(256, 256)
+          $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+          $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+          $graphics.DrawImage($image, 0, 0, 256, 256)
+          $handle = $bitmap.GetHicon()
+          $icon = [System.Drawing.Icon]::FromHandle($handle)
+          $stream = [System.IO.File]::Create("TurkNetLive.ico")
+          try { $icon.Save($stream) } finally { $stream.Dispose(); $graphics.Dispose(); $bitmap.Dispose(); $image.Dispose() }
       - name: Publish portable Windows app
         shell: pwsh
         run: dotnet publish TurkNetLive.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
