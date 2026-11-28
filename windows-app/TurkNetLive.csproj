@@ -8,6 +8,7 @@
     <AssemblyName>TurkNetLive</AssemblyName>
     <Version>1.0.0</Version>
     <ApplicationTitle>TurkNet Live</ApplicationTitle>
+    <ApplicationIcon>TurkNetLive.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
