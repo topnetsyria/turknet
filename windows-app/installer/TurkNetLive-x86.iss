@@ -13,7 +13,6 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 ArchitecturesAllowed=x86compatible
-ArchitecturesInstallIn64BitMode=
 PrivilegesRequired=lowest
 [Files]
 Source: "..\publish-x86\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
