@@ -43,6 +43,23 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\TurkNetLive.iss'
+      - name: Publish 32-bit portable Windows app
+        shell: pwsh
+        run: dotnet publish TurkNetLive.csproj -c Release -r win-x86 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish-x86
+      - name: Package 32-bit portable
+        shell: pwsh
+        run: Compress-Archive -Path publish-x86\* -DestinationPath TurkNetLive-Portable-1.0.0-win-x86.zip
+      - name: Build 32-bit installer
+        shell: pwsh
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\TurkNetLive-x86.iss'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TurkNetLive-Windows-Portable-x86
+          path: windows-app/TurkNetLive-Portable-1.0.0-win-x86.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TurkNetLive-Windows-Installer-x86
+          path: windows-app/dist/TurkNetLive-Setup-1.0.0-win-x86.exe
       - uses: actions/upload-artifact@v4
         with:
           name: TurkNetLive-Windows-Portable
