@@ -89,7 +89,11 @@
   height: 26px;
   margin-inline-end: 0;
 }
-</style><script src="/downloads/open-apk-in-browser.js" defer></script><script src="/site-quicknav.js?v=20261126c" defer></script><style id="wa-profile-refinement">
+</style><script src="/downloads/open-apk-in-browser.js" defer></script><script src="/site-quicknav.js?v=20261126c" defer></script><style id="support-whatsapp-icon-fix">
+/* Prevent generic .visual-card img rules from enlarging the inline WhatsApp icon. */
+.visual-card a.btn[data-whatsapp-placement="support"]{display:inline-flex;align-items:center;justify-content:center;gap:7px;vertical-align:middle;max-width:100%;font-size:.92rem;line-height:1.4}
+.visual-card a.btn[data-whatsapp-placement="support"] img.platform-icon{display:inline-block!important;width:20px!important;height:20px!important;min-width:20px;max-width:20px;min-height:20px;max-height:20px;aspect-ratio:1;object-fit:contain;flex:0 0 20px;border-radius:0;box-shadow:none}
+</style><style id="wa-profile-refinement">
 #whatsapp-tiktok.wa-profile{max-width:620px;padding-bottom:12px;background:#f7faf9}
 #whatsapp-tiktok .wa-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#09233b}
 #whatsapp-tiktok .wa-avatar{display:block;width:64px;height:64px;margin:5px auto 2px;border:3px solid #fff;border-radius:50%;object-fit:cover;box-shadow:0 2px 9px #0002}
