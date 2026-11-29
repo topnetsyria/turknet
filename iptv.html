@@ -67,6 +67,14 @@
     .shamna-feature .shamna-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.35rem,2vw,1rem);padding:.4rem clamp(.4rem,2vw,1rem);aspect-ratio:auto;max-height:none;height:clamp(100px,27vw,172px);background:linear-gradient(115deg,#e2f5fd,#e8def5 52%,#fff1df)}
     .apps .shamna-feature h2{font-size:clamp(1rem,3.4vw,1.25rem)}
     @media(prefers-reduced-motion:no-preference){.apps li{transition:box-shadow .18s,transform .18s}.apps li:hover{transform:translateY(-2px);box-shadow:0 8px 18px #123c4c15}}
+    .iptv-offer{position:relative;overflow:hidden;margin:1rem 0 .85rem;padding:1.05rem 1rem;border:1px solid #b8e7d9;border-radius:18px;background:linear-gradient(120deg,#effdf7,#eaf7ff 65%,#f5efff);box-shadow:0 6px 20px #103f5014;text-align:center}
+    .iptv-offer h2{margin:0 0 .35rem;color:#075744;font-size:clamp(1.15rem,3.8vw,1.55rem);line-height:1.5}
+    .iptv-offer p{margin:.35rem auto;color:#264b56;max-width:43rem;font-size:clamp(.87rem,2.8vw,1rem)}
+    .iptv-offer .offer-trial{display:inline-block;margin:.45rem 0;padding:.25rem .7rem;border-radius:99px;background:#fff;color:#07664f;font-weight:700;border:1px solid #b5decf}
+    .iptv-offer .offer-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:45px;margin:.55rem auto .25rem;padding:.65rem 1.2rem;border-radius:12px;background:#087c5b;color:white;font-weight:700;text-decoration:none;box-shadow:0 4px 12px #087c5b24}
+    .iptv-offer .offer-whatsapp:hover{background:#056347}
+    .iptv-offer .offer-whatsapp img{width:21px;height:21px;object-fit:contain;flex:none}
+    .iptv-offer .offer-note{font-size:.76rem;color:#55727b;margin:.35rem 0 0}
     a:focus-visible{outline:3px solid #d48e12;outline-offset:3px}
   </style>
 <script src="/site-quicknav.js?v=20261126c" defer></script></head>
@@ -76,6 +84,14 @@
     <div class="hero"><div class="wrap"><h1>تطبيقات IPTV للأندرويد</h1><p>اختر التطبيق واضغط «تحميل APK». بعض التطبيقات تحتاج اشتراكًا لدى مزوّدها.</p></div></div>
     <div class="wrap">
       <p>ملفات التنزيل يقدّمها مصدر خارجي. التطبيقات مستقلة عن شركة TurkNet.</p>
+      <aside class="iptv-offer" aria-label="الاشتراكات السنوية والتجربة">
+        <h2>📺 اشتراكات IPTV السنوية بأسعار مميزة</h2>
+        <p>نوفر اشتراكات سنوية لمختلف خدمات IPTV. استفسر عن الباقات والأسعار المناسبة لك.</p>
+        <div class="offer-trial">🎁 اطلب كوداً تجريبياً لمدة 24 ساعة</div>
+        <p>تواصل معنا لمعرفة تفاصيل التجربة والتوفر قبل الاشتراك.</p>
+        <a class="offer-whatsapp" href="https://wa.me/905524319544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA%20IPTV%20%D9%88%D8%B7%D9%84%D8%A8%20%D9%83%D9%88%D8%AF%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%85%D8%AF%D8%A9%2024%20%D8%B3%D8%A7%D8%B9%D8%A9" target="_blank" rel="noopener noreferrer"><img src="/assets/platforms/whatsapp.png" width="21" height="21" alt="" decoding="async">تواصل معنا عبر واتساب</a>
+        <p class="offer-note">خدمة مستقلة وغير تابعة لشركة TurkNet الرسمية.</p>
+      </aside>
       <ul class="apps" aria-label="تطبيقات IPTV">
         <li class="shamna-feature">
           <div class="app-top shamna-gallery">
