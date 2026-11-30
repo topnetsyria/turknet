@@ -41,3 +41,9 @@ html[data-tn-theme="dark"] :is(#tn-search,#tn-more){--tn-panel:#2d2638;--tn-pane
 @media(min-width:769px){#tn-more[open]{margin-inline: auto 18px;margin-block:auto}}
 @media(max-width:768px){#tn-more[open],#tn-search[open]{width:min(92vw,480px)!important}}
 html[data-tn-app="android"] #tn-more[open],html[data-tn-app="android"] #tn-search[open]{width:min(94vw,480px)!important;border-radius:14px!important}
+
+/* Soft translucent surfaces with readable contrast in both themes. */
+#tn-more,#tn-search{--tn-panel:rgba(231,224,239,.97);--tn-panel-ink:#392d46;--tn-panel-soft:#dcd2e7}
+html[data-tn-theme="dark"] :is(#tn-more,#tn-search){--tn-panel:rgba(45,38,56,.98);--tn-panel-ink:#f1ebf7}
+html[data-tn-theme="dark"] #tn-search{background:var(--tn-panel)!important;color:var(--tn-panel-ink)!important}
+#tn-more button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}
