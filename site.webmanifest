@@ -14,5 +14,19 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "الأسعار",
+      "url": "/tariffs.html"
+    },
+    {
+      "name": "التطبيقات",
+      "url": "/iptv.html"
+    },
+    {
+      "name": "الدعم",
+      "url": "/support.html"
+    }
   ]
 }
