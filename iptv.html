@@ -98,7 +98,7 @@
         <p class="offer-note">خدمة مستقلة وغير تابعة لشركة TurkNet الرسمية.</p>
       </aside>
       <p>ملفات التنزيل يقدّمها مصدر خارجي. التطبيقات مستقلة عن شركة TurkNet.</p>
-      <ul class="apps" aria-label="تطبيقات IPTV">
+      <details style="margin:16px 0;padding:12px;border:1px solid #927ba866;border-radius:12px"><summary>حاسبة انتهاء الاشتراك</summary><p>حساب تقريبي بالتقويم، وليس تأكيداً من مزود الاشتراك.</p><label>تاريخ البداية <input id="tn-start" type="date"></label> <label>المدة <select id="tn-months"><option value="1">شهر</option><option value="3">3 أشهر</option><option value="6">6 أشهر</option><option value="12">سنة</option></select></label><p id="tn-expiry" role="status"></p><script>(()=>{const a=document.getElementById('tn-start'),b=document.getElementById('tn-months'),o=document.getElementById('tn-expiry');const calc=()=>{if(!a.value){o.textContent='اختر تاريخ البداية';return}const [y,m,d]=a.value.split('-').map(Number);const end=new Date(y,m-1+Number(b.value),1);const last=new Date(end.getFullYear(),end.getMonth()+1,0).getDate();end.setDate(Math.min(d,last));o.textContent='موعد التجديد التقريبي: '+end.toLocaleDateString('ar',{calendar:'gregory',year:'numeric',month:'long',day:'numeric'})};a.onchange=b.onchange=calc;calc()})();</script></details><ul class="apps" aria-label="تطبيقات IPTV">
         <li class="shamna-feature">
           <div class="app-top shamna-gallery">
             <img class="app-image" src="/assets/iptv/sham-gold.webp" width="112" height="112" alt="" decoding="async">
