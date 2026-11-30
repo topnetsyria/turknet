@@ -6,12 +6,12 @@ const catalog=[["الرئيسية","/","انترنت الإنترنت تورك �
 const norm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
 const mount=()=>{
 if(document.getElementById('tn-tools'))return;
-const bar=document.createElement('div');bar.id='tn-tools';bar.setAttribute('role','group');bar.setAttribute('aria-label','أدوات عرض الموقع');
-const make=(label,icon)=>{const b=document.createElement('button');b.type='button';b.innerHTML=icon+'<span></span>';b.querySelector('span').textContent=label;bar.append(b);return b};
+const bar=document.createElement('div');bar.id='tn-tools';bar.style.padding='4px 10px';bar.setAttribute('role','group');bar.setAttribute('aria-label','أدوات عرض الموقع');
+const make=(label,icon)=>{const b=document.createElement('button');b.type='button';b.innerHTML=icon;b.setAttribute('aria-label',label);b.title=label;b.style.cssText='width:44px;height:44px;min-height:44px;padding:0;justify-content:center;flex:none';b.querySelector('svg').style.cssText='width:22px;height:22px';bar.append(b);return b};
 const moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>';
 const sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>';
 const toggle=make('الوضع الليلي',moon);
-const refresh=()=>{const dark=theme==='dark';toggle.innerHTML=(dark?sun:moon)+'<span>'+(dark?'الوضع الفاتح':'الوضع الليلي')+'</span>';toggle.setAttribute('aria-pressed',String(dark))};refresh();
+const refresh=()=>{const dark=theme==='dark';toggle.innerHTML=dark?sun:moon;toggle.querySelector('svg').style.cssText='width:22px;height:22px';toggle.title=dark?'الوضع الفاتح':'الوضع الليلي';toggle.setAttribute('aria-label',toggle.title);toggle.setAttribute('aria-pressed',String(dark))};refresh();
 toggle.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';root.dataset.tnTheme=theme;try{localStorage.setItem(key,theme)}catch(e){}refresh()});
 const search=make('بحث في الموقع','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>');
 const target=document.querySelector('header')||document.querySelector('main')||document.body.firstElementChild;
