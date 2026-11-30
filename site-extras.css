@@ -208,3 +208,5 @@ html[data-tn-theme="dark"] .tn-image-viewer{background:#362b45;color:#f2e9fa;bor
 @media print{.tn-image-viewer{display:none!important}.tn-image-zoom{display:inline-flex!important}}
 
 .tn-zoomable{cursor:zoom-in}.tn-zoomable:focus-visible{outline:2px solid #a481ce;outline-offset:3px}
+
+.tn-util-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;flex:none}.tn-util-icon svg{display:block;pointer-events:none}
