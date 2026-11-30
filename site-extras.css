@@ -178,3 +178,18 @@ html[data-tn-theme="dark"] .tn-util-tag{background:#254b3a;color:#d9f8e6}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.tn-util-btn:hover{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.tn-util-btn{transition:none}}
 @media print{.tn-util-row,.tn-util-panel,#tn-site-quicknav,#tn-tools,#tn-more,#tn-search,.tn-util-offline,.bottom-ad-stack,.ad-inline-stack,.btn,.hero-whatsapp,.contact-whatsapp,iframe,button,nav{display:none!important}body,main,.card{background:#fff!important;color:#111!important;box-shadow:none!important}main :is(h1,h2,h3,p,td,th,a,small,strong){color:#111!important}main{margin:0!important;width:100%!important}.card{break-inside:avoid}}
+
+/* Menu rows must retain their intrinsic height inside the scrolling flex column. */
+#tn-more .tn-menu-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+#tn-more .tn-menu-body>*{flex:0 0 auto;min-width:0}
+#tn-more .tn-menu-body>details{height:auto!important;min-height:0!important;padding:0!important;overflow:hidden;flex-shrink:0}
+#tn-more .tn-menu-body>details>summary{box-sizing:border-box;min-height:40px;padding:9px 12px;cursor:pointer;overflow-wrap:anywhere}
+#tn-more .tn-menu-body>details[open]>summary{border-bottom:1px solid var(--tn-panel-line)}
+#tn-more .tn-menu-body>details:not([open])>:not(summary){display:none!important}
+#tn-more .tn-menu-body>details[open]>:not(summary){box-sizing:border-box;max-width:100%}
+#tn-more .tn-menu-body>details[open]>img{display:block;width:198px;max-width:calc(100% - 24px);height:auto;margin:12px auto!important;background:#fff;padding:8px;border-radius:8px}
+#tn-more .tn-menu-body>details[open]>a,#tn-more .tn-menu-body>details[open]>p{display:block;padding:8px 12px!important;margin:0;overflow-wrap:anywhere}
+#tn-more .tn-menu-body>details[open]>a+a{border-top:1px solid var(--tn-panel-line)}
+#tn-more .tn-menu-body>details[open]>a:last-child{padding-bottom:12px!important}
+#tn-more .tn-menu-body>div[aria-label="حجم القراءة"]{flex-wrap:wrap;justify-content:flex-start}
+#tn-more .tn-menu-body>details>summary:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
