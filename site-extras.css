@@ -75,3 +75,9 @@ html[data-tn-theme="dark"] #tn-search :is(input,a,button):focus-visible{outline-
 #tn-search li:last-child a{border-bottom:0}
 @media(max-width:768px){#tn-search[open]{width:min(91vw,440px)!important}}
 html[data-tn-app="android"] #tn-search[open]{width:min(92vw,440px)!important}
+
+/* Explicit daytime palette, independent of device or viewport. */
+html:not([data-tn-theme="dark"]) :is(#tn-search,#tn-more){--tn-panel:#d9d1e3;--tn-panel-soft:#e5dfed;--tn-panel-ink:#42394d;--tn-panel-line:#b6a8c4;background-color:#d9d1e3!important;color:#42394d!important;color-scheme:light}
+html:not([data-tn-theme="dark"]) #tn-search input{background-color:#e5dfed!important;color:#42394d!important}
+html:not([data-tn-theme="dark"]) #tn-more .tn-menu-body>:is(button,a,details){background-color:#e2dbea!important;color:#42394d!important}
+html:not([data-tn-theme="dark"]) :is(#tn-more,#tn-search)::backdrop{background:rgba(40,32,50,.38)}
