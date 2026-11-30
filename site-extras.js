@@ -30,11 +30,13 @@ const getRecent=()=>{try{const a=JSON.parse(sessionStorage.getItem(recentKey)||'
 const recent=getRecent().filter(x=>x.url!==current.url);try{sessionStorage.setItem(recentKey,JSON.stringify([current,...recent].slice(0,8)))}catch(e){}
 let readingSize=100;try{const n=Number(localStorage.getItem(sizeKey));if([100,110,120,130].includes(n))readingSize=n}catch(e){}
 const applySize=()=>{root.style.fontSize=readingSize===100?'':readingSize+'%'};applySize();
+const inAndroidApp=/Android/i.test(navigator.userAgent)&&(/;\s*wv[);]/i.test(navigator.userAgent)||/TurkNetLive|TurkNet\s*Live/i.test(navigator.userAgent));
+if(inAndroidApp)root.dataset.tnApp='android';
 let menu, favoritesOnly=false;
 more.addEventListener('click',()=>{
 if(!menu){menu=document.createElement('dialog');menu.id='tn-more';menu.setAttribute('aria-label','أدوات الموقع');menu.style.cssText='box-sizing:border-box;width:min(90vw,400px);max-height:75vh;overflow:auto;border:1px solid #927ba8;border-radius:16px;padding:16px;background:Canvas;color:CanvasText;direction:rtl;font:inherit';document.body.append(menu)}
 menu.replaceChildren();menu.setAttribute('aria-label',favoritesOnly?'المفضلة':'المزيد');
-const head=document.createElement('div');head.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px';const title=document.createElement('strong');title.textContent=favoritesOnly?'المفضلة':'المزيد';head.append(title);menu.append(head);
+const head=document.createElement('div');head.className='tn-menu-head';head.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px';const title=document.createElement('strong');title.textContent=favoritesOnly?'المفضلة':'المزيد';head.append(title);menu.append(head);
 const action=(label,fn,parent=menu)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='display:block;min-height:44px;padding:8px 12px;margin:6px 0;border:1px solid #927ba8;border-radius:9px;background:transparent;color:inherit;font:inherit;cursor:pointer';b.onclick=fn;parent.append(b);return b};
 action('×',()=>menu.close(),head).setAttribute('aria-label','إغلاق');
 const status=document.createElement('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
@@ -46,7 +48,7 @@ action('مشاركة الصفحة',async()=>{const url=location.origin+current.u
 const saved=readFav();const exists=saved.some(x=>x.url===current.url);
 if(favoritesOnly)action(exists?'إزالة الصفحة من المفضلة':'حفظ الصفحة في المفضلة',()=>{if(saveFav(exists?saved.filter(x=>x.url!==current.url):[...saved,current])){menu.close();more.click()}else status.textContent='تعذر حفظ المفضلة على هذا الجهاز'});
 if(!favoritesOnly){action('العودة إلى أعلى الصفحة',()=>{menu.close();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){
+if(!inAndroidApp&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){
 action('تثبيت الموقع على الجهاز',async()=>{if(installPrompt){const p=installPrompt;installPrompt=null;try{await p.prompt();const choice=await p.userChoice;status.textContent=choice.outcome==='accepted'?'تم قبول طلب التثبيت':'تم إلغاء التثبيت'}catch(e){status.textContent='استخدم قائمة المتصفح لتثبيت الموقع'}}else{status.textContent='من قائمة المتصفح اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية، إذا كان الخيار متاحاً.'}});
 }
 const historyHeading=document.createElement('strong');historyHeading.textContent='آخر الصفحات في هذه الجلسة';menu.append(historyHeading);for(const item of getRecent().filter(x=>x.url!==current.url)){const a=document.createElement('a');a.href=item.url;a.textContent=item.title;a.style.cssText='display:block;padding:10px;color:inherit';menu.append(a)}if(!getRecent().some(x=>x.url!==current.url)){const p=document.createElement('p');p.textContent='لا توجد صفحات سابقة';menu.append(p)}action('مسح سجل التصفح المحلي',()=>{try{sessionStorage.removeItem(recentKey);menu.close();more.click()}catch(e){status.textContent='تعذر مسح السجل'}});
@@ -56,7 +58,7 @@ menu.append(status);if(favoritesOnly){const h=document.createElement('strong');h
 if(!saved.length){const p=document.createElement('p');p.textContent='لا توجد صفحات محفوظة بعد';menu.append(p)}
 for(const item of saved){const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px';const a=document.createElement('a');a.href=item.url;a.textContent=item.title;a.style.color='inherit';row.append(a);action('حذف',()=>{if(saveFav(readFav().filter(x=>x.url!==item.url))){menu.close();more.click()}else status.textContent='تعذر الحذف'},row);menu.append(row)}
 }
-if(typeof menu.showModal==='function'&&!menu.open)menu.showModal();
+const body=document.createElement('div');body.className='tn-menu-body';while(head.nextSibling)body.append(head.nextSibling);menu.append(body);if(typeof menu.showModal==='function'&&!menu.open)menu.showModal();
 });
 document.addEventListener('tn-nav-action',e=>{if(e.detail==='search'){search.click()}else{favoritesOnly=e.detail==='favorites';more.click()}});
 
