@@ -15,7 +15,10 @@ const refresh=()=>{const dark=theme==='dark';toggle.innerHTML=dark?sun:moon;togg
 toggle.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';root.dataset.tnTheme=theme;try{localStorage.setItem(key,theme)}catch(e){}refresh()});
 const search=make('بحث في الموقع','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>');
 const target=document.querySelector('header')||document.querySelector('main')||document.body.firstElementChild;
-if(target)target.before(bar);else document.body.prepend(bar);
+const slot=target?.querySelector('nav.nav,nav.wrap,.wrap')||target;
+bar.style.cssText='direction:rtl;display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:nowrap;padding:0;background:transparent;color:inherit;margin-inline-start:auto;width:max-content;max-width:100%;flex:none';
+for(const b of bar.querySelectorAll('button')){b.style.background='transparent';b.style.borderColor='currentColor';b.style.borderRadius='50%';b.style.color='inherit';b.style.opacity='.9'}
+if(slot){if(slot.matches('nav.nav,nav.wrap')){const brand=slot.querySelector(':scope > a');if(brand){const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1 1 auto;min-width:0;max-width:100%';brand.before(row);row.append(brand,bar)}else slot.prepend(bar)}else slot.prepend(bar)}else document.body.prepend(bar);
 let dialog;
 search.addEventListener('click',()=>{
 if(!dialog){dialog=document.createElement('dialog');dialog.id='tn-search';dialog.style.boxSizing='border-box';dialog.style.overflow='hidden';dialog.style.maxHeight='75vh';dialog.style.maxHeight='75dvh';dialog.setAttribute('aria-labelledby','tn-search-label');dialog.innerHTML='<label id="tn-search-label" for="tn-query">ابحث عن خدمة أو تطبيق</label><div style="display:flex;align-items:center;gap:8px"><input id="tn-query" type="search" placeholder="مثلاً: الأسعار، شامنا، الألياف" autocomplete="off" style="flex:1;min-width:0"><button type="button" aria-label="إغلاق البحث" title="إغلاق البحث" style="flex:none;width:44px;height:44px;padding:0;font-size:26px;line-height:1">×</button></div><p role="status"></p><ul style="min-height:0;overflow:auto;overscroll-behavior:contain"></ul>';document.body.append(dialog);
