@@ -88,3 +88,27 @@ html[data-tn-theme="dark"] .app-promo .app-platform-row :is(strong,p,small,span)
 html[data-tn-theme="dark"] .app-promo .app-platform-row .app-promo-more{color:#294c73!important}
 html[data-tn-theme="dark"] .app-promo .app-platform-row .app-play-soon{color:#355845!important}
 html[data-tn-theme="dark"] .app-promo .app-platform-row .app-promo-download{color:#fff!important}
+
+/* Lightweight interactions inspired by the IPTV cards. */
+html[data-tn-home="true"] :is(main,.main) :is(.card,.tile,.visual-card,.video-card,.app-platform-row),
+html[data-tn-home="true"] :is(main,.hero,.footer,.top) :is(a,button),
+#tn-more .tn-menu-body :is(button,a,summary),#tn-search :is(a,button){
+ transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html[data-tn-home="true"] :is(main,.main) :is(.card,.tile,.visual-card,.video-card,.app-platform-row):hover{
+  transform:translateY(-2px);box-shadow:0 8px 18px #35105d20;border-color:#9c79bd;
+ }
+ html[data-tn-home="true"] :is(main,.hero,.footer,.top) a:not(.btn):not(.app-promo-download):not(.hero-whatsapp):hover{
+  text-decoration:underline;text-underline-offset:3px;
+ }
+ html[data-tn-home="true"] :is(main,.hero) :is(.btn,.app-promo-download,.social-brand-links a,.navlinks a,.wa-actions a):hover{
+  transform:translateY(-2px);box-shadow:0 4px 12px #35105d30;filter:brightness(.92);
+ }
+ #tn-more .tn-menu-body :is(button,a,summary):hover,#tn-search a:hover{background-color:#927ba82b!important;border-radius:8px}
+ html[data-tn-theme="dark"][data-tn-home="true"] :is(main,.main) :is(.card,.tile,.visual-card,.video-card,.app-platform-row):hover{border-color:#a987c6;box-shadow:0 8px 18px #0004}
+}
+html[data-tn-home="true"] :is(main,.hero) :is(a,button):active,#tn-more button:active,#tn-search button:active{opacity:.86}
+@media(prefers-reduced-motion:reduce){
+ html[data-tn-home="true"] :is(main,.hero,.footer,.top) *,#tn-more *,#tn-search *{transition:none!important}
+}
