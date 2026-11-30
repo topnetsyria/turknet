@@ -14,9 +14,32 @@ const toggle=make('الوضع الليلي',moon);
 const refresh=()=>{const dark=theme==='dark';toggle.innerHTML=dark?sun:moon;toggle.querySelector('svg').style.cssText='width:22px;height:22px';toggle.title=dark?'الوضع الفاتح':'الوضع الليلي';toggle.setAttribute('aria-label',toggle.title);toggle.setAttribute('aria-pressed',String(dark))};refresh();
 toggle.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';root.dataset.tnTheme=theme;try{localStorage.setItem(key,theme)}catch(e){}refresh()});
 const search=make('بحث في الموقع','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>');
+
+const more=make('أدوات إضافية','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>');
+const favKey='tn-favorites-v1';
+const readFav=()=>{try{const a=JSON.parse(localStorage.getItem(favKey)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.title==='string'&&typeof x.url==='string'&&x.url.startsWith('/')&&!x.url.startsWith('//')):[]}catch(e){return []}};
+const saveFav=(a)=>{try{localStorage.setItem(favKey,JSON.stringify(a));return true}catch(e){return false}};
+const current={title:document.querySelector('h1')?.textContent.trim()||document.title,url:location.pathname+(new URLSearchParams(location.search).has('q')?'?q='+encodeURIComponent(new URLSearchParams(location.search).get('q')):'')};
+let menu;
+more.addEventListener('click',()=>{
+if(!menu){menu=document.createElement('dialog');menu.id='tn-more';menu.setAttribute('aria-label','أدوات الموقع');menu.style.cssText='box-sizing:border-box;width:min(90vw,400px);max-height:75vh;overflow:auto;border:1px solid #927ba8;border-radius:16px;padding:16px;background:Canvas;color:CanvasText;direction:rtl;font:inherit';document.body.append(menu)}
+menu.replaceChildren();
+const head=document.createElement('div');head.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px';const title=document.createElement('strong');title.textContent='أدوات الموقع';head.append(title);menu.append(head);
+const action=(label,fn,parent=menu)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='display:block;min-height:44px;padding:8px 12px;margin:6px 0;border:1px solid #927ba8;border-radius:9px;background:transparent;color:inherit;font:inherit;cursor:pointer';b.onclick=fn;parent.append(b);return b};
+action('×',()=>menu.close(),head).setAttribute('aria-label','إغلاق');
+const status=document.createElement('p');status.setAttribute('role','status');
+action('مشاركة الصفحة',async()=>{const url=location.origin+current.url;try{if(navigator.share){await navigator.share({title:current.title,url});return}if(navigator.clipboard){await navigator.clipboard.writeText(url);status.textContent='تم نسخ الرابط';return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(current.title+' '+url);a.textContent='مشاركة عبر واتساب';a.target='_blank';a.rel='noopener noreferrer';status.replaceChildren(a)});
+const saved=readFav();const exists=saved.some(x=>x.url===current.url);
+action(exists?'إزالة الصفحة من المفضلة':'حفظ الصفحة في المفضلة',()=>{if(saveFav(exists?saved.filter(x=>x.url!==current.url):[...saved,current])){menu.close();more.click()}else status.textContent='تعذر حفظ المفضلة على هذا الجهاز'});
+action('العودة إلى أعلى الصفحة',()=>{menu.close();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+menu.append(status);const h=document.createElement('strong');h.textContent='المفضلة';menu.append(h);
+if(!saved.length){const p=document.createElement('p');p.textContent='لا توجد صفحات محفوظة بعد';menu.append(p)}
+for(const item of saved){const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px';const a=document.createElement('a');a.href=item.url;a.textContent=item.title;a.style.color='inherit';row.append(a);action('حذف',()=>{if(saveFav(readFav().filter(x=>x.url!==item.url))){menu.close();more.click()}else status.textContent='تعذر الحذف'},row);menu.append(row)}
+if(typeof menu.showModal==='function'&&!menu.open)menu.showModal();
+});
 const target=document.querySelector('header')||document.querySelector('main')||document.body.firstElementChild;
 const slot=target?.querySelector('nav.nav,nav.wrap,.wrap')||target;
-bar.style.cssText='direction:rtl;display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:nowrap;padding:0;background:transparent;color:inherit;margin-inline-start:auto;width:max-content;max-width:100%;flex:none';
+bar.style.cssText='direction:rtl;display:flex;align-items:center;justify-content:flex-end;gap:2px;flex-wrap:nowrap;padding:0;background:transparent;color:inherit;margin-inline-start:auto;width:max-content;max-width:100%;flex:none';
 for(const b of bar.querySelectorAll('button')){b.style.background='transparent';b.style.borderColor='currentColor';b.style.borderRadius='50%';b.style.color='inherit';b.style.opacity='.9'}
 if(slot){if(slot.matches('nav.nav,nav.wrap')){const brand=slot.querySelector(':scope > a');if(brand){const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1 1 auto;min-width:0;max-width:100%';brand.before(row);row.append(brand,bar)}else slot.prepend(bar)}else slot.prepend(bar)}else document.body.prepend(bar);
 let dialog;
