@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const root=document.documentElement,key='tn-theme-v1';
-const extrasCss=document.querySelector('link[href*="site-extras.css"]');if(extrasCss){extrasCss.href='/site-extras.css?v=20261130n'}else{const l=document.createElement('link');l.rel='stylesheet';l.href='/site-extras.css?v=20261130n';document.head.append(l)}
+const extrasCss=document.querySelector('link[href*="site-extras.css"]');if(!extrasCss){const l=document.createElement('link');l.rel='stylesheet';l.href='/site-extras.css?v=20261130o';document.head.append(l)}
 
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
@@ -111,7 +111,7 @@ for(const card of document.querySelectorAll('.apps > li,.cards > li')){
 const title=card.querySelector('h2,h3')?.textContent.trim();if(!title)continue;
 const url=new URL(page,location.origin);url.searchParams.set('q',title);
 const row=el('div','tn-util-row'),status=el('div','tn-util-status');status.setAttribute('role','status');
-row.append(btn('نسخ الرابط',()=>copyLink(url.href,status)),btn('مشاركة',async()=>{if(navigator.share){try{await navigator.share({title,url:url.href});return}catch(e){if(e.name==='AbortError')return}}await copyLink(url.href,status)}));card.append(row,status);
+const copy=btn('نسخ الرابط',()=>copyLink(url.href,status)),share=btn('مشاركة',async()=>{if(navigator.share){try{await navigator.share({title,url:url.href});return}catch(e){if(e.name==='AbortError')return}}await copyLink(url.href,status)});for(const [b,label,path] of [[copy,'نسخ الرابط','<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'],[share,'مشاركة','<path d="m14 3 7 6-7 6v-4C7 11 5 14 3 18V12c0-5 4-7 11-7z"/>']]){b.classList.add('tn-util-icon');b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>'}row.append(copy,share);card.append(row,status);
 }
 }
 if(page==='/app.html'){
