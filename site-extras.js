@@ -25,15 +25,22 @@ const favKey='tn-favorites-v1';
 const readFav=()=>{try{const a=JSON.parse(localStorage.getItem(favKey)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.title==='string'&&typeof x.url==='string'&&x.url.startsWith('/')&&!x.url.startsWith('//')):[]}catch(e){return []}};
 const saveFav=(a)=>{try{localStorage.setItem(favKey,JSON.stringify(a));return true}catch(e){return false}};
 const current={title:document.querySelector('h1')?.textContent.trim()||document.title,url:location.pathname+(new URLSearchParams(location.search).has('q')?'?q='+encodeURIComponent(new URLSearchParams(location.search).get('q')):'')};
+const recentKey='tn-recent-v1',sizeKey='tn-reading-size-v1';
+const getRecent=()=>{try{const a=JSON.parse(sessionStorage.getItem(recentKey)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.title==='string'&&typeof x.url==='string'&&x.url.startsWith('/')&&!x.url.startsWith('//')&&!x.url.includes('\\\\')).slice(0,8):[]}catch(e){return []}};
+const recent=getRecent().filter(x=>x.url!==current.url);try{sessionStorage.setItem(recentKey,JSON.stringify([current,...recent].slice(0,8)))}catch(e){}
+let readingSize=100;try{const n=Number(localStorage.getItem(sizeKey));if([100,110,120,130].includes(n))readingSize=n}catch(e){}
+const applySize=()=>{root.style.fontSize=readingSize===100?'':readingSize+'%'};applySize();
 let menu, favoritesOnly=false;
 more.addEventListener('click',()=>{
 if(!menu){menu=document.createElement('dialog');menu.id='tn-more';menu.setAttribute('aria-label','أدوات الموقع');menu.style.cssText='box-sizing:border-box;width:min(90vw,400px);max-height:75vh;overflow:auto;border:1px solid #927ba8;border-radius:16px;padding:16px;background:Canvas;color:CanvasText;direction:rtl;font:inherit';document.body.append(menu)}
-menu.replaceChildren();
+menu.replaceChildren();menu.setAttribute('aria-label',favoritesOnly?'المفضلة':'المزيد');
 const head=document.createElement('div');head.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px';const title=document.createElement('strong');title.textContent=favoritesOnly?'المفضلة':'المزيد';head.append(title);menu.append(head);
 const action=(label,fn,parent=menu)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='display:block;min-height:44px;padding:8px 12px;margin:6px 0;border:1px solid #927ba8;border-radius:9px;background:transparent;color:inherit;font:inherit;cursor:pointer';b.onclick=fn;parent.append(b);return b};
 action('×',()=>menu.close(),head).setAttribute('aria-label','إغلاق');
-const status=document.createElement('p');status.setAttribute('role','status');
+const status=document.createElement('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
 if(!favoritesOnly){action('المفضلة',()=>{menu.close();favoritesOnly=true;more.click()});action(theme==='dark'?'الوضع الفاتح':'الوضع الليلي',()=>{toggle.click();menu.close()});
+action('نسخ رابط الصفحة',async()=>{const url=location.origin+current.url;try{await navigator.clipboard.writeText(url);status.textContent='تم نسخ الرابط'}catch(e){const field=document.createElement('input');field.readOnly=true;field.value=url;field.style.width='100%';status.replaceChildren(field);field.select();status.append(document.createTextNode(' انسخ الرابط المحدد'))}});
+const sizing=document.createElement('div');sizing.setAttribute('role','group');sizing.setAttribute('aria-label','حجم القراءة');sizing.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap';const sizeText=document.createElement('span');sizeText.textContent='حجم القراءة: '+readingSize+'%';const setSize=n=>{readingSize=Math.max(100,Math.min(130,n));applySize();sizeText.textContent='حجم القراءة: '+readingSize+'%';try{localStorage.setItem(sizeKey,String(readingSize))}catch(e){}};action('أ−',()=>setSize(readingSize-10),sizing).setAttribute('aria-label','تصغير النص');sizing.append(sizeText);action('أ+',()=>setSize(readingSize+10),sizing).setAttribute('aria-label','تكبير النص');menu.append(sizing);
 action('مشاركة الصفحة',async()=>{const url=location.origin+current.url;try{if(navigator.share){await navigator.share({title:current.title,url});return}if(navigator.clipboard){await navigator.clipboard.writeText(url);status.textContent='تم نسخ الرابط';return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(current.title+' '+url);a.textContent='مشاركة عبر واتساب';a.target='_blank';a.rel='noopener noreferrer';status.replaceChildren(a)});
 }
 const saved=readFav();const exists=saved.some(x=>x.url===current.url);
@@ -42,6 +49,7 @@ if(!favoritesOnly){action('العودة إلى أعلى الصفحة',()=>{menu.
 if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){
 action('تثبيت الموقع على الجهاز',async()=>{if(installPrompt){const p=installPrompt;installPrompt=null;try{await p.prompt();const choice=await p.userChoice;status.textContent=choice.outcome==='accepted'?'تم قبول طلب التثبيت':'تم إلغاء التثبيت'}catch(e){status.textContent='استخدم قائمة المتصفح لتثبيت الموقع'}}else{status.textContent='من قائمة المتصفح اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية، إذا كان الخيار متاحاً.'}});
 }
+const historyHeading=document.createElement('strong');historyHeading.textContent='آخر الصفحات في هذه الجلسة';menu.append(historyHeading);for(const item of getRecent().filter(x=>x.url!==current.url)){const a=document.createElement('a');a.href=item.url;a.textContent=item.title;a.style.cssText='display:block;padding:10px;color:inherit';menu.append(a)}if(!getRecent().some(x=>x.url!==current.url)){const p=document.createElement('p');p.textContent='لا توجد صفحات سابقة';menu.append(p)}action('مسح سجل التصفح المحلي',()=>{try{sessionStorage.removeItem(recentKey);menu.close();more.click()}catch(e){status.textContent='تعذر مسح السجل'}});
 for(const [label,url] of [['الأسعار','/tariffs.html'],['الدعم والخدمات','/support.html'],['من نحن','/about.html'],['سياسة الخصوصية','/privacy-policy.html']]){const a=document.createElement('a');a.href=url;a.textContent=label;a.style.cssText='display:block;padding:10px;color:inherit';menu.append(a)}
 }
 menu.append(status);if(favoritesOnly){const h=document.createElement('strong');h.textContent='المفضلة';menu.append(h);
