@@ -77,7 +77,9 @@
     .iptv-offer .offer-note{font-size:.76rem;color:#55727b;margin:.35rem 0 0}
     a:focus-visible{outline:3px solid #d48e12;outline-offset:3px}
   </style>
-<script src="/site-quicknav.js?v=20261126c" defer></script></head>
+<script src="/site-quicknav.js?v=20261126c" defer></script><style id="demo-shop-style">
+.demo-shop{border:1px solid #b8e7d9;border-radius:13px;background:#fff;padding:12px;margin:12px 0;color:#163243}.demo-shop h2{margin:0;font-size:1rem}.demo-shop p{margin:5px 0}.demo-shop button,.demo-add{border:0;border-radius:8px;background:#086c65;color:white;font:inherit;font-weight:bold;padding:8px;cursor:pointer}.demo-add{margin:4px 5px 0;font-size:.75rem;min-height:36px}.demo-price{color:#07664f!important;font-weight:bold;margin:5px!important}.demo-shop button:focus-visible,.demo-add:focus-visible{outline:3px solid #d48e12}.demo-shop button:disabled{opacity:.5;cursor:default}.demo-shop [hidden]{display:none!important}.demo-shop ul{padding-inline-start:20px}.demo-shop li button{margin-inline-start:8px;background:#8b3434}.demo-shop textarea{width:100%;min-height:95px;font:inherit;resize:vertical}.demo-shop .demo-warning{color:#854d0e;font-size:.85rem}.demo-shop .demo-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+</style></head>
 <body>
   <header><nav class="wrap" aria-label="الموقع"><a href="/"><img src="/favicon.svg" width="32" height="32" alt="">تورك نت بالعربي</a></nav></header>
   <main>
@@ -129,5 +131,14 @@
     </div>
     <p style="text-align:center"><a href="/about.html">من نحن</a> <a href="/privacy-policy.html">سياسة الخصوصية</a></p>
 </main>
-</body>
+<script id="demo-shop-script">
+(()=>{if(new URLSearchParams(location.search).get('demo')!=='1')return;
+const price=800, selected=new Set(), names=['StarSat PLUS','StarSat Ultra','Pablo TV RED','G+ IPTV'];
+const panel=document.createElement('section');panel.className='demo-shop';panel.setAttribute('aria-label','سلة تجريبية');panel.innerHTML='<h2>🛒 سلة الاشتراكات التجريبية</h2><p class="demo-warning">محاكاة فقط: لا بيع ولا تحويل أموال. الأسعار افتراضية ولا تؤكد توفر الاشتراكات أو ترخيصها.</p><p id="demo-total" aria-live="polite"></p><ul id="demo-items"></ul><div class="demo-actions"><button id="demo-pay" type="button">متابعة الدفع التجريبي</button><button id="demo-clear" type="button">إفراغ السلة</button></div><div id="demo-payment" hidden><p><strong>التحويل البنكي (محاكاة)</strong></p><p>البنك: زراعات (مثال فقط)</p><p>المستفيد: اسم تجريبي</p><p>IBAN: TRXX XXXX XXXX XXXX XXXX XXXX XX (غير صالح للتحويل)</p><button id="demo-paid" type="button">محاكاة إتمام التحويل</button><div id="demo-message" hidden><p>معاينة رسالة واتساب (لن تُرسل):</p><textarea id="demo-text" readonly></textarea><button id="demo-copy" type="button">نسخ الرسالة التجريبية</button><p id="demo-status" aria-live="polite"></p></div></div>';
+const apps=document.querySelector('.apps');apps.before(panel);const q=id=>document.getElementById(id), items=q('demo-items'), buttons=new Map();let orderId='';
+function render(){items.replaceChildren();for(const n of selected){const li=document.createElement('li');li.textContent=n+' — 800 ₺ ';const b=document.createElement('button');b.type='button';b.textContent='حذف';b.onclick=()=>{selected.delete(n);render()};li.append(b);items.append(li)}q('demo-total').textContent=selected.size?'الإجمالي: '+(selected.size*price)+' ₺':'السلة فارغة';q('demo-pay').disabled=!selected.size;q('demo-clear').disabled=!selected.size;for(const [n,b] of buttons){b.textContent=selected.has(n)?'✓ تمت الإضافة':'إضافة للسلة';b.setAttribute('aria-pressed',String(selected.has(n)))}q('demo-payment').hidden=true;q('demo-message').hidden=true;orderId=''}
+for(const card of apps.querySelectorAll('li')){const n=card.querySelector('h2')?.textContent.trim();if(!names.includes(n))continue;const p=document.createElement('p');p.className='demo-price';p.textContent='800 ₺ · تجريبي';const b=document.createElement('button');b.className='demo-add';b.type='button';b.textContent='إضافة للسلة';b.onclick=()=>{selected.has(n)?selected.delete(n):selected.add(n);render()};card.append(p,b);buttons.set(n,b)}
+q('demo-pay').onclick=()=>{orderId='DEMO-'+Date.now().toString(36).toUpperCase();q('demo-payment').hidden=false;q('demo-message').hidden=true;q('demo-payment').scrollIntoView({block:'nearest'})};q('demo-clear').onclick=()=>{selected.clear();render()};q('demo-paid').onclick=()=>{q('demo-text').value=['طلب تجريبي فقط – ليس طلب شراء',orderId,...selected,'الإجمالي الافتراضي: '+selected.size*price+' ليرة','محاكاة التحويل فقط، لم يتم إرسال أموال.'].join('\n');q('demo-message').hidden=false;q('demo-status').textContent=''};q('demo-copy').onclick=async()=>{try{await navigator.clipboard.writeText(q('demo-text').value);q('demo-status').textContent='تم النسخ'}catch{q('demo-text').select();q('demo-status').textContent='انسخ النص المحدد يدوياً'}};render();
+})();
+</script></body>
 </html>
