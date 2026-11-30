@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const root=document.documentElement,key='tn-theme-v1';
-const extrasCss=document.querySelector('link[href*="site-extras.css"]');if(extrasCss){extrasCss.href='/site-extras.css?v=20261130j'}else{const l=document.createElement('link');l.rel='stylesheet';l.href='/site-extras.css?v=20261130j';document.head.append(l)}
+const extrasCss=document.querySelector('link[href*="site-extras.css"]');if(extrasCss){extrasCss.href='/site-extras.css?v=20261130k'}else{const l=document.createElement('link');l.rel='stylesheet';l.href='/site-extras.css?v=20261130k';document.head.append(l)}
 
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
@@ -51,7 +51,7 @@ action('مشاركة الصفحة',async()=>{const url=location.origin+current.u
 }
 if(!favoritesOnly){
 const shareQR=document.createElement('details');const qrTitle=document.createElement('summary');qrTitle.textContent='رمز QR لمشاركة الموقع';shareQR.append(qrTitle);const qrImage=document.createElement('img');qrImage.alt='رمز QR لفتح https://turknet.live/';qrImage.width=198;qrImage.height=198;qrImage.style.cssText='display:block;max-width:100%;height:auto;margin:10px auto;border-radius:6px';shareQR.addEventListener('toggle',()=>{if(shareQR.open&&!qrImage.src)qrImage.src='/assets/site-share-qr.svg'});shareQR.append(qrImage);const qrLink=document.createElement('a');qrLink.href='/';qrLink.textContent='turknet.live';qrLink.style.cssText='display:block;text-align:center;color:inherit';shareQR.append(qrLink);menu.append(shareQR);
-const news=document.createElement('details');const newsTitle=document.createElement('summary');newsTitle.textContent='آخر تحديثات الموقع';news.append(newsTitle);const date=document.createElement('p');date.textContent='30 نوفمبر 2026';news.append(date);const entries=[['تحسين البحث والوضع الليلي وأدوات التصفح','/'],['مقارنة الباقات','/tariffs.html'],['الأسئلة الشائعة','/support.html'],['فلترة التطبيقات وتحسين التنزيلات','/shamna.html'],['حاسبة مدة الاشتراك','/iptv.html']];for(const [label,url] of entries){const a=document.createElement('a');a.href=url;a.textContent=label;a.style.cssText='display:block;padding:6px 0;color:inherit';news.append(a)}menu.append(news);
+const news=document.createElement('details');const newsTitle=document.createElement('summary');newsTitle.textContent='آخر تحديثات الموقع';news.append(newsTitle);const date=document.createElement('p');date.textContent='30 نوفمبر 2026';news.append(date);const entries=[['تحسين البحث والوضع الليلي وأدوات التصفح','/'],['مقارنة الباقات','/tariffs.html'],['الأسئلة الشائعة','/support.html'],['فلترة التطبيقات وتحسين التنزيلات','/shamna.html'],['حاسبة مدة الاشتراك','/iptv.html'],['مشاركة التطبيقات وحاسبة التنزيل','/shamna.html'],['قاموس الإنترنت والطباعة','/support.html'],['اقتراح التنزيل بحسب الجهاز','/app.html']];for(const [label,url] of entries){const a=document.createElement('a');a.href=url;a.textContent=label;a.style.cssText='display:block;padding:6px 0;color:inherit';news.append(a)}menu.append(news);
 for(const el of [shareQR,news])el.style.cssText='padding:10px 4px;border-bottom:1px solid var(--tn-panel-line,#927ba8);margin:4px 0';
 }
 const saved=readFav();const exists=saved.some(x=>x.url===current.url);
@@ -99,6 +99,39 @@ input.addEventListener('input',()=>{const q=norm(input.value);let n=0;for(const 
 const report=document.createElement('a');report.textContent='الإبلاغ عن رابط تنزيل معطّل';report.href='https://wa.me/905524319544?text='+encodeURIComponent('مرحباً، أود الإبلاغ عن رابط تنزيل معطّل في الصفحة: '+location.origin+location.pathname+'\nاسم التطبيق: ');report.target='_blank';report.rel='noopener noreferrer';report.style.cssText='display:block;margin:16px 0;text-decoration:underline';document.querySelector('main')?.append(report);
 }}
 if(/\/(iptv|shamna)\.html$/.test(location.pathname)){const q=new URLSearchParams(location.search).get('q');if(q){const match=[...document.querySelectorAll('.apps li,.cards li')].find(el=>norm(el.querySelector('h2,h3')?.textContent||'')===norm(q));if(match){match.style.outline='3px solid #b482e5';match.scrollIntoView({block:'center'})}}}
+
+/* Local visitor utilities; no external requests. */
+const page=location.pathname,main=document.querySelector('main');
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n};
+const btn=(label,fn)=>{const b=el('button','tn-util-btn',label);b.type='button';b.addEventListener('click',fn);return b};
+const copyLink=async(url,status)=>{try{await navigator.clipboard.writeText(url);status.textContent='تم نسخ الرابط'}catch(e){const f=el('input','tn-util-input');f.readOnly=true;f.value=url;f.setAttribute('aria-label','رابط المشاركة');status.replaceChildren(f);f.focus();f.select();status.append(document.createTextNode(' انسخ الرابط المحدد'))}};
+if(/\/(iptv|shamna)\.html$/.test(page)){
+for(const card of document.querySelectorAll('.apps > li,.cards > li')){
+const title=card.querySelector('h2,h3')?.textContent.trim();if(!title)continue;
+const url=new URL(page,location.origin);url.searchParams.set('q',title);
+const row=el('div','tn-util-row'),status=el('div','tn-util-status');status.setAttribute('role','status');
+row.append(btn('نسخ الرابط',()=>copyLink(url.href,status)),btn('مشاركة',async()=>{if(navigator.share){try{await navigator.share({title,url:url.href});return}catch(e){if(e.name==='AbortError')return}}await copyLink(url.href,status)}));card.append(row,status);
+}
+}
+if(page==='/app.html'){
+const platform=/Android/i.test(navigator.userAgent)?'android':/Windows/i.test(navigator.userAgent)?'windows':'';
+const section=platform&&document.querySelector('.'+platform+'-section');
+if(section){const n=el('span','tn-util-tag','مناسب لنظام جهازك');section.querySelector('h2')?.after(n)}
+}
+if(main&&['/app.html','/iptv.html','/shamna.html','/support.html','/tariffs.html'].includes(page)){
+const box=el('details','tn-util-panel');box.append(el('summary','','حاسبة مدة التنزيل'));
+const fields=el('div','tn-util-fields');const size=el('input','tn-util-input'),speed=el('input','tn-util-input'),unit=el('select','tn-util-input');
+for(const [i,label,v] of [[size,'حجم الملف','100'],[speed,'سرعة الإنترنت (Mbps)','50']]){i.type='number';i.min='0.01';i.step='any';i.value=v;const l=el('label','',label);l.append(i);fields.append(l)}
+for(const [v,t] of [['1','MB'],['1000','GB']]){const o=el('option','',t);o.value=v;unit.append(o)}const u=el('label','','وحدة الحجم');u.append(unit);fields.append(u);
+const result=el('p','tn-util-result');result.setAttribute('role','status');const calc=()=>{const s=Number(size.value),v=Number(speed.value),seconds=s*Number(unit.value)*8/v;if(!(s>0&&v>0&&Number.isFinite(seconds))){result.textContent='أدخل حجماً وسرعة صالحين';return}const n=Math.max(1,Math.ceil(seconds));result.textContent='الوقت النظري: '+(n>=3600?Math.floor(n/3600)+' ساعة ':'')+(n>=60?Math.floor(n%3600/60)+' دقيقة ':'')+n%60+' ثانية'};for(const i of [size,speed,unit])i.addEventListener('input',calc);calc();box.append(fields,result,el('small','','المدة تقريبية ولا تشمل ازدحام الشبكة أو بطء الخادم.'));main.append(box);
+}
+if(main&&page==='/support.html'){
+const d=el('details','tn-util-panel');d.append(el('summary','','قاموس مصطلحات الإنترنت'));const dl=el('dl','tn-util-glossary');for(const [term,def] of [['Mbps','ميغابت في الثانية: وحدة سرعة نقل البيانات.'],['Ping','زمن الاستجابة بالميلي ثانية؛ الأقل أفضل عادة.'],['Fiber','الألياف الضوئية لنقل البيانات باستخدام الضوء.'],['VDSL','اتصال إنترنت عبر الخطوط النحاسية بسرعات تختلف حسب المسافة.'],['Upload','رفع البيانات من جهازك إلى الإنترنت.'],['Download','تنزيل البيانات من الإنترنت إلى جهازك.']]){dl.append(el('dt','',term),el('dd','',def))}d.append(dl);main.append(d);
+}
+if(main&&['/tariffs.html','/support.html'].includes(page)){const row=el('div','tn-util-row');row.append(btn('طباعة المعلومات',()=>window.print()));main.prepend(row)}
+const offline=el('div','tn-util-offline','انقطع اتصال الإنترنت بحسب المتصفح');offline.setAttribute('role','status');offline.hidden=true;document.body.append(offline);const connection=()=>{offline.hidden=navigator.onLine!==false};window.addEventListener('online',connection);window.addEventListener('offline',connection);connection();
+if(main){for(const a of main.querySelectorAll('a[href]')){try{const url=new URL(a.href);if(/^https?:$/.test(url.protocol)&&url.origin!==location.origin)a.classList.add('tn-util-external')}catch(e){}}}
+
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
