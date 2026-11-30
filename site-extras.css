@@ -23,3 +23,21 @@ html[data-tn-theme="dark"] :is(.btn.light,.back){color:#e7d2ff!important;backgro
 html[data-tn-theme="dark"] #tn-search a{color:#dcc3ff}
 @media(prefers-reduced-motion:reduce){#tn-tools *,#tn-search *{transition:none!important;animation:none!important}}
 @media(prefers-reduced-motion:no-preference){#tn-tools button{transition:background-color .15s}#tn-tools button:hover{background:#ffffff28}}
+
+/* Compact, calm dialogs; only the content area scrolls. */
+#tn-search,#tn-more{--tn-panel:#eee8f3;--tn-panel-soft:#e3dbea;--tn-panel-ink:#352840;--tn-panel-line:#b9a9c7;box-sizing:border-box;background:var(--tn-panel)!important;color:var(--tn-panel-ink)!important;border:1px solid var(--tn-panel-line)!important;border-radius:16px!important;padding:12px!important;font:14px/1.55 Tahoma,Arial,sans-serif!important;max-height:75vh!important;max-height:75dvh!important;overflow:hidden!important;box-shadow:0 12px 36px #17102040}
+#tn-more[open]{display:flex;flex-direction:column;width:min(90vw,400px)!important}
+#tn-more::backdrop,#tn-search::backdrop{background:#19132688}
+#tn-more .tn-menu-head{flex:none;padding:0 2px 8px;border-bottom:1px solid var(--tn-panel-line)}
+#tn-more .tn-menu-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:5px 2px}
+#tn-more .tn-menu-body button{font:inherit!important;min-height:40px!important;margin:4px 0!important;border-color:var(--tn-panel-line)!important}
+#tn-more .tn-menu-head button{width:44px;height:44px;font-size:23px!important;padding:0!important;margin:0!important}
+#tn-search label,#tn-search>div,#tn-search>p{flex:none}
+#tn-search input{background:var(--tn-panel-soft)!important;border-color:var(--tn-panel-line)!important;color:inherit}
+#tn-search a{padding:8px 4px;font-size:13px;color:inherit!important}
+#tn-search>p{font-size:12px;margin:6px 0}
+#tn-search ul{margin:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+html[data-tn-theme="dark"] :is(#tn-search,#tn-more){--tn-panel:#2d2638;--tn-panel-soft:#3b3048;--tn-panel-ink:#f1ebf7;--tn-panel-line:#665675}
+@media(min-width:769px){#tn-more[open]{margin-inline: auto 18px;margin-block:auto}}
+@media(max-width:768px){#tn-more[open],#tn-search[open]{width:min(92vw,480px)!important}}
+html[data-tn-app="android"] #tn-more[open],html[data-tn-app="android"] #tn-search[open]{width:min(94vw,480px)!important;border-radius:14px!important}
