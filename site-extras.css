@@ -112,3 +112,43 @@ html[data-tn-home="true"] :is(main,.hero) :is(a,button):active,#tn-more button:a
 @media(prefers-reduced-motion:reduce){
  html[data-tn-home="true"] :is(main,.hero,.footer,.top) *,#tn-more *,#tn-search *{transition:none!important}
 }
+
+/* Extend interactions to the official store panel outside main and app downloads. */
+html[data-tn-home="true"] :is(.app-download,.wa-profile,.wa-products>span),
+html[data-tn-app-page="true"] :is(.download-card,.windows-choice,.windows-options,.step),
+html[data-tn-home="true"] :is(.app-download,.footer,.top,.main) :is(a,button:not(:disabled)),
+html[data-tn-app-page="true"] :is(main,header,footer) :is(a,summary){
+ transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+@media(hover:hover) and (pointer:fine){
+ html[data-tn-home="true"] :is(.app-download,.wa-profile,.wa-products>span):hover,
+ html[data-tn-app-page="true"] :is(.download-card,.windows-choice,.windows-options,.step):hover{
+  border-color:#9879b5;box-shadow:0 8px 18px #35105d25;
+ }
+ html[data-tn-home="true"] .app-download .btn:not(.light):hover{background:#87104f}
+ html[data-tn-home="true"] .app-download .btn.light:hover{background:#e4d3f0;color:#35105d!important}
+ html[data-tn-home="true"] :is(.footer,.top,.main) a:not(.btn):not(.app-promo-download):hover{ text-decoration:underline;text-underline-offset:3px; }
+ html[data-tn-home="true"] :is(.footer,.top) a:hover{color:#fff!important}
+ html[data-tn-home="true"] .contact-whatsapp:hover{background-color:#085a3e;color:#fff!important}
+ html[data-tn-home="true"] #load-tiktok:not(:disabled):hover{background:#512080!important}
+ html[data-tn-app-page="true"] .windows-links a:hover{background:#b8d6ea;color:#123b56!important}
+ html[data-tn-app-page="true"] .windows-options summary:hover{color:#694299}
+ html[data-tn-app-page="true"] :is(main,footer) a:not(.download-btn):not(.windows-links a):hover{text-decoration:underline;text-underline-offset:3px}
+ html[data-tn-app-page="true"] .back:hover{background:#ffffff24}
+ html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-options{background:#30283e;border-color:#665675;color:#f1ebf7}
+ html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-links a:hover{background:#57446d;color:#fff!important}
+ html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-options summary:hover{color:#e3c6ff!important}
+}
+html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-options{background:#30283e;border-color:#665675;color:#f1ebf7}
+html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-options summary{color:#e0c8f6!important}
+html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-links a{background:#40334f;color:#f1ebf7!important}
+html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-links a:hover{background:#57446d;color:#fff!important}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html[data-tn-home="true"] :is(.app-download,.wa-products>span,.app-download .btn,.contact-whatsapp,#load-tiktok:not(:disabled)):hover,
+ html[data-tn-app-page="true"] :is(.windows-choice,.step,.windows-links a,.download-btn,.back):hover{transform:translateY(-2px)}
+}
+html[data-tn-home="true"] .app-download a:active,html[data-tn-app-page="true"] :is(a,summary):active{opacity:.85}
+@media(prefers-reduced-motion:reduce){
+ html[data-tn-home="true"] :is(.app-download,.wa-profile,.wa-products>span,.app-download a),
+ html[data-tn-app-page="true"] :is(.download-card,.windows-choice,.windows-options,.step,a,summary){transition:none!important;transform:none!important}
+}
