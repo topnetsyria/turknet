@@ -78,6 +78,15 @@ const input=dialog.querySelector('input'),list=dialog.querySelector('ul'),status
 const render=()=>{const terms=norm(input.value).split(/\s+/).filter(Boolean);const matches=catalog.filter(x=>terms.every(t=>norm(x[0]+' '+x[2]).includes(t)));list.replaceChildren();for(const [title,url] of matches.slice(0,30)){const li=document.createElement('li'),a=document.createElement('a');a.href=url;a.textContent=title;li.append(a);list.append(li)}status.textContent=matches.length?'النتائج: '+matches.length:'لا توجد نتائج مطابقة';};input.addEventListener('input',render);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});dialog.addEventListener('close',()=>{dialog.style.display='none';search.focus()});render();}
 if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal();dialog.style.display='flex';dialog.style.flexDirection='column';dialog.querySelector('input').focus()}else{location.href='/';}
 });
+
+if(/\/(iptv|shamna)\.html$/.test(location.pathname)){
+const cards=[...document.querySelectorAll('.apps > li,.cards > li')];if(cards.length){
+const panel=document.createElement('section');panel.style.cssText='margin:12px 0;padding:12px;border:1px solid #927ba866;border-radius:12px';
+const input=document.createElement('input');input.type='search';input.placeholder='ابحث باسم التطبيق';input.setAttribute('aria-label','فلترة التطبيقات');input.style.cssText='box-sizing:border-box;width:100%;padding:10px;font:inherit;border:1px solid #927ba8;border-radius:8px;background:transparent;color:inherit';
+const count=document.createElement('small');count.setAttribute('role','status');panel.append(input,count);const first=cards[0].parentElement;first.before(panel);
+input.addEventListener('input',()=>{const q=norm(input.value);let n=0;for(const card of cards){const show=norm(card.querySelector('h2,h3')?.textContent||card.textContent).includes(q);if(show){card.style.removeProperty('display');n++}else card.style.setProperty('display','none','important')}count.textContent=q?'النتائج: '+n:''});
+const report=document.createElement('a');report.textContent='الإبلاغ عن رابط تنزيل معطّل';report.href='https://wa.me/905524319544?text='+encodeURIComponent('مرحباً، أود الإبلاغ عن رابط تنزيل معطّل في الصفحة: '+location.origin+location.pathname+'\nاسم التطبيق: ');report.target='_blank';report.rel='noopener noreferrer';report.style.cssText='display:block;margin:16px 0;text-decoration:underline';document.querySelector('main')?.append(report);
+}}
 if(/\/(iptv|shamna)\.html$/.test(location.pathname)){const q=new URLSearchParams(location.search).get('q');if(q){const match=[...document.querySelectorAll('.apps li,.cards li')].find(el=>norm(el.querySelector('h2,h3')?.textContent||'')===norm(q));if(match){match.style.outline='3px solid #b482e5';match.scrollIntoView({block:'center'})}}}
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
