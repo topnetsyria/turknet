@@ -81,3 +81,10 @@ html:not([data-tn-theme="dark"]) :is(#tn-search,#tn-more){--tn-panel:#d9d1e3;--t
 html:not([data-tn-theme="dark"]) #tn-search input{background-color:#e5dfed!important;color:#42394d!important}
 html:not([data-tn-theme="dark"]) #tn-more .tn-menu-body>:is(button,a,details){background-color:#e2dbea!important;color:#42394d!important}
 html:not([data-tn-theme="dark"]) :is(#tn-more,#tn-search)::backdrop{background:rgba(40,32,50,.38)}
+
+/* Keep light download panels readable even in the site's dark theme. */
+html[data-tn-theme="dark"] .app-promo .app-platform-row{color:#253743!important}
+html[data-tn-theme="dark"] .app-promo .app-platform-row :is(strong,p,small,span):not(.app-play-soon){color:#253743!important}
+html[data-tn-theme="dark"] .app-promo .app-platform-row .app-promo-more{color:#294c73!important}
+html[data-tn-theme="dark"] .app-promo .app-platform-row .app-play-soon{color:#355845!important}
+html[data-tn-theme="dark"] .app-promo .app-platform-row .app-promo-download{color:#fff!important}
