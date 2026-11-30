@@ -1,0 +1,25 @@
+
+/* Lightweight optional appearance and search. No external resources. */
+#tn-tools{direction:rtl;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#241036;color:#fff;font:600 14px/1.5 Tahoma,Arial,sans-serif}
+#tn-tools button{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff70;border-radius:10px;padding:8px 12px;min-height:42px;background:#ffffff12;color:#fff;font:inherit;cursor:pointer}
+#tn-tools button:focus-visible,#tn-search a:focus-visible,#tn-search input:focus-visible{outline:3px solid #f4b942;outline-offset:2px}
+#tn-tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tn-search{border:1px solid #cabbd8;border-radius:16px;padding:18px;width:min(92vw,520px);max-height:80vh;overflow:auto;background:#fff;color:#251b2c;font:1rem/1.7 Tahoma,Arial,sans-serif;direction:rtl}
+#tn-search::backdrop{background:#090612a6}
+#tn-search label{display:block;font-weight:bold;margin-bottom:8px}
+#tn-search input{box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #927ba8;border-radius:9px;background:inherit;color:inherit}
+#tn-search ul{list-style:none;padding:0;margin:10px 0}
+#tn-search a{display:block;color:#6823a2;padding:9px 5px;border-bottom:1px solid #a28cb544;text-decoration:none}
+#tn-search button{font:inherit;color:inherit;background:transparent;border:1px solid #927ba8;border-radius:8px;padding:5px 12px;cursor:pointer}
+html[data-tn-theme="dark"]{color-scheme:dark;--bg:#191622;--ink:#f1ebf7;--muted:#d0c6db;--line:#51445f;--white:#272132;--deep:#e4caff;--purple:#d5aaff}
+html[data-tn-theme="dark"] body{background:#191622!important;color:#f1ebf7!important}
+html[data-tn-theme="dark"] .hero{background:linear-gradient(120deg,#291344,#382052)!important;color:#fff}
+html[data-tn-theme="dark"] :is(.card,.tile,.visual-card,.video-card,.app-promo,.download-card,.windows-choice,.step,.fact,.notice,.note,.iptv-offer,.apps li,.cards li,.demo-shop,.wa-profile,.wa-products,.wa-catalog,.wa-actions,.wa-cats,.wa-avatar,.wa-product,.wa-cover,.callout,.call,.pill,.tag,th,td,#tn-search){background:#272132!important;color:#f1ebf7!important;border-color:#51445f!important}
+html[data-tn-theme="dark"] :is(main,.main,.wa-profile,.app-promo) :is(h1,h2,h3,h4,p,summary,label,li,small,th,td):not(.btn):not(.demo-price){color:#e7dfef!important}
+html[data-tn-theme="dark"] :is(main,.main,.wa-profile) a:not(.btn):not(.download):not(.download-btn):not(.contact-whatsapp):not(.offer-whatsapp):not(.whatsapp):not(.wa-catalog-btn):not(.service-link){color:#dcc3ff}
+html[data-tn-theme="dark"] .demo-price{color:#87e5bb!important}
+html[data-tn-theme="dark"] .demo-warning{color:#f4cc8c!important}
+html[data-tn-theme="dark"] :is(.btn.light,.back){color:#e7d2ff!important;background:#39294d}
+html[data-tn-theme="dark"] #tn-search a{color:#dcc3ff}
+@media(prefers-reduced-motion:reduce){#tn-tools *,#tn-search *{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:no-preference){#tn-tools button{transition:background-color .15s}#tn-tools button:hover{background:#ffffff28}}
