@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const root=document.documentElement,key='tn-theme-v1';
-const extrasCss=document.querySelector('link[href*="site-extras.css"]');if(extrasCss){extrasCss.href='/site-extras.css?v=20261130g'}else{const l=document.createElement('link');l.rel='stylesheet';l.href='/site-extras.css?v=20261130g';document.head.append(l)}
+const extrasCss=document.querySelector('link[href*="site-extras.css"]');if(extrasCss){extrasCss.href='/site-extras.css?v=20261130h'}else{const l=document.createElement('link');l.rel='stylesheet';l.href='/site-extras.css?v=20261130h';document.head.append(l)}
 
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
