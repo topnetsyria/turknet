@@ -84,6 +84,7 @@
 
 .demo-shop #demo-pay{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#087b50;min-height:42px}.demo-shop #demo-pay img{width:21px;height:21px;object-fit:contain;flex:none}.demo-shop #demo-pay:hover:not(:disabled){background:#056347}
 </style><link rel="stylesheet" href="/site-extras.css?v=20261130o"><script src="/site-extras.js?v=20261130o"></script><style id="turk-live-vip-style">
+.apps li.turk-live-win{border-color:#2579b4;background:linear-gradient(135deg,#e4f2ff,#f4faff)}.turk-live-win .vip-label{background:#185ca8}.apps .turk-live-win h2{color:#174c7b}.apps .turk-live-win .vip-pending{color:#174c7b}html[data-tn-theme="dark"] .apps li.turk-live-win{background:#142b42}html[data-tn-theme="dark"] .apps .turk-live-win h2,html[data-tn-theme="dark"] .apps .turk-live-win .vip-pending{color:#b8ddff}
 .apps li.turk-live-vip{grid-column:1/-1;justify-self:center;width:min(100%,360px);min-width:0;background:linear-gradient(135deg,#e2f8e9,#f5fff8);border:1px solid #16834c;padding:8px 0 7px;gap:4px;box-shadow:0 3px 10px #16834c20}
 .turk-live-vip .vip-label{align-self:center;background:#11683e;color:#fff;border-radius:999px;padding:2px 8px;font-weight:bold;font-size:.7rem;line-height:1.5}
 .turk-live-vip .vip-head{display:flex;align-items:center;justify-content:center;gap:7px;padding:2px 6px}
@@ -104,7 +105,7 @@ html[data-tn-theme="dark"] .apps .turk-live-vip h2,html[data-tn-theme="dark"] .t
 <body>
   <header><nav class="wrap" aria-label="الموقع"><a href="/"><img src="/favicon.svg" width="32" height="32" alt="">تورك نت بالعربي</a></nav></header>
   <main>
-    <div class="hero"><div class="wrap"><h1>تطبيقات IPTV للأندرويد</h1><p>اختر التطبيق واضغط «تحميل APK». بعض التطبيقات تحتاج اشتراكًا لدى مزوّدها.</p></div></div>
+    <div class="hero"><div class="wrap"><h1>تطبيقات IPTV للأندرويد وويندوز</h1><p>اختر التطبيق المناسب لجهازك. يتطلب تشغيل المحتوى اشتراكاً صالحاً لدى مزود الخدمة.</p></div></div>
     <div class="wrap">
       <aside class="iptv-offer" aria-label="الاشتراكات السنوية والتجربة">
         <h2>📺 اشتراكات IPTV السنوية بأسعار مميزة</h2>
@@ -116,7 +117,8 @@ html[data-tn-theme="dark"] .apps .turk-live-vip h2,html[data-tn-theme="dark"] .t
       </aside>
       <p>ملفات التنزيل يقدّمها مصدر خارجي. التطبيقات مستقلة عن شركة TurkNet.</p>
       <details style="margin:16px 0;padding:12px;border:1px solid #927ba866;border-radius:12px"><summary>حاسبة انتهاء الاشتراك</summary><p>حساب تقريبي بالتقويم، وليس تأكيداً من مزود الاشتراك.</p><label>تاريخ البداية <input id="tn-start" type="date"></label> <label>المدة <select id="tn-months"><option value="1">شهر</option><option value="3">3 أشهر</option><option value="6">6 أشهر</option><option value="12">سنة</option></select></label><p id="tn-expiry" role="status"></p><script>(()=>{const a=document.getElementById('tn-start'),b=document.getElementById('tn-months'),o=document.getElementById('tn-expiry');const calc=()=>{if(!a.value){o.textContent='اختر تاريخ البداية';return}const [y,m,d]=a.value.split('-').map(Number);const end=new Date(y,m-1+Number(b.value),1);const last=new Date(end.getFullYear(),end.getMonth()+1,0).getDate();end.setDate(Math.min(d,last));o.textContent='موعد التجديد التقريبي: '+end.toLocaleDateString('ar',{calendar:'gregory',year:'numeric',month:'long',day:'numeric'})};a.onchange=b.onchange=calc;calc()})();</script></details><ul class="apps" aria-label="تطبيقات IPTV">
-        <li class="turk-live-vip"><span class="vip-label">VIP · تطبيقنا الخاص</span><div class="vip-head"><img src="/favicon.svg" width="56" height="56" alt="شعار Turk Live"><div><h2><bdi>Turk Live</bdi></h2><p>مشغل IPTV للأندرويد · 2.2</p></div></div><p>3.11 ميغابايت</p><a class="download" href="/downloads/TurkLive-2.2.apk" download aria-label="تحميل Turk Live 2.2 بصيغة APK">تحميل APK</a><span class="vip-pending">Google Play قريباً</span></li>
+        <li class="turk-live-vip" id="turk-live"><span class="vip-label">VIP · تطبيقنا الخاص</span><div class="vip-head"><img src="/favicon.svg" width="56" height="56" alt="شعار Turk Live"><div><h2><bdi>Turk Live</bdi></h2><p>مشغل IPTV للأندرويد · 2.2</p></div></div><p>3.11 ميغابايت · بحث صوتي ومفضلة ومتابعة المشاهدة</p><a class="download" href="/downloads/TurkLive-2.2.apk" download aria-label="تحميل Turk Live 2.2 بصيغة APK">تحميل APK</a><span class="vip-pending">Google Play قريباً</span></li>
+        <li class="turk-live-vip turk-live-win" id="turk-live-windows"><span class="vip-label">VIP · ويندوز</span><div class="vip-head"><img src="/favicon.svg" width="56" height="56" alt="شعار Turk Live"><div><h2><bdi>Turk Live IPTV</bdi></h2><p>Windows 1.4 · 32 و64 بت</p></div></div><p>مشغل الكمبيوتر مع البحث الصوتي العربي المحلي، إعادة الاتصال، الأغلفة والمفضلة ومتابعة المشاهدة.</p><p>ويندوز 10 و11 · نسخة محمولة ZIP · شغّل TurkLive.exe بعد استخراج الملفات.</p><span class="vip-pending" role="status">قيد التطوير · التنزيل العام قريباً</span></li>
         <li class="shamna-feature">
           <div class="app-top shamna-gallery">
             <img class="app-image" src="/assets/iptv/sham-gold.webp" width="112" height="112" alt="" decoding="async">
