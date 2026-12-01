@@ -17,7 +17,21 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # TurkNet returns 403 to the runner. The StarSat redirect serves an APK.
-          # Check these destinations separately from the CI crawler.
-          args: --exclude '^https://www\.turk\.net/' --exclude '^https://biif\.uk/download/starsat-plus$' --root-dir "$GITHUB_WORKSPACE" --no-progress --max-retries 1 --timeout 20 './**/*.html'
+          # YouTube and Adsterra are checked separately with curl below.
+          args: >-
+            --exclude '^https://www\.turk\.net/'
+            --exclude '^https://biif\.uk/download/starsat-plus$'
+            --exclude '^https://www\.youtube\.com/@turknetarabic/videos$'
+            --exclude '^https://adsterra\.com/privacy-policy/$'
+            --root-dir "$GITHUB_WORKSPACE" --no-progress --max-retries 1 --timeout 20 './**/*.html'
           fail: true
           jobSummary: true
+      - name: Check YouTube channel and Adsterra privacy links
+        run: |
+          for url in 'https://www.youtube.com/@turknetarabic/videos' 'https://adsterra.com/privacy-policy/'; do
+            echo "Checking $url"
+            curl --http1.1 --fail --location --silent --show-error \
+              --retry 2 --max-time 20 --output /dev/null \
+              --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36' \
+              "$url"
+          done
