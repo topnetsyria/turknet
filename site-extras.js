@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const root=document.documentElement,key='tn-theme-v1';
-const extrasCss=document.querySelector('link[href*="site-extras.css"]');if(!extrasCss){const l=document.createElement('link');l.rel='stylesheet';l.href='/site-extras.css?v=20261130o';document.head.append(l)}
+const extrasCss=document.querySelector('link[href*="site-extras.css"],#tn-extras-inline');if(!extrasCss){const l=document.createElement('link');l.rel='stylesheet';l.href='/site-extras.css?v=20261130o';document.head.append(l)}
 
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
@@ -149,7 +149,7 @@ const url=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8
 }
 if(typeof HTMLDialogElement!=='undefined'&&typeof HTMLDialogElement.prototype.showModal==='function'){
 let viewer,preview,caption,opener;
-const openImage=(img,button)=>{if(!viewer){viewer=el('dialog','tn-image-viewer');viewer.setAttribute('aria-label','عرض الصورة المكبرة');const close=btn('إغلاق ×',()=>viewer.close());preview=el('img');caption=el('p');viewer.append(close,preview,caption);document.body.append(viewer);viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});viewer.addEventListener('close',()=>{preview.removeAttribute('src');opener?.focus()})}opener=button;preview.src=img.currentSrc||img.src;preview.alt=img.alt||img.closest('li')?.querySelector('h2,h3')?.textContent||'صورة التطبيق';caption.textContent=preview.alt;if(!viewer.open)viewer.showModal()};
+const openImage=(img,button)=>{if(!viewer){viewer=el('dialog','tn-image-viewer');viewer.setAttribute('aria-label','عرض الصورة المكبرة');const close=btn('إغلاق ×',()=>viewer.close());preview=el('img');caption=el('p');viewer.append(close,preview,caption);document.body.append(viewer);viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});viewer.addEventListener('close',()=>{preview.removeAttribute('src');opener?.focus()})}opener=button;preview.src=img.closest('.hero-feature-banner')?img.src:(img.currentSrc||img.src);preview.alt=img.alt||img.closest('li')?.querySelector('h2,h3')?.textContent||'صورة التطبيق';caption.textContent=preview.alt;if(!viewer.open)viewer.showModal()};
 for(const img of document.querySelectorAll('main img,.wa-cover,.wa-avatar,.hero img')){if(img.closest('a,button')||!img.getAttribute('src')||/favicon|\/platforms\//i.test(img.getAttribute('src')))continue;const w=Number(img.getAttribute('width'));if(w&&w<100)continue;if(!w&&!img.alt&&!img.classList.contains('app-image'))continue;img.classList.add('tn-zoomable');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','تكبير الصورة: '+(img.alt||img.closest('li')?.querySelector('h2,h3')?.textContent||'التطبيق'));img.title='تكبير الصورة';img.addEventListener('click',()=>openImage(img,img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openImage(img,img)}})}
 }
 
