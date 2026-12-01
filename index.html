@@ -89,7 +89,7 @@
   height: 26px;
   margin-inline-end: 0;
 }
-</style><script src="/downloads/open-apk-in-browser.js" defer></script><script src="/site-quicknav.js?v=20261126c" defer></script><style id="contact-whatsapp-fix">#contact .contact-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#087c5b;color:#fff;border-radius:999px;text-decoration:none;font-weight:700}#contact .contact-whatsapp:hover,#contact .contact-whatsapp:focus-visible{background:#06664a}#contact .contact-whatsapp img.platform-icon{display:inline-block!important;width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;object-fit:contain;flex:0 0 20px}@media(max-width:560px){#contact .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}#contact .contact-whatsapp{max-width:100%}}</style><style id="support-whatsapp-icon-fix">
+</style><script src="/downloads/open-apk-in-browser.js" defer></script><script src="/site-quicknav.js?v=20261201a" defer></script><style id="contact-whatsapp-fix">#contact .contact-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#087c5b;color:#fff;border-radius:999px;text-decoration:none;font-weight:700}#contact .contact-whatsapp:hover,#contact .contact-whatsapp:focus-visible{background:#06664a}#contact .contact-whatsapp img.platform-icon{display:inline-block!important;width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;object-fit:contain;flex:0 0 20px}@media(max-width:560px){#contact .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}#contact .contact-whatsapp{max-width:100%}}</style><style id="support-whatsapp-icon-fix">
 /* Prevent generic .visual-card img rules from enlarging the inline WhatsApp icon. */
 .visual-card a.btn[data-whatsapp-placement="support"]{display:inline-flex;align-items:center;justify-content:center;gap:7px;vertical-align:middle;max-width:100%;font-size:.92rem;line-height:1.4}
 .visual-card a.btn[data-whatsapp-placement="support"] img.platform-icon{display:inline-block!important;width:20px!important;height:20px!important;min-width:20px;max-width:20px;min-height:20px;max-height:20px;aspect-ratio:1;object-fit:contain;flex:0 0 20px;border-radius:0;box-shadow:none}
@@ -106,7 +106,219 @@
 #whatsapp-tiktok .wa-actions a img{width:18px;height:18px}
 #whatsapp-tiktok .wa-catalog{margin-top:10px}
 @media(max-width:600px){#whatsapp-tiktok .wa-avatar{width:58px;height:58px;margin-top:4px}#whatsapp-tiktok .wa-cats{column-gap:16px}}
-</style><link rel="stylesheet" href="/site-extras.css?v=20261130o"><script>(()=>{const r=document.documentElement;try{r.dataset.tnTheme=localStorage.getItem('tn-theme-v1')==='dark'?'dark':'light'}catch(e){r.dataset.tnTheme='light'}r.dataset.tnHome='true'})();</script><script src="/site-extras.js?v=20261130o" defer></script><style id="tn-brand-strip-style">
+</style><style id="tn-extras-inline">
+/* Lightweight optional appearance and search. No external resources. */
+#tn-tools{direction:rtl;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#241036;color:#fff;font:600 14px/1.5 Tahoma,Arial,sans-serif}
+#tn-tools button{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff70;border-radius:10px;padding:8px 12px;min-height:42px;background:#ffffff12;color:#fff;font:inherit;cursor:pointer}
+#tn-tools button:focus-visible,#tn-search a:focus-visible,#tn-search input:focus-visible{outline:3px solid #f4b942;outline-offset:2px}
+#tn-tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tn-search{border:1px solid #cabbd8;border-radius:16px;padding:18px;width:min(92vw,520px);max-height:80vh;overflow:auto;background:#fff;color:#251b2c;font:1rem/1.7 Tahoma,Arial,sans-serif;direction:rtl}
+#tn-search::backdrop{background:#090612a6}
+#tn-search label{display:block;font-weight:bold;margin-bottom:8px}
+#tn-search input{box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #927ba8;border-radius:9px;background:inherit;color:inherit}
+#tn-search ul{list-style:none;padding:0;margin:10px 0}
+#tn-search a{display:block;color:#6823a2;padding:9px 5px;border-bottom:1px solid #a28cb544;text-decoration:none}
+#tn-search button{font:inherit;color:inherit;background:transparent;border:1px solid #927ba8;border-radius:8px;padding:5px 12px;cursor:pointer}
+html[data-tn-theme="dark"]{color-scheme:dark;--bg:#191622;--ink:#f1ebf7;--muted:#d0c6db;--line:#51445f;--white:#272132;--deep:#e4caff;--purple:#d5aaff}
+html[data-tn-theme="dark"] body{background:#191622!important;color:#f1ebf7!important}
+html[data-tn-theme="dark"] .hero{background:linear-gradient(120deg,#291344,#382052)!important;color:#fff}
+html[data-tn-theme="dark"] :is(.card,.tile,.visual-card,.video-card,.app-promo,.download-card,.windows-choice,.step,.fact,.notice,.note,.iptv-offer,.apps li,.cards li,.demo-shop,.wa-profile,.wa-products,.wa-catalog,.wa-actions,.wa-cats,.wa-avatar,.wa-product,.wa-cover,.callout,.call,.pill,.tag,th,td,#tn-search){background:#272132!important;color:#f1ebf7!important;border-color:#51445f!important}
+html[data-tn-theme="dark"] :is(main,.main,.wa-profile,.app-promo) :is(h1,h2,h3,h4,p,summary,label,li,small,th,td):not(.btn):not(.demo-price){color:#e7dfef!important}
+html[data-tn-theme="dark"] :is(main,.main,.wa-profile) a:not(.btn):not(.download):not(.download-btn):not(.contact-whatsapp):not(.offer-whatsapp):not(.whatsapp):not(.wa-catalog-btn):not(.service-link){color:#dcc3ff}
+html[data-tn-theme="dark"] .demo-price{color:#87e5bb!important}
+html[data-tn-theme="dark"] .demo-warning{color:#f4cc8c!important}
+html[data-tn-theme="dark"] :is(.btn.light,.back){color:#e7d2ff!important;background:#39294d}
+html[data-tn-theme="dark"] #tn-search a{color:#dcc3ff}
+@media(prefers-reduced-motion:reduce){#tn-tools *,#tn-search *{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:no-preference){#tn-tools button{transition:background-color .15s}#tn-tools button:hover{background:#ffffff28}}
+
+/* Compact, calm dialogs; only the content area scrolls. */
+#tn-search,#tn-more{--tn-panel:#eee8f3;--tn-panel-soft:#e3dbea;--tn-panel-ink:#352840;--tn-panel-line:#b9a9c7;box-sizing:border-box;background:var(--tn-panel)!important;color:var(--tn-panel-ink)!important;border:1px solid var(--tn-panel-line)!important;border-radius:16px!important;padding:12px!important;font:14px/1.55 Tahoma,Arial,sans-serif!important;max-height:75vh!important;max-height:75dvh!important;overflow:hidden!important;box-shadow:0 12px 36px #17102040}
+#tn-more[open]{display:flex;flex-direction:column;width:min(90vw,400px)!important}
+#tn-more::backdrop,#tn-search::backdrop{background:#19132688}
+#tn-more .tn-menu-head{flex:none;padding:0 2px 8px;border-bottom:1px solid var(--tn-panel-line)}
+#tn-more .tn-menu-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:5px 2px}
+#tn-more .tn-menu-body button{font:inherit!important;min-height:40px!important;margin:4px 0!important;border-color:var(--tn-panel-line)!important}
+#tn-more .tn-menu-head button{width:44px;height:44px;font-size:23px!important;padding:0!important;margin:0!important}
+#tn-search label,#tn-search>div,#tn-search>p{flex:none}
+#tn-search input{background:var(--tn-panel-soft)!important;border-color:var(--tn-panel-line)!important;color:inherit}
+#tn-search a{padding:8px 4px;font-size:13px;color:inherit!important}
+#tn-search>p{font-size:12px;margin:6px 0}
+#tn-search ul{margin:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+html[data-tn-theme="dark"] :is(#tn-search,#tn-more){--tn-panel:#2d2638;--tn-panel-soft:#3b3048;--tn-panel-ink:#f1ebf7;--tn-panel-line:#665675}
+@media(min-width:769px){#tn-more[open]{margin-inline: auto 18px;margin-block:auto}}
+@media(max-width:768px){#tn-more[open],#tn-search[open]{width:min(92vw,480px)!important}}
+html[data-tn-app="android"] #tn-more[open],html[data-tn-app="android"] #tn-search[open]{width:min(94vw,480px)!important;border-radius:14px!important}
+
+/* Soft translucent surfaces with readable contrast in both themes. */
+#tn-more,#tn-search{--tn-panel:rgba(231,224,239,.97);--tn-panel-ink:#392d46;--tn-panel-soft:#dcd2e7}
+html[data-tn-theme="dark"] :is(#tn-more,#tn-search){--tn-panel:rgba(45,38,56,.98);--tn-panel-ink:#f1ebf7}
+html[data-tn-theme="dark"] #tn-search{background:var(--tn-panel)!important;color:var(--tn-panel-ink)!important}
+#tn-more button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}
+
+/* Consistent compact menu rows, with a fixed close header. */
+#tn-more,#tn-search{--tn-panel:rgba(210,199,224,.96);--tn-panel-soft:#c6b9d6;--tn-panel-ink:#30243c;--tn-panel-line:#a89ab8}
+html[data-tn-theme="dark"] :is(#tn-more,#tn-search){--tn-panel:rgba(45,38,56,.97);--tn-panel-soft:#40344e;--tn-panel-ink:#f1ebf7;--tn-panel-line:#665675}
+#tn-more .tn-menu-body{display:flex;flex-direction:column;gap:3px;padding:6px 3px}
+#tn-more .tn-menu-body>button,#tn-more .tn-menu-body>a,#tn-more .tn-menu-body>details{box-sizing:border-box;width:100%;text-align:start;min-height:40px;padding:8px 10px!important;margin:0!important;border:1px solid var(--tn-panel-line)!important;border-radius:9px;background:transparent;color:inherit!important;text-decoration:none}
+#tn-more .tn-menu-body>div:has(button[aria-pressed]){justify-content:flex-start!important;gap:12px!important;padding:4px 10px!important}
+#tn-more .tn-menu-body>div[aria-label="حجم القراءة"]{padding:0 10px;gap:8px}
+#tn-more .tn-menu-body>strong{margin-top:8px}
+#tn-more .tn-menu-body>p{margin:4px 0}
+#tn-more .tn-menu-body>p:empty{display:none}
+#tn-more .tn-menu-body>details summary{cursor:pointer}
+#tn-more .tn-menu-head{flex-shrink:0}
+
+/* Compact search: fixed controls and independently scrolling results. */
+#tn-search[open]{width:min(90vw,440px)!important;max-height:62vh!important;max-height:62dvh!important;padding:12px!important;gap:5px}
+#tn-search label{font-size:13px;font-weight:600;margin:0}
+#tn-search input{height:44px;padding:7px 10px;font-size:14px;border-radius:10px}
+#tn-search input:focus-visible,#tn-search a:focus-visible,#tn-search button:focus-visible{outline:2px solid #73538e;outline-offset:2px}
+html[data-tn-theme="dark"] #tn-search :is(input,a,button):focus-visible{outline-color:#cba6ed}
+#tn-search input::placeholder{color:inherit;opacity:.72}
+#tn-search button{border-color:var(--tn-panel-line);border-radius:10px;font-size:22px!important}
+#tn-search>p{font-size:12px;margin:2px 0;color:inherit;opacity:.85}
+#tn-search ul{flex:0 1 auto;min-height:0;overflow:auto;scrollbar-width:thin}
+#tn-search a{box-sizing:border-box;min-height:40px;padding:8px 6px;font-size:13px;line-height:1.6;border-bottom:1px solid var(--tn-panel-line)}
+#tn-search li:last-child a{border-bottom:0}
+@media(max-width:768px){#tn-search[open]{width:min(91vw,440px)!important}}
+html[data-tn-app="android"] #tn-search[open]{width:min(92vw,440px)!important}
+
+/* Explicit daytime palette, independent of device or viewport. */
+html:not([data-tn-theme="dark"]) :is(#tn-search,#tn-more){--tn-panel:#d9d1e3;--tn-panel-soft:#e5dfed;--tn-panel-ink:#42394d;--tn-panel-line:#b6a8c4;background-color:#d9d1e3!important;color:#42394d!important;color-scheme:light}
+html:not([data-tn-theme="dark"]) #tn-search input{background-color:#e5dfed!important;color:#42394d!important}
+html:not([data-tn-theme="dark"]) #tn-more .tn-menu-body>:is(button,a,details){background-color:#e2dbea!important;color:#42394d!important}
+html:not([data-tn-theme="dark"]) :is(#tn-more,#tn-search)::backdrop{background:rgba(40,32,50,.38)}
+
+/* Keep light download panels readable even in the site's dark theme. */
+html[data-tn-theme="dark"] .app-promo .app-platform-row{color:#253743!important}
+html[data-tn-theme="dark"] .app-promo .app-platform-row :is(strong,p,small,span):not(.app-play-soon){color:#253743!important}
+html[data-tn-theme="dark"] .app-promo .app-platform-row .app-promo-more{color:#294c73!important}
+html[data-tn-theme="dark"] .app-promo .app-platform-row .app-play-soon{color:#355845!important}
+html[data-tn-theme="dark"] .app-promo .app-platform-row .app-promo-download{color:#fff!important}
+
+/* Lightweight interactions inspired by the IPTV cards. */
+html[data-tn-home="true"] :is(main,.main) :is(.card,.tile,.visual-card,.video-card,.app-platform-row),
+html[data-tn-home="true"] :is(main,.hero,.footer,.top) :is(a,button),
+#tn-more .tn-menu-body :is(button,a,summary),#tn-search :is(a,button){
+ transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html[data-tn-home="true"] :is(main,.main) :is(.card,.tile,.visual-card,.video-card,.app-platform-row):hover{
+  transform:translateY(-2px);box-shadow:0 8px 18px #35105d20;border-color:#9c79bd;
+ }
+ html[data-tn-home="true"] :is(main,.hero,.footer,.top) a:not(.btn):not(.app-promo-download):not(.hero-whatsapp):hover{
+  text-decoration:underline;text-underline-offset:3px;
+ }
+ html[data-tn-home="true"] :is(main,.hero) :is(.btn,.app-promo-download,.social-brand-links a,.navlinks a,.wa-actions a):hover{
+  transform:translateY(-2px);box-shadow:0 4px 12px #35105d30;filter:brightness(.92);
+ }
+ #tn-more .tn-menu-body :is(button,a,summary):hover,#tn-search a:hover{background-color:#927ba82b!important;border-radius:8px}
+ html[data-tn-theme="dark"][data-tn-home="true"] :is(main,.main) :is(.card,.tile,.visual-card,.video-card,.app-platform-row):hover{border-color:#a987c6;box-shadow:0 8px 18px #0004}
+}
+html[data-tn-home="true"] :is(main,.hero) :is(a,button):active,#tn-more button:active,#tn-search button:active{opacity:.86}
+@media(prefers-reduced-motion:reduce){
+ html[data-tn-home="true"] :is(main,.hero,.footer,.top) *,#tn-more *,#tn-search *{transition:none!important}
+}
+
+/* Extend interactions to the official store panel outside main and app downloads. */
+html[data-tn-home="true"] :is(.app-download,.wa-profile,.wa-products>span),
+html[data-tn-app-page="true"] :is(.download-card,.windows-choice,.windows-options,.step),
+html[data-tn-home="true"] :is(.app-download,.footer,.top,.main) :is(a,button:not(:disabled)),
+html[data-tn-app-page="true"] :is(main,header,footer) :is(a,summary){
+ transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+@media(hover:hover) and (pointer:fine){
+ html[data-tn-home="true"] :is(.app-download,.wa-profile,.wa-products>span):hover,
+ html[data-tn-app-page="true"] :is(.download-card,.windows-choice,.windows-options,.step):hover{
+  border-color:#9879b5;box-shadow:0 8px 18px #35105d25;
+ }
+ html[data-tn-home="true"] .app-download .btn:not(.light):hover{background:#87104f}
+ html[data-tn-home="true"] .app-download .btn.light:hover{background:#e4d3f0;color:#35105d!important}
+ html[data-tn-home="true"] :is(.footer,.top,.main) a:not(.btn):not(.app-promo-download):hover{ text-decoration:underline;text-underline-offset:3px; }
+ html[data-tn-home="true"] :is(.footer,.top) a:hover{color:#fff!important}
+ html[data-tn-home="true"] .contact-whatsapp:hover{background-color:#085a3e;color:#fff!important}
+ html[data-tn-home="true"] #load-tiktok:not(:disabled):hover{background:#512080!important}
+ html[data-tn-app-page="true"] .windows-links a:hover{background:#b8d6ea;color:#123b56!important}
+ html[data-tn-app-page="true"] .windows-options summary:hover{color:#694299}
+ html[data-tn-app-page="true"] :is(main,footer) a:not(.download-btn):not(.windows-links a):hover{text-decoration:underline;text-underline-offset:3px}
+ html[data-tn-app-page="true"] .back:hover{background:#ffffff24}
+ html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-options{background:#30283e;border-color:#665675;color:#f1ebf7}
+ html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-links a:hover{background:#57446d;color:#fff!important}
+ html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-options summary:hover{color:#e3c6ff!important}
+}
+html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-options{background:#30283e;border-color:#665675;color:#f1ebf7}
+html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-options summary{color:#e0c8f6!important}
+html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-links a{background:#40334f;color:#f1ebf7!important}
+html[data-tn-theme="dark"][data-tn-app-page="true"] .windows-links a:hover{background:#57446d;color:#fff!important}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html[data-tn-home="true"] :is(.app-download,.wa-products>span,.app-download .btn,.contact-whatsapp,#load-tiktok:not(:disabled)):hover,
+ html[data-tn-app-page="true"] :is(.windows-choice,.step,.windows-links a,.download-btn,.back):hover{transform:translateY(-2px)}
+}
+html[data-tn-home="true"] .app-download a:active,html[data-tn-app-page="true"] :is(a,summary):active{opacity:.85}
+@media(prefers-reduced-motion:reduce){
+ html[data-tn-home="true"] :is(.app-download,.wa-profile,.wa-products>span,.app-download a),
+ html[data-tn-app-page="true"] :is(.download-card,.windows-choice,.windows-options,.step,a,summary){transition:none!important;transform:none!important}
+}
+
+/* Shared calm surfaces for visitor utilities. */
+.tn-util-panel,.tn-util-row,.tn-util-offline{--tu-bg:#e4dbea;--tu-ink:#352840;--tu-line:#b4a3c4;--tu-hover:#cbb9dc}
+html[data-tn-theme="dark"] :is(.tn-util-panel,.tn-util-row,.tn-util-offline){--tu-bg:#362b45;--tu-ink:#f2e9fa;--tu-line:#79658c;--tu-hover:#50405f}
+.tn-util-panel{box-sizing:border-box;margin:14px auto;padding:12px 16px;width:min(100%,930px);border:1px solid var(--tu-line);border-radius:14px;background:var(--tu-bg);color:var(--tu-ink)}
+.tn-util-panel summary{font-weight:700;cursor:pointer;padding:5px 0}
+.tn-util-fields{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.tn-util-fields label{flex:1 1 130px;min-width:0;font-size:.88rem}
+.tn-util-input{display:block;box-sizing:border-box;width:100%;padding:8px;margin-top:4px;border:1px solid var(--tu-line,#927ba8);border-radius:8px;background:transparent;color:inherit;font:inherit}
+.tn-util-input option{background:var(--tu-bg);color:var(--tu-ink)}
+.tn-util-result{font-weight:700;color:inherit!important;margin:8px 0}
+.tn-util-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0}
+.tn-util-btn{flex:0 1 auto;min-height:40px;padding:6px 12px;border:1px solid var(--tu-line);border-radius:9px;background:var(--tu-bg);color:var(--tu-ink);font:inherit;font-size:.82rem;cursor:pointer;transition:background-color .18s,transform .18s}
+.tn-util-status{font-size:.8rem;text-align:center}
+.tn-util-status:empty{display:none}
+.tn-util-tag{display:inline-block;padding:3px 10px;border:1px solid #739c87;border-radius:20px;background:#d7eddf;color:#24513a;font-size:.78rem}
+html[data-tn-theme="dark"] .tn-util-tag{background:#254b3a;color:#d9f8e6}
+.tn-util-offline{position:fixed;top:8px;left:50%;transform:translateX(-50%);max-width:90vw;padding:8px 15px;border:1px solid var(--tu-line);border-radius:10px;background:var(--tu-bg);color:var(--tu-ink);z-index:1100;font-size:.85rem;text-align:center}
+.tn-util-offline[hidden]{display:none}
+.tn-util-glossary dt{font-weight:700;margin-top:8px}
+.tn-util-glossary dd{margin:0 0 6px}
+.tn-util-external::after{content:' ↗';font-size:.75em;opacity:.8}
+@media(hover:hover) and (pointer:fine){.tn-util-btn:hover{background:var(--tu-hover)}.tn-util-panel summary:hover{text-decoration:underline}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.tn-util-btn:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.tn-util-btn{transition:none}}
+@media print{.tn-util-row,.tn-util-panel,#tn-site-quicknav,#tn-tools,#tn-more,#tn-search,.tn-util-offline,.bottom-ad-stack,.ad-inline-stack,.btn,.hero-whatsapp,.contact-whatsapp,iframe,button,nav{display:none!important}body,main,.card{background:#fff!important;color:#111!important;box-shadow:none!important}main :is(h1,h2,h3,p,td,th,a,small,strong){color:#111!important}main{margin:0!important;width:100%!important}.card{break-inside:avoid}}
+
+/* Menu rows must retain their intrinsic height inside the scrolling flex column. */
+#tn-more .tn-menu-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+#tn-more .tn-menu-body>*{flex:0 0 auto;min-width:0}
+#tn-more .tn-menu-body>details{height:auto!important;min-height:0!important;padding:0!important;overflow:hidden;flex-shrink:0}
+#tn-more .tn-menu-body>details>summary{box-sizing:border-box;min-height:40px;padding:9px 12px;cursor:pointer;overflow-wrap:anywhere}
+#tn-more .tn-menu-body>details[open]>summary{border-bottom:1px solid var(--tn-panel-line)}
+#tn-more .tn-menu-body>details:not([open])>:not(summary){display:none!important}
+#tn-more .tn-menu-body>details[open]>:not(summary){box-sizing:border-box;max-width:100%}
+#tn-more .tn-menu-body>details[open]>img{display:block;width:198px;max-width:calc(100% - 24px);height:auto;margin:12px auto!important;background:#fff;padding:8px;border-radius:8px}
+#tn-more .tn-menu-body>details[open]>a,#tn-more .tn-menu-body>details[open]>p{display:block;padding:8px 12px!important;margin:0;overflow-wrap:anywhere}
+#tn-more .tn-menu-body>details[open]>a+a{border-top:1px solid var(--tn-panel-line)}
+#tn-more .tn-menu-body>details[open]>a:last-child{padding-bottom:12px!important}
+#tn-more .tn-menu-body>div[aria-label="حجم القراءة"]{flex-wrap:wrap;justify-content:flex-start}
+#tn-more .tn-menu-body>details>summary:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+
+
+/* On-demand image viewer and local tools. */
+.tn-image-zoom{display:inline-flex;align-items:center;justify-content:center;max-width:100%;margin:0;padding:0;border:0;border-radius:inherit;background:transparent;color:inherit;cursor:zoom-in;vertical-align:middle;font:inherit}
+.tn-image-zoom img{max-width:100%;vertical-align:middle}
+.tn-image-zoom:focus-visible{outline:2px solid #a481ce;outline-offset:3px}
+.tn-image-viewer{box-sizing:border-box;width:min(94vw,900px);max-height:90vh;max-height:90dvh;padding:12px;border:1px solid #b4a3c4;border-radius:16px;background:#e4dbea;color:#352840;text-align:center;overflow:auto;direction:rtl;--tu-bg:#f1ebf6;--tu-ink:#352840;--tu-line:#b4a3c4;--tu-hover:#cbb9dc}
+html[data-tn-theme="dark"] .tn-image-viewer{background:#362b45;color:#f2e9fa;border-color:#79658c;--tu-bg:#50405f;--tu-ink:#f2e9fa;--tu-line:#79658c;--tu-hover:#69557b}
+.tn-image-viewer::backdrop{background:rgba(12,8,20,.82)}
+.tn-image-viewer>img{display:block;max-width:100%;max-height:68vh;max-height:68dvh;width:auto;height:auto;object-fit:contain;margin:12px auto;border-radius:8px}
+.tn-image-viewer>p{margin:6px 0;overflow-wrap:anywhere;font-size:.85rem}
+@media(prefers-reduced-motion:no-preference){.tn-image-viewer[open]{animation:tn-view-in .18s ease-out}@keyframes tn-view-in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}}
+@media print{.tn-image-viewer{display:none!important}.tn-image-zoom{display:inline-flex!important}}
+
+.tn-zoomable{cursor:zoom-in}.tn-zoomable:focus-visible{outline:2px solid #a481ce;outline-offset:3px}
+
+.tn-util-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;flex:none}.tn-util-icon svg{display:block;pointer-events:none}
+</style><script>(()=>{const r=document.documentElement;try{r.dataset.tnTheme=localStorage.getItem('tn-theme-v1')==='dark'?'dark':'light'}catch(e){r.dataset.tnTheme='light'}r.dataset.tnHome='true'})();</script><script src="/site-extras.js?v=20261130o" defer></script><style id="tn-brand-strip-style">
 .tn-brand-strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 20px;padding:7px 12px;background:linear-gradient(110deg,#241036,#382052,#241036);color:#f4edf9;font-size:.82rem;line-height:1.5;border-bottom:1px solid #ffffff25}
 .tn-brand-credit,.tn-brand-links{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 9px;min-width:0}
 .tn-brand-label{color:#d9c9e8;font-size:.78rem}
@@ -133,7 +345,7 @@
 @media(max-width:560px){.tn-brand-credit{width:auto;max-width:100%;padding:4px 9px}.tn-brand-credit strong{font-size:.92rem}.tn-brand-latin{font-size:.72rem}}
 </style><style id="support-full-photo-layout">.illustrated-services .visual-card img.support-photo,.illustrated-services .visual-card img.iptv-photo{display:block;width:100%!important;max-width:100%;height:auto!important;max-height:none!important;aspect-ratio:3/2;object-fit:contain!important;object-position:center;background:transparent!important;padding:0!important;margin:0!important;border-radius:0}</style></head><body>
 <div class="top tn-brand-strip"><span class="tn-brand-credit"><span class="tn-brand-label">بإدارة</span> <strong>أديب حجار</strong><span class="tn-brand-sep" aria-hidden="true">·</span><span class="tn-brand-latin" lang="tr" dir="ltr">ADİB HAJJAR</span></span><span class="tn-brand-links"><a class="tn-brand-home" href="https://turknet.live/" aria-label="موقعنا العربي turknet.live"><span>موقعنا العربي</span><bdi>turknet.live</bdi></a><a class="tn-brand-official" href="https://www.turk.net/" rel="noopener">الموقع الرسمي التركي <span aria-hidden="true">↗</span></a></span></div>
-<header class="hero"><div class="wrap"><nav class="nav"><a class="brand brand-ar" href="index.html"><img class="brand-mark" src="favicon.svg" width="38" height="38" alt="" aria-hidden="true" decoding="async"><span>TurkNet <b>بالعربي</b></span></a><div class="navlinks"><a href="index.html">الرئيسية</a><a href="tariffs.html">الأسعار</a><a href="gigafiber.html">GigaFiber</a><a href="campaigns.html">العروض</a><a href="switching.html">الانتقال</a><a href="support.html">الدعم</a><a href="#videos">الفيديوهات</a></div></nav><div class="hero-feature-banner"><picture><source media="(max-width: 640px)" srcset="assets/hero/turknet-hero-mobile-400.webp 400w, assets/hero/turknet-hero-mobile.webp 640w" sizes="calc(100vw - 32px)" width="640" height="360" type="image/webp"><img src="assets/hero/turknet-hero-desktop.webp" alt="تورك نت بالعربي، دليل عربي مستقل للشروحات وخدمات الإنترنت في تركيا" width="1280" height="720" fetchpriority="high" decoding="async"></picture></div><div class="hero-copy"><span class="pill">إنترنت منزلي بلا التزام طويل</span><h1>حكايتنا هي الإنترنت</h1><p>تقدم TurkNet خدمات إنترنت منزلي عبر تقنيات ADSL وVDSL والألياف الضوئية وGigaFiber. السرعة المتاحة تعتمد على البنية التحتية في عنوانك.</p><a class="btn" href="tariffs.html">تعرّف على الأسعار</a><a class="btn light" href="https://www.turk.net/internet-hiz-altyapi-sorgulama" rel="noopener">افحص التغطية في الموقع الرسمي</a><a class="btn hero-whatsapp" data-whatsapp-placement="hero" href="https://wa.me/905524319544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A.%0A%E2%80%A2%20%D8%A5%D9%85%D9%83%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D9%81%D9%8A%20%D8%B9%D9%86%D9%88%D8%A7%D9%86%D9%8A%20%D9%88%D8%A7%D9%84%D8%B3%D8%B1%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9.%0A%E2%80%A2%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9.%0A%E2%80%A2%20%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%81%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9.%0A%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D9%84%D9%83%D9%85." rel="noopener noreferrer" aria-label="التواصل معنا عبر واتساب"><img class="platform-icon" src="/assets/platforms/whatsapp.png" width="24" height="24" alt="" decoding="async">تواصل معنا على واتساب</a></div><div class="social-brand" aria-label="حسابات TurkNet بالعربي الرسمية للمشروع"><span class="social-brand-title">تواصل معنا عبر حساباتنا</span><div class="social-brand-links"><a href="https://www.facebook.com/459134167279170" rel="noopener noreferrer" aria-label="صفحة TurkNet بالعربي على فيسبوك"><img class="platform-icon" src="/assets/platforms/facebook.png" width="24" height="24" alt="" decoding="async"><span>فيسبوك</span></a><a data-whatsapp-placement="social_links" href="https://wa.me/905524319544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A.%0A%E2%80%A2%20%D8%A5%D9%85%D9%83%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D9%81%D9%8A%20%D8%B9%D9%86%D9%88%D8%A7%D9%86%D9%8A%20%D9%88%D8%A7%D9%84%D8%B3%D8%B1%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9.%0A%E2%80%A2%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9.%0A%E2%80%A2%20%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%81%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9.%0A%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D9%84%D9%83%D9%85." rel="noopener noreferrer" aria-label="واتساب بزنس TurkNet بالعربي"><img class="platform-icon" src="/assets/platforms/whatsapp.png" width="24" height="24" alt="" decoding="async"><span>واتساب بزنس</span></a></div></div></div></header>
+<header class="hero"><div class="wrap"><nav class="nav"><a class="brand brand-ar" href="index.html"><img class="brand-mark" src="favicon.svg" width="38" height="38" alt="" aria-hidden="true" decoding="async"><span>TurkNet <b>بالعربي</b></span></a><div class="navlinks"><a href="index.html">الرئيسية</a><a href="tariffs.html">الأسعار</a><a href="gigafiber.html">GigaFiber</a><a href="campaigns.html">العروض</a><a href="switching.html">الانتقال</a><a href="support.html">الدعم</a><a href="#videos">الفيديوهات</a></div></nav><div class="hero-feature-banner"><picture><source media="(max-width: 640px)" srcset="assets/hero/turknet-hero-mobile-400.webp" width="640" height="360" type="image/webp"><img src="assets/hero/turknet-hero-desktop.webp" alt="تورك نت بالعربي، دليل عربي مستقل للشروحات وخدمات الإنترنت في تركيا" width="1280" height="720" fetchpriority="high" decoding="async"></picture></div><div class="hero-copy"><span class="pill">إنترنت منزلي بلا التزام طويل</span><h1>حكايتنا هي الإنترنت</h1><p>تقدم TurkNet خدمات إنترنت منزلي عبر تقنيات ADSL وVDSL والألياف الضوئية وGigaFiber. السرعة المتاحة تعتمد على البنية التحتية في عنوانك.</p><a class="btn" href="tariffs.html">تعرّف على الأسعار</a><a class="btn light" href="https://www.turk.net/internet-hiz-altyapi-sorgulama" rel="noopener">افحص التغطية في الموقع الرسمي</a><a class="btn hero-whatsapp" data-whatsapp-placement="hero" href="https://wa.me/905524319544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A.%0A%E2%80%A2%20%D8%A5%D9%85%D9%83%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D9%81%D9%8A%20%D8%B9%D9%86%D9%88%D8%A7%D9%86%D9%8A%20%D9%88%D8%A7%D9%84%D8%B3%D8%B1%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9.%0A%E2%80%A2%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9.%0A%E2%80%A2%20%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%81%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9.%0A%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D9%84%D9%83%D9%85." rel="noopener noreferrer" aria-label="التواصل معنا عبر واتساب"><img class="platform-icon" src="/assets/platforms/whatsapp.png" width="24" height="24" alt="" decoding="async">تواصل معنا على واتساب</a></div><div class="social-brand" aria-label="حسابات TurkNet بالعربي الرسمية للمشروع"><span class="social-brand-title">تواصل معنا عبر حساباتنا</span><div class="social-brand-links"><a href="https://www.facebook.com/459134167279170" rel="noopener noreferrer" aria-label="صفحة TurkNet بالعربي على فيسبوك"><img class="platform-icon" src="/assets/platforms/facebook.png" width="24" height="24" alt="" decoding="async"><span>فيسبوك</span></a><a data-whatsapp-placement="social_links" href="https://wa.me/905524319544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A.%0A%E2%80%A2%20%D8%A5%D9%85%D9%83%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D9%81%D9%8A%20%D8%B9%D9%86%D9%88%D8%A7%D9%86%D9%8A%20%D9%88%D8%A7%D9%84%D8%B3%D8%B1%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9.%0A%E2%80%A2%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9.%0A%E2%80%A2%20%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%81%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9.%0A%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D9%84%D9%83%D9%85." rel="noopener noreferrer" aria-label="واتساب بزنس TurkNet بالعربي"><img class="platform-icon" src="/assets/platforms/whatsapp.png" width="24" height="24" alt="" decoding="async"><span>واتساب بزنس</span></a></div></div></div></header>
 <main class="wrap main"><section class="card app-promo" id="turknet-live-app" aria-labelledby="turknet-live-app-title"><div class="app-promo-content"><h2 id="turknet-live-app-title">حمّل تطبيق TurkNet Live</h2><div class="app-platform-row app-platform-android"><div><strong>📱 تطبيق أندرويد</strong><p>حمّل التطبيق مباشرة، وقريباً عبر Google Play.</p></div><div class="app-promo-actions"><a class="app-promo-download app-promo-android" href="/downloads/TurkNetLive-10.2.5-53.apk" download data-open-apk-in-browser>تحميل APK</a><span class="app-play-soon"><img src="/assets/platforms/googleplay.png" width="19" height="19" alt=""> Google Play قريباً</span></div></div><div class="app-platform-row app-platform-windows"><div><strong>🖥️ تطبيق ويندوز</strong><p>نسخة تثبيت 64 بت، مع خيارات 32 بت والمحمولة.</p></div><div class="app-promo-actions"><a class="app-promo-download app-promo-windows" href="https://github.com/topnetsyria/turknet/releases/download/windows-v1.0.0/TurkNetLive-Setup-1.0.0-win-x64.exe">تحميل ويندوز 64 بت</a><a class="app-promo-more" href="/app.html">كل النسخ ←</a></div></div><small>تطبيق مشروع مستقل غير تابع رسمياً لشركة TurkNet.</small></div><div class="app-promo-icon" aria-hidden="true"><img src="favicon.svg" width="74" height="74" alt="" loading="lazy"></div></section><section class="card"><h2>إنترنت بسرعات وخيارات متعددة</h2><div class="grid"><article class="tile"><h3>باقات الإنترنت المنزلي</h3><p>تتوفر سرعات وتقنيات مختلفة بحسب عنوان الخدمة. صفحة الأسعار تعرض حاليًا باقات 16 إلى 1000 ميغابت.</p><a href="tariffs.html">عرض جدول الأسعار ←</a></article><article class="tile"><h3>GigaFiber حتى 1000 ميغابت</h3><p>في مناطق تغطية GigaFiber، تذكر الشركة سرعات تنزيل ورفع متماثلة تصل إلى 1000 ميغابت.</p><a href="gigafiber.html">تفاصيل GigaFiber والأسئلة الشائعة ←</a></article><article class="tile"><h3>عروض TurkNet</h3><p>عروض الدعوة والطلاب والدفع المسبق قد تتغير؛ راجع شروط كل عرض قبل الاشتراك.</p><a href="campaigns.html">اقرأ ملخص العروض ←</a></article><article class="tile"><h3>الانتقال من مزود آخر</h3><p>تتيح الشركة تقديم طلب انتقال إلى TurkNet، وتعلن عن مساهمة في رسوم الإلغاء ضمن حدود وشروط.</p><a href="switching.html">خطوات ومعلومات الانتقال ←</a></article></div></section>
 
 
