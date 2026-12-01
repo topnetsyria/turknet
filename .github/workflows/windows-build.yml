@@ -54,19 +54,19 @@ jobs:
       - name: Build 32-bit installer
         shell: pwsh
         run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\TurkNetLive-x86.iss'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: TurkNetLive-Windows-Portable-x86
           path: windows-app/TurkNetLive-Portable-1.0.0-win-x86.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: TurkNetLive-Windows-Installer-x86
           path: windows-app/dist/TurkNetLive-Setup-1.0.0-win-x86.exe
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: TurkNetLive-Windows-Portable
           path: windows-app/TurkNetLive-Portable-1.0.0-win-x64.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: TurkNetLive-Windows-Installer
           path: windows-app/dist/TurkNetLive-Setup-1.0.0-win-x64.exe
