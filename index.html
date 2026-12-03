@@ -507,11 +507,26 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 <section class="card" id="foreigners-internet-guide" aria-labelledby="foreigners-internet-title" style="background:linear-gradient(125deg,#f2e7ff 0%,#fce8f5 55%,#e8edff 100%);border:1px solid #cbb2e6;border-right:6px solid #6823a2;box-shadow:0 12px 30px rgba(53,16,93,.14)"><div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap"><div aria-hidden="true" style="font-size:2rem;line-height:1.4">🌍</div><div style="flex:1;min-width:220px"><span class="pill" style="background:#dcecff;color:#174c78;border:1px solid #b9d7f6">دليل المقيمين في تركيا</span><h2 id="foreigners-internet-title" style="color:#35105d;margin-top:8px">شروط اشتراك الإنترنت للأجانب والسوريين في تركيا</h2><p>أصحاب الحماية المؤقتة والإقامات السياحية والمجنسون: تعرّف على وثائق التسجيل، العنوان، التوقيع، الأسعار، مدة التركيب والمودم قبل تقديم الطلب.</p><a class="btn" href="/foreigners-internet.html" style="background:#a91565">عرض الشروط وخطوات التسجيل ←</a>
 <details id="subscription-helper">
   <summary><strong>ساعدني أختار اشتراكي</strong></summary>
-  <p>افحص التغطية بعنوانك، وبعدها خبرنا بمنطقتك واستخدامك لنساعدك تختار العرض المتاح.</p>
+  <p>فيك تفحص التغطية عند المزود. ولتستفسر معنا، الصق العنوان أو اكتبه بخانات منفصلة حتى لو ما ظهر لك نتيجة للفحص.</p>
   <p><a href="https://www.turk.net/internet-hiz-altyapi-sorgulama" target="_blank" rel="noopener">افتح فحص التغطية الرسمي ←</a></p>
   <form id="subscription-helper-form">
-    <p><label for="subscription-area">الولاية والمنطقة</label><br>
-    <input id="subscription-area" name="area" type="text" maxlength="80" placeholder="مثلاً: بورصة، يلدريم" required></p>
+    <p><label for="subscription-address">العنوان الكامل</label><br>
+    <textarea id="subscription-address" name="address" rows="2" maxlength="360" dir="auto" placeholder="الصق العنوان هون إذا عندك النص جاهز"></textarea></p>
+    <details>
+      <summary>اكتب العنوان بخانات منفصلة</summary>
+      <p><label for="sub-province">الولاية / المحافظة (İl)</label><br>
+      <input id="sub-province" name="province" type="text" maxlength="80" dir="auto" placeholder="Bursa"></p>
+      <p><label for="sub-district">المنطقة / البلدية (İlçe)</label><br>
+      <input id="sub-district" name="district" type="text" maxlength="80" dir="auto" placeholder="Yıldırım"></p>
+      <p><label for="sub-neighborhood">الحي / المحلّة (Mahalle)</label><br>
+      <input id="sub-neighborhood" name="neighborhood" type="text" maxlength="80" dir="auto"></p>
+      <p><label for="sub-street">الشارع (Cadde / Sokak)</label><br>
+      <input id="sub-street" name="street" type="text" maxlength="80" dir="auto"></p>
+      <p><label for="sub-building">رقم البناء (Dış kapı no)</label><br>
+      <input id="sub-building" name="building" type="text" maxlength="80" dir="auto"></p>
+      <p><label for="sub-apartment">رقم الشقة (Daire no)</label><br>
+      <input id="sub-apartment" name="apartment" type="text" maxlength="80" dir="auto"></p>
+    </details>
     <p><label for="subscription-use">شو استخدامك الأساسي؟</label><br>
     <select id="subscription-use" name="usage" required>
       <option value="">اختر الاستخدام</option>
@@ -529,14 +544,15 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 <style>
 #subscription-helper{border:1px solid #b2d5d2;border-inline-start:3px solid #16786d;border-radius:12px;padding:0 12px;margin:10px 0 14px}
 #subscription-helper summary{cursor:pointer;padding-block:8px}
-#subscription-helper :is(input,select){font:inherit;max-width:100%;padding:6px 9px;border:1px solid #a9bdbb;border-radius:8px}
+#subscription-helper :is(input,select,textarea){font:inherit;max-width:100%;padding:6px 9px;border:1px solid #a9bdbb;border-radius:8px}
 #subscription-helper button{border:0;cursor:pointer}
 </style>
 <script>
 (() => {
   const helper = document.getElementById('subscription-helper');
   const form = document.getElementById('subscription-helper-form');
-  const area = form.elements.area;
+  const addressField = form.elements.address;
+  const addressParts = ['province', 'district', 'neighborhood', 'street', 'building', 'apartment'];
   const status = document.getElementById('subscription-message-status');
   const send = document.getElementById('subscription-send');
   function openHelperFromLink() {
@@ -545,21 +561,27 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   openHelperFromLink();
   window.addEventListener('hashchange', openHelperFromLink);
   form.addEventListener('input', () => {
-    area.setCustomValidity('');
+    addressField.setCustomValidity('');
     status.textContent = '';
     send.hidden = true;
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const place = area.value.trim();
-    if (!place) {
-      area.setCustomValidity('اكتب الولاية والمنطقة.');
-      area.reportValidity();
+    const typedAddress = addressField.value.trim();
+    const parts = addressParts.map((key) => form.elements[key].value.trim());
+    if (!typedAddress && (!parts[0] || !parts[1])) {
+      addressField.setCustomValidity('الصق العنوان أو اكتب الولاية والمنطقة بالخانات المنفصلة.');
+      addressField.reportValidity();
       return;
     }
+    const [province, district, neighborhood, street, building, apartment] = parts;
+    const fullAddress = typedAddress || [
+      neighborhood, street, building && 'No: ' + building,
+      apartment && 'Daire: ' + apartment, district, province,
+    ].filter(Boolean).join('، ');
     const message = [
       'مرحباً، بدي أستفسر عن اشتراك الإنترنت المنزلي.',
-      'الولاية والمنطقة: ' + place,
+      'العنوان: ' + fullAddress,
       'الاستخدام الأساسي: ' + form.elements.usage.value,
       'شو العروض والسرعات المتاحة بمنطقتي؟',
     ].join('\n');
