@@ -513,7 +513,20 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
     <p><label for="subscription-address">العنوان الكامل</label><br>
     <textarea id="subscription-address" name="address" rows="2" maxlength="360" dir="auto" placeholder="الصق العنوان هون إذا عندك النص جاهز"></textarea></p>
     <details>
-      <summary>اكتب العنوان بخانات منفصلة</summary>
+      <summary>اختَر أو اكتب العنوان بخانات منفصلة</summary>
+      <div id="subscription-place-picker">
+        <button class="btn light" type="button" id="subscription-load-places">اختَر الولاية والمنطقة والحي من القوائم</button>
+        <div id="subscription-place-lists" hidden>
+          <p><label for="subscription-province-list">اختر الولاية (İl)</label><br>
+          <select id="subscription-province-list" dir="ltr" disabled><option value="">اختر الولاية</option></select></p>
+          <p><label for="subscription-district-list">اختر المنطقة (İlçe)</label><br>
+          <select id="subscription-district-list" dir="ltr" disabled><option value="">اختر المنطقة</option></select></p>
+          <p><label for="subscription-neighborhood-list">اختر الحي (Mahalle)</label><br>
+          <select id="subscription-neighborhood-list" dir="ltr" disabled><option value="">اختر الحي</option></select></p>
+          <p class="small">اختياراتك بتتعبّى بالخانات تحت. إذا ما لقيت اسم الحي، اكتبه يدويًا مع الشارع ورقم البناء. إذا لصقت عنوانًا كاملًا بالأعلى، هو اللي رح ينحط بالرسالة.</p>
+        </div>
+        <p id="subscription-place-status" role="status"></p>
+      </div>
       <p><label for="sub-province">الولاية / المحافظة (İl)</label><br>
       <input id="sub-province" name="province" type="text" maxlength="80" dir="auto" placeholder="Bursa"></p>
       <p><label for="sub-district">المنطقة / البلدية (İlçe)</label><br>
@@ -555,6 +568,88 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   const addressParts = ['province', 'district', 'neighborhood', 'street', 'building', 'apartment'];
   const status = document.getElementById('subscription-message-status');
   const send = document.getElementById('subscription-send');
+
+  const placeButton = document.getElementById('subscription-load-places');
+  const placeLists = document.getElementById('subscription-place-lists');
+  const placeStatus = document.getElementById('subscription-place-status');
+  const province = document.getElementById('subscription-province-list');
+  const district = document.getElementById('subscription-district-list');
+  const neighborhood = document.getElementById('subscription-neighborhood-list');
+  const placesApi = 'https://api.turkiyeapi.dev/v2/';
+  const placeCache = new Map();
+  let placeLoad = 0;
+
+  function clearSelect(select, label) {
+    select.replaceChildren(new Option(label, ''));
+    select.disabled = true;
+  }
+
+  async function loadPlaces(path, select, request) {
+    placeStatus.textContent = 'عم نحمل القائمة…';
+    try {
+      if (!placeCache.has(path)) {
+        const response = await fetch(placesApi + path + '?fields=id,name', {
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!response.ok) throw new Error('Address list unavailable');
+        const { data } = await response.json();
+        if (!Array.isArray(data)) throw new Error('Invalid address list');
+        placeCache.set(path, data);
+      }
+      if (request !== placeLoad) return;
+      const options = placeCache.get(path);
+      select.append(...options.map(({ name, id }) => new Option(name, id)));
+      select.disabled = options.length === 0;
+      placeStatus.textContent = options.length ? '' : 'ما في أسماء بالقائمة. فيك تكتبها بالخانات تحت.';
+    } catch {
+      if (request === placeLoad) {
+        placeStatus.textContent = 'القائمة ما تحمّلت. جرّب مرة تانية أو اكتب العنوان بالخانات تحت.';
+      }
+    }
+  }
+
+  function selectedName(select) {
+    return select.value ? select.selectedOptions[0].text : '';
+  }
+
+  placeButton.addEventListener('click', () => {
+    placeLists.hidden = false;
+    clearSelect(province, 'اختر الولاية');
+    clearSelect(district, 'اختر المنطقة');
+    clearSelect(neighborhood, 'اختر الحي');
+    void loadPlaces('provinces', province, ++placeLoad);
+  });
+
+  province.addEventListener('change', () => {
+    const name = selectedName(province);
+    if (name !== form.elements.province.value) {
+      form.elements.province.value = name;
+      form.elements.district.value = '';
+      form.elements.neighborhood.value = '';
+    }
+    clearSelect(district, 'اختر المنطقة');
+    clearSelect(neighborhood, 'اختر الحي');
+    const request = ++placeLoad;
+    if (province.value) void loadPlaces('provinces/' + province.value + '/districts', district, request);
+    else placeStatus.textContent = '';
+  });
+
+  district.addEventListener('change', () => {
+    const name = selectedName(district);
+    if (name !== form.elements.district.value) {
+      form.elements.district.value = name;
+      form.elements.neighborhood.value = '';
+    }
+    clearSelect(neighborhood, 'اختر الحي');
+    const request = ++placeLoad;
+    if (district.value) void loadPlaces('districts/' + district.value + '/neighborhoods', neighborhood, request);
+    else placeStatus.textContent = '';
+  });
+
+  neighborhood.addEventListener('change', () => {
+    form.elements.neighborhood.value = selectedName(neighborhood);
+  });
+
   function openHelperFromLink() {
     if (location.hash === '#subscription-helper') helper.open = true;
   }
