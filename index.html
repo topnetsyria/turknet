@@ -549,6 +549,12 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
       <option>استخدام متنوع</option>
     </select></p>
     <button class="btn" type="submit">جهّز استفسار الاشتراك</button>
+    <div id="subscription-address-preview" hidden>
+      <p><label for="subscription-address-output"><strong>العنوان الجاهز للنسخ</strong></label><br>
+      <textarea id="subscription-address-output" rows="3" readonly dir="auto"></textarea></p>
+      <button class="btn light" id="subscription-copy-address" type="button">انسخ العنوان</button>
+      <p id="subscription-copy-status" role="status"></p>
+    </div>
     <p id="subscription-message-status" role="status"></p>
     <p id="subscription-send" hidden><a class="btn light" data-whatsapp-placement="subscription-helper" target="_blank" rel="noopener">افتح الاستفسار في واتساب</a></p>
   </form>
@@ -575,50 +581,45 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   const province = document.getElementById('subscription-province-list');
   const district = document.getElementById('subscription-district-list');
   const neighborhood = document.getElementById('subscription-neighborhood-list');
-  const placesApi = 'https://api.turkiyeapi.dev/v2/';
-  const placeCache = new Map();
-  let placeLoad = 0;
 
-  function clearSelect(select, label) {
-    select.replaceChildren(new Option(label, ''));
-    select.disabled = true;
-  }
+  const preview = document.getElementById('subscription-address-preview');
+  const addressOutput = document.getElementById('subscription-address-output');
+  const copy = document.getElementById('subscription-copy-address');
+  const copyStatus = document.getElementById('subscription-copy-status');
+  let directory;
 
-  async function loadPlaces(path, select, request) {
-    placeStatus.textContent = 'عم نحمل القائمة…';
-    try {
-      if (!placeCache.has(path)) {
-        const response = await fetch(placesApi + path + '?fields=id,name', {
-          signal: AbortSignal.timeout(10000),
-        });
-        if (!response.ok) throw new Error('Address list unavailable');
-        const { data } = await response.json();
-        if (!Array.isArray(data)) throw new Error('Invalid address list');
-        placeCache.set(path, data);
-      }
-      if (request !== placeLoad) return;
-      const options = placeCache.get(path);
-      select.append(...options.map(({ name, id }) => new Option(name, id)));
-      select.disabled = options.length === 0;
-      placeStatus.textContent = options.length ? '' : 'ما في أسماء بالقائمة. فيك تكتبها بالخانات تحت.';
-    } catch {
-      if (request === placeLoad) {
-        placeStatus.textContent = 'القائمة ما تحمّلت. جرّب مرة تانية أو اكتب العنوان بالخانات تحت.';
-      }
-    }
+  function fillSelect(select, label, rows) {
+    select.replaceChildren(new Option(label, ''), ...rows.map(([key, name]) => new Option(name, key)));
+    select.disabled = rows.length === 0;
   }
 
   function selectedName(select) {
     return select.value ? select.selectedOptions[0].text : '';
   }
 
-  placeButton.addEventListener('click', () => {
+  function districtRows() {
+    return directory?.find(([id]) => String(id) === province.value)?.[2] ?? [];
+  }
+
+  placeButton.addEventListener('click', async () => {
     placeLists.hidden = false;
     placeButton.setAttribute('aria-expanded', 'true');
-    clearSelect(province, 'اختر الولاية');
-    clearSelect(district, 'اختر المنطقة');
-    clearSelect(neighborhood, 'اختر الحي');
-    void loadPlaces('provinces', province, ++placeLoad);
+    if (directory) return;
+    placeButton.disabled = true;
+    placeStatus.textContent = 'عم نحمل القوائم…';
+    try {
+      const response = await fetch('/subscription-addresses-v1.json');
+      if (!response.ok) throw new Error('Address list unavailable');
+      const { provinces } = await response.json();
+      if (!Array.isArray(provinces) || !provinces.length) throw new Error('Empty address list');
+      directory = provinces;
+      fillSelect(province, 'اختر الولاية', directory);
+      placeStatus.textContent = '';
+    } catch {
+      placeStatus.textContent = 'القوائم ما تحمّلت. جرّب مرة تانية أو اكتب العنوان بالخانات تحت.';
+    } finally {
+      placeButton.disabled = false;
+    }
   });
 
   province.addEventListener('change', () => {
@@ -628,11 +629,9 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
       form.elements.district.value = '';
       form.elements.neighborhood.value = '';
     }
-    clearSelect(district, 'اختر المنطقة');
-    clearSelect(neighborhood, 'اختر الحي');
-    const request = ++placeLoad;
-    if (province.value) void loadPlaces('provinces/' + province.value + '/districts', district, request);
-    else placeStatus.textContent = '';
+    fillSelect(district, 'اختر المنطقة', districtRows());
+    fillSelect(neighborhood, 'اختر الحي', []);
+    placeStatus.textContent = '';
   });
 
   district.addEventListener('change', () => {
@@ -641,15 +640,26 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
       form.elements.district.value = name;
       form.elements.neighborhood.value = '';
     }
-    clearSelect(neighborhood, 'اختر الحي');
-    const request = ++placeLoad;
-    if (district.value) void loadPlaces('districts/' + district.value + '/neighborhoods', neighborhood, request);
-    else placeStatus.textContent = '';
+    const names = districtRows().find(([id]) => String(id) === district.value)?.[2] ?? [];
+    fillSelect(neighborhood, 'اختر الحي', names.map((name) => [name, name]));
+    placeStatus.textContent = district.value && !names.length ? 'إذا ما لقيت حيّك، اكتبه بالخانات تحت.' : '';
   });
 
   neighborhood.addEventListener('change', () => {
     form.elements.neighborhood.value = selectedName(neighborhood);
     if (neighborhood.value) document.getElementById('subscription-manual-address').open = true;
+  });
+
+  copy.addEventListener('click', async () => {
+    if (!addressOutput.value) return;
+    try {
+      await navigator.clipboard.writeText(addressOutput.value);
+      copyStatus.textContent = 'اننسخ العنوان.';
+    } catch {
+      addressOutput.focus();
+      addressOutput.select();
+      copyStatus.textContent = 'حددنا العنوان. اضغط «نسخ» من قائمة جهازك.';
+    }
   });
 
   function openHelperFromLink() {
@@ -660,6 +670,8 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   form.addEventListener('input', () => {
     addressField.setCustomValidity('');
     status.textContent = '';
+    copyStatus.textContent = '';
+    preview.hidden = true;
     send.hidden = true;
   });
   form.addEventListener('submit', (event) => {
@@ -683,6 +695,9 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
       'شو العروض والسرعات المتاحة بمنطقتي؟',
     ].join('\n');
     send.querySelector('a').href = 'https://wa.me/905524319544?text=' + encodeURIComponent(message);
+    addressOutput.value = fullAddress;
+    copyStatus.textContent = '';
+    preview.hidden = false;
     send.hidden = false;
     status.textContent = 'الرسالة جاهزة. فيك تراجعها بواتساب قبل الإرسال.';
   });
