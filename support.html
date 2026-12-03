@@ -28,6 +28,84 @@ body.support-page #tn-site-quicknav a{min-height:44px;padding-block:3px}
   <a href="https://www.turk.net/hiz-testi" rel="noopener">ابدأ فحص السرعة ←</a>
 </article>
 </div><p class="callout">الروابط الخارجية تفتح صفحات TurkNet وقد تكون باللغة التركية. هذه النسخة العربية لا تمثل القناة الرسمية ولا تطلب منك تسجيل الدخول.</p></section><style>.subpage-ad-trial{max-width:100%;margin:24px auto;display:flex;justify-content:center;align-items:center;overflow:hidden;min-height:250px}.subpage-ad-trial iframe{display:block;max-width:100%;border:0}</style><section class="card"><h2>أسئلة شائعة</h2><details><summary>كيف أعرف السرعة المتاحة في عنواني؟</summary><p>استخدم <a href="https://www.turk.net/internet-hiz-altyapi-sorgulama">فحص التغطية الرسمي</a>؛ تختلف السرعات بحسب البنية التحتية.</p></details><details><summary>أين أجد الأسعار ورسوم التركيب؟</summary><p>راجع <a href="/tariffs.html">صفحة الأسعار</a> ثم تأكد من التعرفة الرسمية قبل التسجيل.</p></details><details><summary>كيف أدير اشتراكي أو أطلب الدعم؟</summary><p>عبر <a href="https://www.turk.net/online-islemler/login">بوابة العميل الرسمية</a> أو مركز الدعم. موقعنا دليل مستقل.</p></details><details><summary>كيف أفحص سرعة الإنترنت؟</summary><p>استخدم <a href="https://www.turk.net/hiz-testi">أداة فحص السرعة الرسمية</a>.</p></details></section><section class="card" id="internet-troubleshooting" aria-labelledby="troubleshooting-title"><h2 id="troubleshooting-title">دليل حل مشاكل الإنترنت والواي فاي في تركيا</h2><p>خطوات بسيطة تساعدك على تحديد سبب المشكلة قبل التواصل مع مزود الخدمة.</p>
+<details id="slow-internet-check">
+<summary>الإنترنت عندي بطيء · فحص سريع</summary>
+<p>جاوب عن سؤالين لنقترح أول خطوة. إذا فحصت السرعة، فيك تضيف النتيجة لرسالة الدعم.</p>
+<p><a href="https://www.turk.net/hiz-testi" target="_blank" rel="noopener">افتح فحص السرعة في علامة تبويب جديدة ←</a></p>
+<form id="slow-internet-form">
+  <p><label for="slow-devices">البطء على أي أجهزة؟</label><br>
+  <select id="slow-devices" name="devices" required>
+    <option value="">اختر الإجابة</option>
+    <option value="one">على جهاز واحد</option>
+    <option value="all">على عدة أجهزة</option>
+    <option value="unknown">لسّه ما جرّبت</option>
+  </select></p>
+  <p><label for="slow-distance">البطء موجود حتى جنب الراوتر؟</label><br>
+  <select id="slow-distance" name="distance" required>
+    <option value="">اختر الإجابة</option>
+    <option value="near">إي، حتى جنب الراوتر</option>
+    <option value="far">بس بالغرف البعيدة</option>
+    <option value="unknown">لسّه ما جرّبت</option>
+  </select></p>
+  <p><label for="slow-download">نتيجة سرعة التنزيل بالميغابت/ثانية (اختياري)</label><br>
+  <input id="slow-download" name="download" type="number" inputmode="decimal" min="0" step="any" dir="ltr"></p>
+  <button class="btn" type="submit">اعرض الخطوة المقترحة</button>
+  <p role="status" id="slow-internet-result"></p>
+  <p id="slow-internet-contact" hidden><a class="btn light" target="_blank" rel="noopener">افتح الرسالة في واتساب</a></p>
+</form>
+<noscript><p>يمكنك إجراء فحص السرعة وقراءة خطوات حل المشكلة أدناه.</p></noscript>
+</details>
+<details id="coverage-check">
+<summary>افحص التغطية قبل الاشتراك</summary>
+<ol>
+  <li>افتح فحص التغطية الرسمي واختر عنوانك. <span lang="tr" dir="ltr">İl</span> تعني الولاية، و<span lang="tr" dir="ltr">İlçe</span> المنطقة، و<span lang="tr" dir="ltr">Mahalle</span> الحي.</li>
+  <li>راجع نوع البنية التحتية والسرعة المتاحة لعنوانك. <span lang="tr" dir="ltr">Altyapı</span> تعني البنية التحتية، و<span lang="tr" dir="ltr">Hız</span> تعني السرعة.</li>
+</ol>
+<p><a href="https://www.turk.net/internet-hiz-altyapi-sorgulama" rel="noopener">افتح فحص التغطية الرسمي ←</a></p>
+</details>
+<script>
+(() => {
+  const form = document.getElementById('slow-internet-form');
+  const result = document.getElementById('slow-internet-result');
+  const contact = document.getElementById('slow-internet-contact');
+  const link = contact.querySelector('a');
+
+  form.addEventListener('input', () => {
+    result.textContent = '';
+    contact.hidden = true;
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const devices = form.elements.devices;
+    const distance = form.elements.distance;
+    const download = form.elements.download;
+    let advice = 'أوقف التنزيلات مؤقتًا وافحص السرعة عبر كابل إن أمكن. إذا بقيت منخفضة، تواصل مع مزوّد الخدمة.';
+
+    if (distance.value === 'far') {
+      advice = 'جرّب نفس الجهاز قرب الراوتر وبالغرفة البعيدة. إذا كان الفرق واضحًا، ابدأ بتحسين تغطية الواي فاي بالغرفة.';
+    } else if (devices.value === 'one') {
+      advice = 'قارن مع جهاز تاني بنفس المكان، ووقّف التنزيلات مؤقتًا على الجهاز اللي فيه بطء.';
+    } else if (devices.value === 'unknown' || distance.value === 'unknown') {
+      advice = 'جرّب جهازين جنب الراوتر. إذا البطء ظهر على الاثنين، افحص السرعة عبر كابل إن أمكن.';
+    }
+
+    const message = [
+      'مرحبًا، عندي بطء بالإنترنت وبدي مساعدة.',
+      'الأجهزة: ' + devices.selectedOptions[0].text,
+      'مكان البطء: ' + distance.selectedOptions[0].text,
+    ];
+    if (download.value !== '') {
+      message.push('سرعة التنزيل: ' + download.value + ' ميغابت/ثانية.');
+    }
+
+    result.textContent = advice;
+    link.href = 'https://wa.me/905524319544?text=' + encodeURIComponent(message.join('\n'));
+    contact.hidden = false;
+  });
+})();
+</script>
+
 <details><summary>الإنترنت بطيء رغم أن اشتراكي سريع، ماذا أفعل؟</summary><p>أوقف التنزيلات مؤقتاً، وافحص السرعة بجهاز واحد متصل بالمودم عبر كابل Ethernet إن أمكن. قارن النتيجة مع سرعة اشتراكك، وكرر الاختبار في أوقات مختلفة. إذا استمر البطء عبر الكابل، تواصل مع مزود الخدمة.</p><p><a href="https://www.turk.net/hiz-testi" rel="noopener">فحص سرعة الإنترنت</a></p></details>
 <details><summary>الواي فاي ضعيف في الغرف البعيدة</summary><p>ضع المودم في مكان مفتوح ومرتفع بعيداً عن المعادن والعوائق. جرّب شبكة 2.4 GHz للمسافات البعيدة و5 GHz بالقرب من المودم إذا كان يدعمها. للمنازل الكبيرة قد يفيد نظام Mesh.</p></details>
 <details><summary>الواي فاي متصل لكن الإنترنت لا يعمل</summary><p>جرّب جهازاً آخر، ثم أعد تشغيل المودم بفصل الكهرباء لمدة 30 ثانية وإعادتها. انتظر استقرار المؤشرات. لا تضغط زر RESET لأنه قد يمسح إعدادات الاتصال. إذا لم تعمل الخدمة على أي جهاز، راجع الدعم الرسمي.</p></details>
