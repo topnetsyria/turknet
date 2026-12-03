@@ -519,7 +519,12 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
           <select id="subscription-district-list" dir="ltr" disabled><option value="">اختر المنطقة</option></select></p>
           <p><label for="subscription-neighborhood-list">اختر الحي (Mahalle)</label><br>
           <select id="subscription-neighborhood-list" dir="ltr" disabled><option value="">اختر الحي</option></select></p>
-          <p class="small">اختياراتك بتتعبّى بالخانات تحت. إذا ما لقيت اسم الحي، اكتبه يدويًا مع الشارع ورقم البناء. إذا لصقت عنوانًا كاملًا بالأعلى، هو اللي رح ينحط بالرسالة.</p>
+          <div id="subscription-street-picker" hidden>
+            <p><label for="subscription-street-list">اختر الشارع (Cadde / Sokak)</label><br>
+            <select id="subscription-street-list" dir="auto" disabled><option value="">اختر الشارع</option></select></p>
+            <p id="subscription-street-status" role="status"></p>
+          </div>
+          <p class="small">الاختيارات بتتعبّى بالخانات تحت. قائمة الشوارع عم نجرّبها في يلدريم. إذا ما لقيت اسم الحي أو الشارع، فيك تكتبه يدويًا. إذا لصقت عنوانًا كاملًا بالأعلى، هو اللي رح ينحط بالرسالة.</p>
         </div>
         <p id="subscription-place-status" role="status"></p>
       </div>
@@ -587,6 +592,11 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   const copy = document.getElementById('subscription-copy-address');
   const copyStatus = document.getElementById('subscription-copy-status');
   let directory;
+  const streetPicker = document.getElementById('subscription-street-picker');
+  const street = document.getElementById('subscription-street-list');
+  const streetStatus = document.getElementById('subscription-street-status');
+  let yildirimStreets;
+
 
   function fillSelect(select, label, rows) {
     select.replaceChildren(new Option(label, ''), ...rows.map(([key, name]) => new Option(name, key)));
@@ -602,6 +612,7 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   }
 
   placeButton.addEventListener('click', async () => {
+    resetStreets();
     placeLists.hidden = false;
     placeButton.setAttribute('aria-expanded', 'true');
     if (directory) return;
@@ -623,6 +634,7 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   });
 
   province.addEventListener('change', () => {
+    resetStreets();
     const name = selectedName(province);
     if (name !== form.elements.province.value) {
       form.elements.province.value = name;
@@ -635,6 +647,7 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   });
 
   district.addEventListener('change', () => {
+    resetStreets();
     const name = selectedName(district);
     if (name !== form.elements.district.value) {
       form.elements.district.value = name;
@@ -648,6 +661,7 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   neighborhood.addEventListener('change', () => {
     form.elements.neighborhood.value = selectedName(neighborhood);
     if (neighborhood.value) document.getElementById('subscription-manual-address').open = true;
+    void loadStreets();
   });
 
   copy.addEventListener('click', async () => {
@@ -660,6 +674,45 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
       addressOutput.select();
       copyStatus.textContent = 'حددنا العنوان. اضغط «نسخ» من قائمة جهازك.';
     }
+  });
+
+
+  function resetStreets() {
+    if (street.value && form.elements.street.value === street.value) form.elements.street.value = '';
+    fillSelect(street, 'اختر الشارع', []);
+    streetPicker.hidden = true;
+    streetStatus.textContent = '';
+  }
+
+  async function loadStreets() {
+    resetStreets();
+    const districtId = district.value;
+    const neighborhoodName = neighborhood.value;
+    if (districtId !== '1859' || !neighborhoodName) return;
+    streetPicker.hidden = false;
+    streetStatus.textContent = 'عم نحمل أسماء الشوارع…';
+    const isCurrent = () => district.value === districtId && neighborhood.value === neighborhoodName;
+    try {
+      if (!yildirimStreets) {
+        const response = await fetch('/subscription-streets-yildirim-v1.json');
+        if (!response.ok) throw new Error('Street list unavailable');
+        const data = await response.json();
+        if (data.districtId !== Number(districtId)) throw new Error('Mismatched street list');
+        yildirimStreets = data.streets;
+      }
+      if (!isCurrent()) return;
+      const names = yildirimStreets[neighborhoodName] ?? [];
+      fillSelect(street, 'اختر الشارع', names.map((name) => [name, name]));
+      streetStatus.textContent = names.length ? '' : 'إذا ما لقيت شارعك، اكتبه بالخانة تحت.';
+    } catch {
+      if (isCurrent()) {
+        streetStatus.textContent = 'قائمة الشوارع ما تحمّلت. فيك تكتب اسم الشارع بالخانة تحت.';
+      }
+    }
+  }
+
+  street.addEventListener('change', () => {
+    if (street.value) form.elements.street.value = selectedName(street);
   });
 
   function openHelperFromLink() {
