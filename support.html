@@ -21,15 +21,38 @@ body.support-page .main{margin-top:12px;padding-bottom:24px}
 body.support-page #tn-site-quicknav{padding:5px 7px;background:rgba(37,39,44,.97)}
 body.support-page #tn-site-quicknav a{min-height:44px;padding-block:3px}
 }
+
+/* Scoped to the guided support tools. */
+#internet-help-tools{--help-ink:#123c42;--help-soft:#f4fbfa;--help-line:#a8d4cd;--help-mark:#16786d;--help-panel:#e7f6f2;--help-focus:#08786e;color:var(--help-ink);background:linear-gradient(135deg,var(--help-panel),var(--help-soft));border-color:var(--help-line);border-inline-start:4px solid var(--help-mark)}
+html[data-tn-theme="dark"] body #internet-help-tools{--help-ink:#d8f5ee;--help-soft:#172c31;--help-line:#416c68;--help-mark:#79dcc4;--help-panel:#193d3d;--help-focus:#8aebd4;background:linear-gradient(135deg,var(--help-panel),var(--help-soft))!important;border-color:var(--help-line)!important;border-inline-start-color:var(--help-mark)!important}
+body #internet-help-tools :is(h2,p,summary){color:var(--help-ink)!important}
+#internet-help-tools>p{margin-block-end:15px}
+#internet-help-tools details{background:var(--help-soft);border:1px solid var(--help-line);border-radius:13px;padding:0 14px;margin:9px 0 0}
+#internet-help-tools summary{display:flex;align-items:center;gap:9px;min-height:48px;cursor:pointer;font-weight:bold;list-style:none}
+#internet-help-tools summary::-webkit-details-marker{display:none}
+#internet-help-tools summary::before{content:"";flex:none;width:.48rem;height:.48rem;border-radius:50%;background:var(--help-mark)}
+#internet-help-tools summary::after{content:"";flex:none;margin-inline-start:auto;width:.46rem;height:.46rem;border-inline-end:2px solid var(--help-mark);border-block-end:2px solid var(--help-mark);transform:rotate(45deg);transition:transform 150ms ease-out}
+#internet-help-tools details[open] summary::after{transform:rotate(225deg)}
+#internet-help-tools details[open] summary{border-block-end:1px solid var(--help-line);margin-block-end:8px}
+#internet-help-tools .help-tool-content{padding-block-end:10px}
+body #internet-help-tools a:not(.btn){color:var(--help-focus)!important}
+body #internet-help-tools .btn{background:#09665b!important;color:#fff!important;border:1px solid transparent}
+#internet-help-tools :is(select,input){max-width:100%;padding:6px 8px;border:1px solid var(--help-line);border-radius:8px;background:var(--help-soft);color:var(--help-ink);font:inherit}
+#internet-help-tools :is(summary,a,button,select,input):focus-visible{outline:2px solid var(--help-focus);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#internet-help-tools details[open] .help-tool-content{animation:help-tools-open 150ms ease-out}@keyframes help-tools-open{from{opacity:.7;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}}
+@media(prefers-reduced-motion:reduce){#internet-help-tools summary::after{transition:none}}
 </style></head><body class="support-page"><div class="top">الدعم وإدارة الحساب يتطلبان استخدام قنوات TurkNet الرسمية</div><header class="hero"><div class="wrap"><nav class="nav"><a class="brand" href="index.html">TurkNet بالعربية</a><div class="navlinks"><a href="index.html">الرئيسية</a><a href="tariffs.html">الأسعار</a><a href="gigafiber.html">GigaFiber</a><a href="campaigns.html">العروض</a><a href="switching.html">الانتقال</a><a href="support.html">الدعم</a></div></nav><div class="hero-copy"><h1>الدعم والتواصل</h1><p>تذكر TurkNet أن الدعم متاح عبر قنوات رقمية وخدمة العملاء. استخدم الروابط الرسمية أدناه.</p></div></div></header><main class="wrap main"><section class="card"><div class="grid"><article class="tile"><h3>مركز الدعم</h3><p>معلومات المساعدة والأسئلة الشائعة.</p><a href="https://www.turk.net/destek" rel="noopener">افتح مركز الدعم الرسمي ←</a></article><article class="tile"><h3>خدمة العملاء والمبيعات الرسمية</h3><p>خط المعاملات السريعة والدعم الآلي على مدار الساعة:</p><a href="tel:4448875" style="display:block;margin:6px 0">اتصل بالدعم الرسمي · <bdi dir="ltr">444 88 75</bdi> ←</a><p>للاشتراكات الجديدة والمبيعات:</p><a href="tel:08502888081" style="display:block;margin:6px 0">اتصل بالمبيعات · <bdi dir="ltr">0850 288 80 81</bdi> ←</a></article><article class="tile"><h3>المعاملات الإلكترونية</h3><p>إدارة اشتراكك ومتابعة الخدمات تتم عبر بوابة العميل الرسمية.</p><a href="https://www.turk.net/online-islemler/login" rel="noopener">افتح بوابة العميل ←</a></article><article class="tile"><h3>تواصل مع الشركة</h3><p>بيانات وقنوات التواصل الرسمية.</p><a href="https://www.turk.net/iletisim" rel="noopener">صفحة التواصل ←</a></article>
 <article class="tile">
   <h3>فحص سرعة الإنترنت</h3>
   <p>قِس سرعة التنزيل والرفع لاتصالك الحالي باستخدام أداة TurkNet الرسمية.</p>
   <a href="https://www.turk.net/hiz-testi" rel="noopener">ابدأ فحص السرعة ←</a>
 </article>
-</div><p class="callout">الروابط الخارجية تفتح صفحات TurkNet وقد تكون باللغة التركية. هذه النسخة العربية لا تمثل القناة الرسمية ولا تطلب منك تسجيل الدخول.</p></section><style>.subpage-ad-trial{max-width:100%;margin:24px auto;display:flex;justify-content:center;align-items:center;overflow:hidden;min-height:250px}.subpage-ad-trial iframe{display:block;max-width:100%;border:0}</style><section class="card"><h2>أسئلة شائعة</h2><details><summary>كيف أعرف السرعة المتاحة في عنواني؟</summary><p>استخدم <a href="https://www.turk.net/internet-hiz-altyapi-sorgulama">فحص التغطية الرسمي</a>؛ تختلف السرعات بحسب البنية التحتية.</p></details><details><summary>أين أجد الأسعار ورسوم التركيب؟</summary><p>راجع <a href="/tariffs.html">صفحة الأسعار</a> ثم تأكد من التعرفة الرسمية قبل التسجيل.</p></details><details><summary>كيف أدير اشتراكي أو أطلب الدعم؟</summary><p>عبر <a href="https://www.turk.net/online-islemler/login">بوابة العميل الرسمية</a> أو مركز الدعم. موقعنا دليل مستقل.</p></details><details><summary>كيف أفحص سرعة الإنترنت؟</summary><p>استخدم <a href="https://www.turk.net/hiz-testi">أداة فحص السرعة الرسمية</a>.</p></details></section><section class="card" id="internet-troubleshooting" aria-labelledby="troubleshooting-title"><h2 id="troubleshooting-title">دليل حل مشاكل الإنترنت والواي فاي في تركيا</h2><p>خطوات بسيطة تساعدك على تحديد سبب المشكلة قبل التواصل مع مزود الخدمة.</p>
+</div><p class="callout">الروابط الخارجية تفتح صفحات TurkNet وقد تكون باللغة التركية. هذه النسخة العربية لا تمثل القناة الرسمية ولا تطلب منك تسجيل الدخول.</p></section><style>.subpage-ad-trial{max-width:100%;margin:24px auto;display:flex;justify-content:center;align-items:center;overflow:hidden;min-height:250px}.subpage-ad-trial iframe{display:block;max-width:100%;border:0}</style><section class="card"><h2>أسئلة شائعة</h2><details><summary>كيف أعرف السرعة المتاحة في عنواني؟</summary><p>استخدم <a href="https://www.turk.net/internet-hiz-altyapi-sorgulama">فحص التغطية الرسمي</a>؛ تختلف السرعات بحسب البنية التحتية.</p></details><details><summary>أين أجد الأسعار ورسوم التركيب؟</summary><p>راجع <a href="/tariffs.html">صفحة الأسعار</a> ثم تأكد من التعرفة الرسمية قبل التسجيل.</p></details><details><summary>كيف أدير اشتراكي أو أطلب الدعم؟</summary><p>عبر <a href="https://www.turk.net/online-islemler/login">بوابة العميل الرسمية</a> أو مركز الدعم. موقعنا دليل مستقل.</p></details><details><summary>كيف أفحص سرعة الإنترنت؟</summary><p>استخدم <a href="https://www.turk.net/hiz-testi">أداة فحص السرعة الرسمية</a>.</p></details></section><section class="card" id="internet-help-tools" aria-labelledby="internet-help-title">
+<h2 id="internet-help-title">أدوات مساعدة الإنترنت</h2>
+<p>شخّص البطء بخطوتين أو تحقّق من التغطية قبل الاشتراك.</p>
 <details id="slow-internet-check">
 <summary>الإنترنت عندي بطيء · فحص سريع</summary>
+<div class="help-tool-content">
 <p>جاوب عن سؤالين لنقترح أول خطوة. إذا فحصت السرعة، فيك تضيف النتيجة لرسالة الدعم.</p>
 <p><a href="https://www.turk.net/hiz-testi" target="_blank" rel="noopener">افتح فحص السرعة في علامة تبويب جديدة ←</a></p>
 <form id="slow-internet-form">
@@ -54,14 +77,17 @@ body.support-page #tn-site-quicknav a{min-height:44px;padding-block:3px}
   <p id="slow-internet-contact" hidden><a class="btn light" target="_blank" rel="noopener">افتح الرسالة في واتساب</a></p>
 </form>
 <noscript><p>يمكنك إجراء فحص السرعة وقراءة خطوات حل المشكلة أدناه.</p></noscript>
+</div>
 </details>
 <details id="coverage-check">
 <summary>افحص التغطية قبل الاشتراك</summary>
+<div class="help-tool-content">
 <ol>
   <li>افتح فحص التغطية الرسمي واختر عنوانك. <span lang="tr" dir="ltr">İl</span> تعني الولاية، و<span lang="tr" dir="ltr">İlçe</span> المنطقة، و<span lang="tr" dir="ltr">Mahalle</span> الحي.</li>
   <li>راجع نوع البنية التحتية والسرعة المتاحة لعنوانك. <span lang="tr" dir="ltr">Altyapı</span> تعني البنية التحتية، و<span lang="tr" dir="ltr">Hız</span> تعني السرعة.</li>
 </ol>
 <p><a href="https://www.turk.net/internet-hiz-altyapi-sorgulama" rel="noopener">افتح فحص التغطية الرسمي ←</a></p>
+</div>
 </details>
 <script>
 (() => {
@@ -106,6 +132,8 @@ body.support-page #tn-site-quicknav a{min-height:44px;padding-block:3px}
 })();
 </script>
 
+</section>
+<section class="card" id="internet-troubleshooting" aria-labelledby="troubleshooting-title"><h2 id="troubleshooting-title">دليل حل مشاكل الإنترنت والواي فاي في تركيا</h2><p>خطوات بسيطة تساعدك على تحديد سبب المشكلة قبل التواصل مع مزود الخدمة.</p>
 <details><summary>الإنترنت بطيء رغم أن اشتراكي سريع، ماذا أفعل؟</summary><p>أوقف التنزيلات مؤقتاً، وافحص السرعة بجهاز واحد متصل بالمودم عبر كابل Ethernet إن أمكن. قارن النتيجة مع سرعة اشتراكك، وكرر الاختبار في أوقات مختلفة. إذا استمر البطء عبر الكابل، تواصل مع مزود الخدمة.</p><p><a href="https://www.turk.net/hiz-testi" rel="noopener">فحص سرعة الإنترنت</a></p></details>
 <details><summary>الواي فاي ضعيف في الغرف البعيدة</summary><p>ضع المودم في مكان مفتوح ومرتفع بعيداً عن المعادن والعوائق. جرّب شبكة 2.4 GHz للمسافات البعيدة و5 GHz بالقرب من المودم إذا كان يدعمها. للمنازل الكبيرة قد يفيد نظام Mesh.</p></details>
 <details><summary>الواي فاي متصل لكن الإنترنت لا يعمل</summary><p>جرّب جهازاً آخر، ثم أعد تشغيل المودم بفصل الكهرباء لمدة 30 ثانية وإعادتها. انتظر استقرار المؤشرات. لا تضغط زر RESET لأنه قد يمسح إعدادات الاتصال. إذا لم تعمل الخدمة على أي جهاز، راجع الدعم الرسمي.</p></details>
