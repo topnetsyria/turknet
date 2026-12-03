@@ -510,12 +510,8 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   <p>فيك تفحص التغطية عند المزود. ولتستفسر معنا، الصق العنوان أو اكتبه بخانات منفصلة حتى لو ما ظهر لك نتيجة للفحص.</p>
   <p><a href="https://www.turk.net/internet-hiz-altyapi-sorgulama" target="_blank" rel="noopener">افتح فحص التغطية الرسمي ←</a></p>
   <form id="subscription-helper-form">
-    <p><label for="subscription-address">العنوان الكامل</label><br>
-    <textarea id="subscription-address" name="address" rows="2" maxlength="360" dir="auto" placeholder="الصق العنوان هون إذا عندك النص جاهز"></textarea></p>
-    <details>
-      <summary>اختَر أو اكتب العنوان بخانات منفصلة</summary>
       <div id="subscription-place-picker">
-        <button class="btn light" type="button" id="subscription-load-places">اختَر الولاية والمنطقة والحي من القوائم</button>
+        <button class="btn light" type="button" id="subscription-load-places" aria-controls="subscription-place-lists" aria-expanded="false">اختَر الولاية والمنطقة والحي من القوائم</button>
         <div id="subscription-place-lists" hidden>
           <p><label for="subscription-province-list">اختر الولاية (İl)</label><br>
           <select id="subscription-province-list" dir="ltr" disabled><option value="">اختر الولاية</option></select></p>
@@ -527,6 +523,10 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
         </div>
         <p id="subscription-place-status" role="status"></p>
       </div>
+    <p><label for="subscription-address">العنوان الكامل</label><br>
+    <textarea id="subscription-address" name="address" rows="2" maxlength="360" dir="auto" placeholder="الصق العنوان هون إذا عندك النص جاهز"></textarea></p>
+    <details id="subscription-manual-address">
+      <summary>كمّل العنوان أو اكتبه يدويًا</summary>
       <p><label for="sub-province">الولاية / المحافظة (İl)</label><br>
       <input id="sub-province" name="province" type="text" maxlength="80" dir="auto" placeholder="Bursa"></p>
       <p><label for="sub-district">المنطقة / البلدية (İlçe)</label><br>
@@ -614,6 +614,7 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 
   placeButton.addEventListener('click', () => {
     placeLists.hidden = false;
+    placeButton.setAttribute('aria-expanded', 'true');
     clearSelect(province, 'اختر الولاية');
     clearSelect(district, 'اختر المنطقة');
     clearSelect(neighborhood, 'اختر الحي');
@@ -648,6 +649,7 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 
   neighborhood.addEventListener('change', () => {
     form.elements.neighborhood.value = selectedName(neighborhood);
+    if (neighborhood.value) document.getElementById('subscription-manual-address').open = true;
   });
 
   function openHelperFromLink() {
