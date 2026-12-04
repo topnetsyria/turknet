@@ -10,5 +10,17 @@
         "1F:2D:8F:DC:5C:BD:9A:23:0F:A2:45:26:8F:4D:26:E4:02:7E:60:85:18:8D:EB:3B:74:11:FD:BA:03:20:CD:E9"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "live.turknet.player",
+      "sha256_cert_fingerprints": [
+        "30:3A:5C:B7:CB:24:F0:07:EF:44:3C:00:04:CC:5D:21:51:C4:35:53:56:B3:5F:08:E3:52:88:75:DF:41:E9:AB"
+      ]
+    }
   }
 ]
