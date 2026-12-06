@@ -10,7 +10,9 @@ from functools import lru_cache
 NAME='Turk Live Lite | تورك لايف'
 BG='#101722'; PANEL='#1b2939'; FG='#f2f6ff'; ACCENT='#327fa8'; MUTED='#a8bed1'
 PAGE=100
-VERSION='1.3.2'
+BAR='#252b32'; BAR_HOVER='#364c56'; BAR_ACCENT='#39c3c9'
+QUALITY_MODES={'auto':None,'low':'min','medium':'1800000','hd':'3500000','high':'max'}
+VERSION='1.3.3'
 UPDATE_URL='https://turknet.live/lite.py'
 LOGO64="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"
 # Explicit Arabic shaping for legacy Tk, independent of external libraries.
@@ -81,10 +83,10 @@ class App:
     def __init__(self,root):
         self.root=root; root.title('Turk Live Lite '+VERSION); root.geometry('1000x580'); root.minsize(640,400); root.configure(bg=BG)
         self.db=connect(); self.events=queue.Queue(); self.busy=False; self.player=None; self.offset=0; self.rows=[]; self.groups=[]; self.job=None; self.playing=None; self.full=False; self.external=False; self.ipc=BASE/('mpv-'+str(os.getpid())+'.sock'); self.keyfile=BASE/('keys-'+str(os.getpid())+'.txt'); self.keyfile.write_text(''); self.keypos=0; self.hidejob=None; self.updating=False; self.lua=BASE/('remote-'+str(os.getpid())+'.lua'); self.remote_script()
-        self.lists_hidden=False; self.approved_url=None; self.global_search=False; self.sleepjob=None; self.infojob=None; self.reconnect_count=0; self.manual_stop=True; self.started=0; self.last_position=0; self.last_duration=0; self.grid_favorites=False; self.auto_next=True; self.auto_retry=True; self.retryjob=None; self.last_saved=0
+        self.quality_mode='auto'; self.lists_hidden=False; self.approved_url=None; self.global_search=False; self.sleepjob=None; self.infojob=None; self.reconnect_count=0; self.manual_stop=True; self.started=0; self.last_position=0; self.last_duration=0; self.grid_favorites=False; self.auto_next=True; self.auto_retry=True; self.retryjob=None; self.last_saved=0
         self.configfile=BASE/'preferences.json'
         try:
-            prefs=json.loads(self.configfile.read_text()); self.auto_next=bool(prefs.get('auto_next',True)); self.auto_retry=bool(prefs.get('auto_retry',True)); self.grid_favorites=bool(prefs.get('grid',False))
+            prefs=json.loads(self.configfile.read_text()); self.auto_next=bool(prefs.get('auto_next',True)); self.auto_retry=bool(prefs.get('auto_retry',True)); self.grid_favorites=bool(prefs.get('grid',False)); self.quality_mode=prefs.get('quality_mode','auto'); self.quality_mode=self.quality_mode if self.quality_mode in QUALITY_MODES else 'auto'
         except (OSError,ValueError): pass
         if URL.exists():
             old=URL.read_text().strip()
@@ -113,11 +115,23 @@ class App:
         video=tk.Frame(body,bg=BG); self.video=video; body.add(video,minsize=190)
         self.now=tk.StringVar(value='Turk Live Lite'); self.nowlabel=tk.Label(video,textvariable=self.now,bg=BG,fg=FG,wraplength=300); self.nowlabel.pack(fill='x',pady=3); self.quality=tk.StringVar(value=''); self.qualitylabel=tk.Label(video,textvariable=self.quality,bg=BG,fg=MUTED); self.qualitylabel.pack(fill='x')
         self.screen=tk.Frame(video,bg='black',width=300,height=220); self.screen.pack(fill='both',expand=True)
-        controls=tk.Frame(video,bg=BG); self.controls=controls; controls.pack(fill='x')
-        for label,cmd in [('◀',lambda:self.zap(-1)),('▶',lambda:self.zap(1)),('⏯',lambda:self.send(['cycle','pause'])),('−',lambda:self.send(['add','volume',-5])),('+',lambda:self.send(['add','volume',5])),('▤',self.toggle_lists),('⛶',self.fullscreen),('■',self.stop)]:
-            self.button(controls,label,cmd).pack(side='left',expand=True,fill='x')
-        self.modebutton=self.button(video,'نافذة مستقلة / مدمجة',self.toggle_external); self.modebutton.pack(fill='x'); self.extra=tk.Frame(video,bg=BG); self.extra.pack(fill='x'); self.seekvar=tk.DoubleVar(value=0); self.seeking=False; self.seekbar=ttk.Scale(self.extra,from_=0,to=100,variable=self.seekvar); self.seekbar.pack(fill='x'); self.seekbar.bind('<ButtonPress-1>',lambda e:setattr(self,'seeking',True)); self.seekbar.bind('<ButtonRelease-1>',self.seek_release); self.seekbar.pack_forget(); self.times=tk.StringVar(value=''); self.timelabel=tk.Label(self.extra,textvariable=self.times,bg=BG,fg=MUTED); self.timelabel.pack(fill='x'); self.timelabel.pack_forget(); self.extrabuttons=tk.Frame(self.extra,bg=BG); self.extrabuttons.pack(fill='x');
-        for label,cmd in [('لقطة',self.screenshot),('الصوت',lambda:self.tracks('audio')),('الترجمة',lambda:self.tracks('sub')),('النوم',self.sleep_timer)]: self.button(self.extrabuttons,label,cmd).pack(side='left',expand=True,fill='x')
+        # Compact charcoal dock; no compositor or extra GUI libraries required.
+        self.dock=tk.Frame(video,bg=BAR,highlightthickness=1,highlightbackground='#35434b'); self.dock.pack(fill='x',padx=2,pady=2)
+        self.extra=tk.Frame(self.dock,bg=BAR); self.extra.pack(fill='x')
+        self.seekvar=tk.DoubleVar(value=0); self.seeking=False
+        style.configure('Lite.Horizontal.TScale',background=BAR,troughcolor='#44535c',sliderlength=12,borderwidth=0)
+        self.seekbar=ttk.Scale(self.extra,from_=0,to=100,variable=self.seekvar,style='Lite.Horizontal.TScale')
+        self.seekbar.bind('<ButtonPress-1>',lambda e:setattr(self,'seeking',True)); self.seekbar.bind('<ButtonRelease-1>',self.seek_release)
+        self.times=tk.StringVar(value=''); self.timelabel=tk.Label(self.extra,textvariable=self.times,bg=BAR,fg=MUTED,font=('Sans',8))
+        self.extrabuttons=tk.Frame(self.extra,bg=BAR); self.extrabuttons.pack(fill='x')
+        controls=tk.Frame(self.dock,bg=BAR); self.controls=controls; controls.pack(fill='x')
+        items=[('▤','القوائم',self.toggle_lists),('◀','السابق',lambda:self.zap(-1)),('⏯','تشغيل / إيقاف مؤقت',lambda:self.send(['cycle','pause'])),('▶','التالي',lambda:self.zap(1)),('−','خفض الصوت',lambda:self.send(['add','volume',-5])),('+','رفع الصوت',lambda:self.send(['add','volume',5])),('◉','لقطة شاشة',self.screenshot),('♫','الصوت',lambda:self.tracks('audio')),('CC','الترجمة',lambda:self.tracks('sub')),('◷','مؤقت النوم',self.sleep_timer),('HD','جودة البث',self.quality_settings),('▣','مشغل مستقل / مدمج',self.toggle_external),('⛶','ملء الشاشة',self.fullscreen),('■','إيقاف',self.stop)]
+        for i,(glyph,label,cmd) in enumerate(items):
+            btn=self.dock_button(controls,glyph,label,cmd)
+            # Two short rows keep icons accessible in a narrow embedded pane.
+            btn.grid(row=i//7,column=i%7,sticky='ew',padx=1,pady=1)
+            controls.grid_columnconfigure(i%7,weight=1)
+            if glyph=='HD': self.qualitybutton=btn
         foot=tk.Frame(root,bg=BG); self.foot=foot; foot.pack(fill='x',padx=12,pady=(0,8)); self.status=tk.StringVar(value=rtl('جاهز')); tk.Label(foot,textvariable=self.status,bg=BG,fg=MUTED).pack(side='left'); self.clock=tk.StringVar(); tk.Label(foot,textvariable=self.clock,bg=BG,fg=MUTED).pack(side='left',padx=5);
         for label,cmd in [('تشغيل',self.play),('♡',self.favorite),('صفحة تالية',lambda:self.page(1)),('صفحة سابقة',lambda:self.page(-1))]: self.button(foot,label,cmd).pack(side='right',padx=3)
         self.loadgroups(); self.show(); root.after(150,self.poll); root.protocol('WM_DELETE_WINDOW',self.close); root.bind('<Escape>',lambda e:self.back()); root.bind('<Prior>',lambda e:self.zap(-1)); root.bind('<Next>',lambda e:self.zap(1)); root.bind('<Up>',lambda e:self.remote_key(e,'prev')); root.bind('<Down>',lambda e:self.remote_key(e,'next')); root.bind('<Left>',lambda e:self.remote_key(e,'minus')); root.bind('<Right>',lambda e:self.remote_key(e,'plus')); root.bind('<Return>',lambda e:self.remote_key(e,'enter')); root.bind('<Motion>',lambda e:self.reveal() if self.full else None); root.bind('<F2>',lambda e:self.toggle_lists()); root.after(100,self.read_keys); root.after(1500,self.monitor_player); root.after(1000,self.tick_clock)
@@ -276,6 +290,8 @@ class App:
         else:
             self.stop(); self.root.update_idletasks()
             args=['mpv','--hwdec=auto','--force-window=yes','--no-terminal','--input-ipc-server='+str(self.ipc),'--script='+str(self.lua)]
+            rate=QUALITY_MODES.get(self.quality_mode)
+            if rate is not None: args+=['--hls-bitrate='+rate]
             if not self.external and os.environ.get('DISPLAY'): args+=['--wid='+str(self.screen.winfo_id())]
             try: self.player=subprocess.Popen(args+['--',r[3]],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             except OSError: messagebox.showerror('Turk Live Lite',rtl('تعذر تشغيل MPV')); return
@@ -335,16 +351,42 @@ class App:
         elif action=='motion' and self.full: self.reveal()
     def reveal(self):
         if self.hidejob: self.root.after_cancel(self.hidejob); self.hidejob=None
-        if not self.nowlabel.winfo_manager(): self.nowlabel.pack(fill='x',pady=3,before=self.screen)
-        if not self.controls.winfo_manager(): self.controls.pack(fill='x')
-        if not self.modebutton.winfo_manager(): self.modebutton.pack(fill='x')
+        if not self.nowlabel.winfo_manager(): self.nowlabel.pack(fill='x',pady=1,before=self.screen)
         if not self.qualitylabel.winfo_manager(): self.qualitylabel.pack(fill='x',before=self.screen)
-        if not self.extra.winfo_manager(): self.extra.pack(fill='x')
+        if not self.dock.winfo_manager(): self.dock.pack(fill='x',padx=2,pady=2)
         if self.full: self.hidejob=self.root.after(5000,self.hide_controls)
     def hide_controls(self):
         self.hidejob=None
         if self.full:
-            self.controls.pack_forget(); self.modebutton.pack_forget(); self.nowlabel.pack_forget(); self.qualitylabel.pack_forget(); self.extra.pack_forget()
+            self.dock.pack_forget(); self.nowlabel.pack_forget(); self.qualitylabel.pack_forget()
+    def dock_button(self,parent,glyph,label,cmd):
+        b=tk.Button(parent,text=glyph,command=cmd,bg=BAR,fg=FG,activebackground=BAR_HOVER,activeforeground=BAR_ACCENT,relief='flat',borderwidth=0,highlightthickness=0,font=('Sans',10),padx=2,pady=1,takefocus=True)
+        def enter(e):
+            b.configure(fg=BAR_ACCENT); self.status.set(rtl(label))
+        b.bind('<Enter>',enter); b.bind('<Leave>',lambda e:b.configure(fg=FG))
+        return b
+    def quality_settings(self):
+        dlg=tk.Toplevel(self.root); dlg.title('Stream quality'); dlg.configure(bg=BG); dlg.transient(self.root)
+        choices=[('auto','تلقائي / إعداد المشغل'),('low','أقل جودة متاحة'),('medium','اقتصادي - 1.8 Mbps'),('hd','متوازن - 3.5 Mbps'),('high','أعلى جودة متاحة')]
+        v=tk.StringVar(value=self.quality_mode)
+        tk.Label(dlg,text=rtl('اختيار جودة HLS المتاحة من السيرفر'),bg=BG,fg=FG).pack(padx=12,pady=8)
+        for key,label in choices:
+            tk.Radiobutton(dlg,text=rtl(label),variable=v,value=key,bg=BG,fg=FG,selectcolor=PANEL,activebackground=BG,activeforeground=FG).pack(anchor='e',padx=12,pady=3)
+        tk.Label(dlg,text=rtl('لا تتغير الجودة إذا كان المصدر يوفر بثا واحدا فقط'),bg=BG,fg=MUTED,wraplength=330).pack(padx=12,pady=6)
+        def apply():
+            new=v.get(); dlg.destroy()
+            if new==self.quality_mode: return
+            self.quality_mode=new; self.save_prefs()
+            if self.playing:
+                row=self.playing; self.save_position()
+                # Restart MPV so the selection applies before opening the HLS demuxer.
+                if self.player and self.player.poll() is None:
+                    self.player.terminate()
+                    try: self.player.wait(timeout=.5)
+                    except subprocess.TimeoutExpired: self.player.kill(); self.player.wait()
+                self.player=None; self.start(row)
+            self.status.set(rtl('تم حفظ تفضيل جودة البث'))
+        self.button(dlg,'تطبيق',apply).pack(fill='x',padx=12,pady=6)
     def resume_last(self):
         p=BASE/'last.txt'
         if not p.exists(): return
@@ -360,7 +402,7 @@ class App:
         self.start(r[:4])
     def settings(self):
         dlg=tk.Toplevel(self.root); dlg.title('Turk Live Lite '+VERSION); dlg.configure(bg=BG); dlg.transient(self.root)
-        for label,cmd in [('تحديث التطبيق',self.update_app),('إنشاء اختصار',self.shortcut),('آخر قناة',self.resume_last),('إضافة اشتراك',self.source),('تحديث القوائم',self.refresh),('الاشتراكات المحفوظة',self.accounts),('إعدادات التشغيل',self.playback_settings),('مؤقت النوم',self.sleep_timer),('تنظيف الكاش',self.clean_cache),('حالة الاشتراك',self.subscription_info),('ترتيب الفئات',self.sort_groups),('الفئات المخفية',self.manage_hidden),('تغيير رمز القفل',self.change_pin)]:
+        for label,cmd in [('تحديث التطبيق',self.update_app),('إنشاء اختصار',self.shortcut),('آخر قناة',self.resume_last),('إضافة اشتراك',self.source),('تحديث القوائم',self.refresh),('الاشتراكات المحفوظة',self.accounts),('إعدادات التشغيل',self.playback_settings),('مؤقت النوم',self.sleep_timer),('تنظيف الكاش',self.clean_cache),('جودة البث',self.quality_settings),('حالة الاشتراك',self.subscription_info),('ترتيب الفئات',self.sort_groups),('الفئات المخفية',self.manage_hidden),('تغيير رمز القفل',self.change_pin)]:
             self.button(dlg,label,lambda cmd=cmd:(dlg.destroy(),cmd())).pack(fill='x',padx=15,pady=5)
     def shortcut(self):
         try:
@@ -424,7 +466,7 @@ class App:
         u=urllib.parse.urlsplit(URL.read_text().strip()); count=self.db.execute('SELECT count(*) FROM channels').fetchone()[0]
         messagebox.showinfo('Turk Live Lite',rtl('السيرفر: '+str(u.hostname or '')+'\nالعناصر: '+str(count)+'\nانتهاء الاشتراك: غير متاح من قائمة M3U'))
     def save_prefs(self):
-        self.configfile.write_text(json.dumps({'auto_next':self.auto_next,'auto_retry':self.auto_retry,'grid':self.grid_favorites}))
+        self.configfile.write_text(json.dumps({'auto_next':self.auto_next,'auto_retry':self.auto_retry,'grid':self.grid_favorites,'quality_mode':self.quality_mode}))
     def playback_settings(self):
         dlg=tk.Toplevel(self.root); dlg.title('Playback'); dlg.configure(bg=BG); dlg.transient(self.root)
         options=[('تشغيل الحلقة التالية تلقائيا','auto_next'),('إعادة الاتصال تلقائيا','auto_retry'),('المفضلة: عرض مختصر','grid_favorites')]
