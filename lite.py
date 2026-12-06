@@ -10,7 +10,7 @@ from functools import lru_cache
 NAME='Turk Live Lite | تورك لايف'
 BG='#101722'; PANEL='#1b2939'; FG='#f2f6ff'; ACCENT='#327fa8'; MUTED='#a8bed1'
 PAGE=100
-VERSION='1.3.1'
+VERSION='1.3.2'
 UPDATE_URL='https://turknet.live/lite.py'
 LOGO64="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"
 # Explicit Arabic shaping for legacy Tk, independent of external libraries.
@@ -66,6 +66,7 @@ def connect(path=DB):
     c.execute('CREATE INDEX IF NOT EXISTS history_seen ON history(seen DESC)')
     c.execute('CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY,name TEXT,source TEXT UNIQUE)')
     c.execute('CREATE TABLE IF NOT EXISTS locked_channels(url TEXT PRIMARY KEY)')
+    c.execute('CREATE TABLE IF NOT EXISTS hidden_groups(kind TEXT,grp TEXT,PRIMARY KEY(kind,grp))')
     c.execute('CREATE TABLE IF NOT EXISTS group_order(kind TEXT,grp TEXT,position INTEGER,PRIMARY KEY(kind,grp))')
     c.commit()
     return c
@@ -201,7 +202,7 @@ class App:
         if k=='المفضلة': sql='SELECT DISTINCT grp FROM channels WHERE url IN (SELECT url FROM favorites) ORDER BY grp'; args=()
         elif k=='الأخيرة': sql='SELECT DISTINCT grp FROM channels WHERE url IN (SELECT url FROM history) ORDER BY grp'; args=()
         else: sql='SELECT DISTINCT grp FROM channels WHERE kind=? ORDER BY grp'; args=(k,)
-        groups=[r[0] for r in self.db.execute(sql,args)]; ranks=dict(self.db.execute('SELECT grp,position FROM group_order WHERE kind=?',(k,))); groups.sort(key=lambda g:(ranks.get(g,1000000),g.casefold())); self.groups=['الكل']+groups
+        groups=[r[0] for r in self.db.execute(sql,args)]; ranks=dict(self.db.execute('SELECT grp,position FROM group_order WHERE kind=?',(k,))); groups.sort(key=lambda g:(ranks.get(g,1000000),g.casefold())); hidden={r[0] for r in self.db.execute('SELECT grp FROM hidden_groups WHERE kind=?',(k,))}; self.groups=['الكل']+[g for g in groups if g not in hidden]
         self.groupbox.delete(0,'end'); self.groupbox.insert('end',*[rtl(g) for g in self.groups]); self.groupbox.selection_set(0)
     def debounce(self,*_):
         if self.job: self.root.after_cancel(self.job)
@@ -217,6 +218,8 @@ class App:
         elif k=='الأخيرة': where.append('url IN (SELECT url FROM history)')
         else: where.append('kind=?'); args.append(k)
         if not (self.global_search and self.search.get().strip()) and sel and sel[0]>0: where.append('grp=?'); args.append(self.groups[sel[0]])
+        if k not in ('المفضلة','الأخيرة') or (self.global_search and self.search.get().strip()): where.append('NOT EXISTS (SELECT 1 FROM hidden_groups h WHERE h.grp=channels.grp AND h.kind=channels.kind)')
+        where.append('NOT EXISTS (SELECT 1 FROM hidden_groups h WHERE h.grp=channels.grp AND h.kind=?)'); args.append(k)
         for word in self.search.get().split(): where.append('name LIKE ?'); args.append('%'+word+'%')
         order='(SELECT seen FROM history WHERE history.url=channels.url) DESC,id' if k=='الأخيرة' and not self.global_search else 'id'
         if k=='المسلسلات' and not self.global_search: order='name COLLATE NOCASE,id'
@@ -357,7 +360,7 @@ class App:
         self.start(r[:4])
     def settings(self):
         dlg=tk.Toplevel(self.root); dlg.title('Turk Live Lite '+VERSION); dlg.configure(bg=BG); dlg.transient(self.root)
-        for label,cmd in [('تحديث التطبيق',self.update_app),('إنشاء اختصار',self.shortcut),('آخر قناة',self.resume_last),('إضافة اشتراك',self.source),('تحديث القوائم',self.refresh),('الاشتراكات المحفوظة',self.accounts),('إعدادات التشغيل',self.playback_settings),('مؤقت النوم',self.sleep_timer),('تنظيف الكاش',self.clean_cache),('حالة الاشتراك',self.subscription_info),('ترتيب الفئات',self.sort_groups),('تغيير رمز القفل',self.change_pin)]:
+        for label,cmd in [('تحديث التطبيق',self.update_app),('إنشاء اختصار',self.shortcut),('آخر قناة',self.resume_last),('إضافة اشتراك',self.source),('تحديث القوائم',self.refresh),('الاشتراكات المحفوظة',self.accounts),('إعدادات التشغيل',self.playback_settings),('مؤقت النوم',self.sleep_timer),('تنظيف الكاش',self.clean_cache),('حالة الاشتراك',self.subscription_info),('ترتيب الفئات',self.sort_groups),('الفئات المخفية',self.manage_hidden),('تغيير رمز القفل',self.change_pin)]:
             self.button(dlg,label,lambda cmd=cmd:(dlg.destroy(),cmd())).pack(fill='x',padx=15,pady=5)
     def shortcut(self):
         try:
@@ -532,9 +535,53 @@ class App:
     def toggle_lists(self):
         self.set_lists(self.lists_hidden); self.reveal()
     def group_menu(self,event):
+        if not self.groups: return
         i=self.groupbox.nearest(event.y)
-        if i>0: self.groupbox.selection_clear(0,'end'); self.groupbox.selection_set(i); self.reset()
-        self.sort_groups()
+        menu=tk.Menu(self.root,tearoff=0)
+        if 0<i<len(self.groups):
+            g=self.groups[i]; self.groupbox.selection_clear(0,'end'); self.groupbox.selection_set(i); self.reset()
+            menu.add_command(label=rtl('نقل للأعلى'),command=lambda:self.move_group(g,-1))
+            menu.add_command(label=rtl('نقل للأسفل'),command=lambda:self.move_group(g,1))
+            menu.add_command(label=rtl('نقل إلى البداية'),command=lambda:self.move_group(g,-len(self.groups)))
+            menu.add_separator()
+            menu.add_command(label=rtl('إخفاء التصنيف'),command=lambda:self.hide_group(g))
+        menu.add_command(label=rtl('ترتيب الفئات'),command=self.sort_groups)
+        menu.add_command(label=rtl('الفئات المخفية'),command=self.manage_hidden)
+        try: menu.tk_popup(event.x_root,event.y_root)
+        finally: menu.grab_release()
+    def move_group(self,g,delta):
+        groups=list(self.groups[1:])
+        if g not in groups: return
+        i=groups.index(g); groups.pop(i); j=max(0,min(len(groups),i+delta)); groups.insert(j,g)
+        k=self.kind.get()
+        self.db.executemany('INSERT OR REPLACE INTO group_order VALUES(?,?,?)',[(k,name,n) for n,name in enumerate(groups)])
+        self.db.commit(); self.loadgroups()
+        if g in self.groups:
+            self.groupbox.selection_clear(0,'end'); self.groupbox.selection_set(self.groups.index(g)); self.groupbox.see(self.groups.index(g))
+        self.reset()
+    def hide_group(self,g):
+        if not messagebox.askyesno('Turk Live Lite',rtl('إخفاء التصنيف: '+g+'؟')): return
+        self.db.execute('INSERT OR IGNORE INTO hidden_groups VALUES(?,?)',(self.kind.get(),g)); self.db.commit(); self.loadgroups(); self.reset()
+    def manage_hidden(self):
+        dlg=tk.Toplevel(self.root); dlg.title('Hidden categories'); dlg.configure(bg=BG); dlg.transient(self.root)
+        box=tk.Listbox(dlg,bg=PANEL,fg=FG,width=48,height=12,exportselection=False); box.pack(fill='both',expand=True,padx=10,pady=10)
+        rows=[]
+        def draw():
+            rows[:]=list(self.db.execute('SELECT kind,grp FROM hidden_groups ORDER BY kind,grp'))
+            box.delete(0,'end')
+            for kind,g in rows: box.insert('end',rtl(kind+' | '+g))
+            if rows: box.selection_set(0)
+        def restore():
+            sel=box.curselection()
+            if not sel: return
+            self.db.execute('DELETE FROM hidden_groups WHERE kind=? AND grp=?',rows[sel[0]]); self.db.commit(); draw(); self.loadgroups(); self.reset()
+        def restore_all():
+            if not messagebox.askyesno('Turk Live Lite',rtl('إظهار جميع التصنيفات؟'),parent=dlg): return
+            self.db.execute('DELETE FROM hidden_groups'); self.db.commit(); draw(); self.loadgroups(); self.reset()
+        self.button(dlg,'إظهار المحدد',restore).pack(fill='x',padx=10,pady=3)
+        self.button(dlg,'إظهار الكل',restore_all).pack(fill='x',padx=10,pady=3)
+        self.button(dlg,'إغلاق',dlg.destroy).pack(fill='x',padx=10,pady=3)
+        draw()
     def sort_groups(self):
         k=self.kind.get(); dlg=tk.Toplevel(self.root); dlg.title('Group order'); dlg.configure(bg=BG); dlg.transient(self.root)
         groups=list(self.groups[1:]); box=tk.Listbox(dlg,bg=PANEL,fg=FG,width=42,height=14,exportselection=False); box.pack(fill='both',expand=True,padx=8,pady=8)
