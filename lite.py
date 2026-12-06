@@ -322,7 +322,7 @@ class App:
                 if target.exists(): shutil.copy2(target,BASE/'previous-shortcut.py')
                 shutil.copy2(current,target)
             dest=Path.home()/'.local/share/applications/turk-live.desktop'; dest.parent.mkdir(parents=True,exist_ok=True)
-            dest.write_text('[Desktop Entry]\\nName=Turk Live Lite\\nExec=python3 "'+str(target)+'"\\nIcon=video-display\\nType=Application\\nTerminal=false\\nCategories=AudioVideo;\\n')
+            dest.write_text('[Desktop Entry]\nName=Turk Live Lite\nExec=python3 "'+str(target)+'"\nIcon=video-display\nType=Application\nTerminal=false\nCategories=AudioVideo;\n')
             messagebox.showinfo('Turk Live Lite',rtl('تم إنشاء الاختصار في قائمة التطبيقات'))
         except OSError: messagebox.showerror('Turk Live Lite',rtl('تعذر إنشاء الاختصار'))
     def update_app(self):
