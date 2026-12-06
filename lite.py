@@ -3,13 +3,15 @@
 import os, re, sqlite3, subprocess, threading, queue, urllib.request, urllib.parse, tkinter as tk
 from tkinter import ttk, messagebox, simpledialog
 from pathlib import Path
-import ctypes, json, socket, unicodedata
+import ctypes, json, socket, unicodedata, sys, shutil, hashlib
 from functools import lru_cache
 
 # Change the appearance here without rebuilding the application.
 NAME='Turk Live Lite | تورك لايف'
 BG='#101722'; PANEL='#1b2939'; FG='#f2f6ff'; ACCENT='#327fa8'; MUTED='#a8bed1'
 PAGE=100
+VERSION='1.2'
+UPDATE_URL='https://turknet.live/lite.py'
 # Explicit Arabic shaping for legacy Tk, independent of external libraries.
 _forms={}
 for _cp in range(0xFB50,0xFF00):
@@ -69,12 +71,12 @@ def category(group,url):
 
 class App:
     def __init__(self,root):
-        self.root=root; root.title('Turk Live Lite'); root.geometry('1000x580'); root.minsize(640,400); root.configure(bg=BG)
-        self.db=connect(); self.events=queue.Queue(); self.busy=False; self.player=None; self.offset=0; self.rows=[]; self.groups=[]; self.job=None; self.playing=None; self.full=False; self.external=False; self.ipc=BASE/('mpv-'+str(os.getpid())+'.sock')
+        self.root=root; root.title('Turk Live Lite '+VERSION); root.geometry('1000x580'); root.minsize(640,400); root.configure(bg=BG)
+        self.db=connect(); self.events=queue.Queue(); self.busy=False; self.player=None; self.offset=0; self.rows=[]; self.groups=[]; self.job=None; self.playing=None; self.full=False; self.external=False; self.ipc=BASE/('mpv-'+str(os.getpid())+'.sock'); self.keyfile=BASE/('keys-'+str(os.getpid())+'.txt'); self.keyfile.write_text(''); self.keypos=0; self.hidejob=None; self.updating=False; self.lua=BASE/('remote-'+str(os.getpid())+'.lua'); self.remote_script()
         style=ttk.Style(root); style.theme_use('clam'); style.configure('Treeview',background=PANEL,fieldbackground=PANEL,foreground=FG,rowheight=29,borderwidth=0); style.configure('Treeview.Heading',background=BG,foreground=FG); style.map('Treeview',background=[('selected',ACCENT)])
         top=tk.Frame(root,bg=BG); self.top=top; top.pack(fill='x',padx=12,pady=8)
         tk.Label(top,text=rtl(NAME),bg=BG,fg=FG,font=('Sans',18,'bold')).pack(side='right')
-        self.button(top,'إضافة اشتراك',self.source).pack(side='left',padx=3); self.button(top,'تحديث',self.refresh).pack(side='left',padx=3)
+        self.button(top,'إضافة اشتراك',self.source).pack(side='left',padx=3); self.button(top,'تحديث القائمة',self.refresh).pack(side='left',padx=3); self.button(top,'الإعدادات',self.settings).pack(side='left',padx=3)
         nav=tk.Frame(root,bg=BG); self.nav=nav; nav.pack(fill='x',padx=12)
         self.kind=tk.StringVar(value='المباشر'); self.search=tk.StringVar()
         for k in ('المباشر','الأفلام','المسلسلات','المفضلة'):
@@ -86,16 +88,16 @@ class App:
         self.groupbox=tk.Listbox(left,bg=PANEL,fg=FG,selectbackground=ACCENT,relief='flat',highlightthickness=0,exportselection=False); self.groupbox.pack(side='left',fill='both',expand=True); gs=ttk.Scrollbar(left,command=self.groupbox.yview); gs.pack(side='right',fill='y'); self.groupbox.configure(yscrollcommand=gs.set); self.groupbox.bind('<<ListboxSelect>>',lambda e:self.reset())
         self.tree=ttk.Treeview(right,columns=('name','group'),show='headings',selectmode='browse'); self.tree.heading('name',text=rtl('القناة / المحتوى')); self.tree.heading('group',text=rtl('الفئة')); self.tree.column('name',width=240,anchor='e'); self.tree.column('group',width=90,anchor='e'); self.tree.pack(side='left',fill='both',expand=True); ts=ttk.Scrollbar(right,command=self.tree.yview); ts.pack(side='right',fill='y'); self.tree.configure(yscrollcommand=ts.set); self.tree.bind('<Double-1>',lambda e:self.play()); self.tree.bind('<Return>',lambda e:self.play())
         video=tk.Frame(body,bg=BG); self.video=video; body.add(video,minsize=190)
-        self.now=tk.StringVar(value='Turk Live Lite'); tk.Label(video,textvariable=self.now,bg=BG,fg=FG,wraplength=300).pack(fill='x',pady=3)
+        self.now=tk.StringVar(value='Turk Live Lite'); self.nowlabel=tk.Label(video,textvariable=self.now,bg=BG,fg=FG,wraplength=300); self.nowlabel.pack(fill='x',pady=3)
         self.screen=tk.Frame(video,bg='black',width=300,height=220); self.screen.pack(fill='both',expand=True)
-        controls=tk.Frame(video,bg=BG); controls.pack(fill='x')
+        controls=tk.Frame(video,bg=BG); self.controls=controls; controls.pack(fill='x')
         for label,cmd in [('◀',lambda:self.zap(-1)),('▶',lambda:self.zap(1)),('⏯',lambda:self.send(['cycle','pause'])),('−',lambda:self.send(['add','volume',-5])),('+',lambda:self.send(['add','volume',5])),('⛶',self.fullscreen),('■',self.stop)]:
             self.button(controls,label,cmd).pack(side='left',expand=True,fill='x')
-        self.button(video,'نافذة مستقلة / مدمجة',self.toggle_external).pack(fill='x')
+        self.modebutton=self.button(video,'نافذة مستقلة / مدمجة',self.toggle_external); self.modebutton.pack(fill='x')
         foot=tk.Frame(root,bg=BG); self.foot=foot; foot.pack(fill='x',padx=12,pady=(0,8)); self.status=tk.StringVar(value=rtl('جاهز')); tk.Label(foot,textvariable=self.status,bg=BG,fg=MUTED).pack(side='left');
         for label,cmd in [('تشغيل',self.play),('♡',self.favorite),('صفحة تالية',lambda:self.page(1)),('صفحة سابقة',lambda:self.page(-1))]: self.button(foot,label,cmd).pack(side='right',padx=3)
-        self.loadgroups(); self.show(); root.after(150,self.poll); root.protocol('WM_DELETE_WINDOW',self.close); root.bind('<Escape>',lambda e:self.back()); root.bind('<Prior>',lambda e:self.zap(-1)); root.bind('<Next>',lambda e:self.zap(1))
-    def button(self,parent,text,cmd): return tk.Button(parent,text=rtl(text),command=cmd,bg=PANEL,fg=FG,activebackground=ACCENT,activeforeground=FG,relief='flat',padx=10,pady=5)
+        self.loadgroups(); self.show(); root.after(150,self.poll); root.protocol('WM_DELETE_WINDOW',self.close); root.bind('<Escape>',lambda e:self.back()); root.bind('<Prior>',lambda e:self.zap(-1)); root.bind('<Next>',lambda e:self.zap(1)); root.bind('<Up>',lambda e:self.remote_key(e,'prev')); root.bind('<Down>',lambda e:self.remote_key(e,'next')); root.bind('<Left>',lambda e:self.remote_key(e,'minus')); root.bind('<Right>',lambda e:self.remote_key(e,'plus')); root.bind('<Return>',lambda e:self.remote_key(e,'enter')); root.bind('<Motion>',lambda e:self.reveal() if self.full else None); root.after(100,self.read_keys)
+    def button(self,parent,text,cmd): return tk.Button(parent,text=rtl(text),command=cmd,bg=PANEL,fg=FG,activebackground=ACCENT,activeforeground=FG,relief='flat',padx=7,pady=3)
     def source(self):
         if self.busy: return
         dlg=tk.Toplevel(self.root); dlg.title('Turk Live Lite'); dlg.configure(bg=BG); dlg.transient(self.root); dlg.grab_set(); dlg.resizable(False,False)
@@ -163,7 +165,9 @@ class App:
         try:
             while True:
                 typ,val=self.events.get_nowait()
-                if typ=='progress': self.status.set(rtl(f'استيراد {val:,} عنصر'))
+                if typ=='update_ready': self.updating=False; self.apply_update(val)
+                elif typ=='update_error': self.updating=False; messagebox.showerror('Turk Live Lite',rtl('تعذر تحديث التطبيق: '+str(val)))
+                elif typ=='progress': self.status.set(rtl(f'استيراد {val:,} عنصر'))
                 elif typ=='done': self.busy=False; self.loadgroups(); self.reset(); self.status.set(rtl(f'تم استيراد {val:,} عنصر'))
                 else: self.busy=False; self.status.set(rtl('فشل الاستيراد؛ القائمة القديمة محفوظة')); messagebox.showerror('Turk Live Lite',rtl('تعذر تحميل القائمة: '+str(val)))
         except queue.Empty: pass
@@ -200,7 +204,7 @@ class App:
             except subprocess.TimeoutExpired: self.player.kill(); self.player.wait()
         self.player=None; self.ipc.unlink(missing_ok=True); self.playing=None; self.now.set('Turk Live Lite')
     def close(self):
-        self.stop(); self.db.close(); self.root.destroy()
+        self.stop(); self.db.close(); self.keyfile.unlink(missing_ok=True); self.lua.unlink(missing_ok=True); self.root.destroy()
     def back(self):
         if self.full: self.fullscreen()
         else: self.stop()
@@ -209,8 +213,10 @@ class App:
             self.send(['cycle','fullscreen']); return
         self.full=not self.full
         if self.full:
-            self.body.forget(self.left); self.body.forget(self.right); self.top.pack_forget(); self.nav.pack_forget()
+            self.body.forget(self.left); self.body.forget(self.right); self.top.pack_forget(); self.nav.pack_forget(); self.foot.pack_forget(); self.reveal()
         else:
+            if self.hidejob: self.root.after_cancel(self.hidejob); self.hidejob=None
+            self.reveal(); self.foot.pack(fill='x',padx=12,pady=(0,8))
             self.top.pack(fill='x',padx=12,pady=8,before=self.body); self.nav.pack(fill='x',padx=12,before=self.body)
             self.body.add(self.left,before=self.video,width=175,minsize=100); self.body.add(self.right,before=self.video,width=290,minsize=150)
         self.root.attributes('-fullscreen',self.full)
@@ -224,11 +230,13 @@ class App:
             self.send(['set_property','pause',False])
         else:
             self.stop(); self.root.update_idletasks()
-            args=['mpv','--hwdec=auto','--force-window=yes','--no-terminal','--input-ipc-server='+str(self.ipc)]
+            args=['mpv','--hwdec=auto','--force-window=yes','--no-terminal','--input-ipc-server='+str(self.ipc),'--script='+str(self.lua)]
             if not self.external and os.environ.get('DISPLAY'): args+=['--wid='+str(self.screen.winfo_id())]
             try: self.player=subprocess.Popen(args+['--',r[3]],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             except OSError: messagebox.showerror('Turk Live Lite',rtl('تعذر تشغيل MPV')); return
-        self.playing=r; self.now.set(rtl(r[1]))
+        self.playing=r; self.now.set(rtl(r[1])); self.reveal()
+        try: (BASE/'last.txt').write_text(r[3]); os.chmod(BASE/'last.txt',0o600)
+        except OSError: pass
     def play(self):
         r=self.selected()
         if r: self.start(r)
@@ -249,6 +257,98 @@ class App:
             self.page(-1); target=len(self.rows)-1
         if 0<=target<len(self.rows):
             self.tree.selection_set(str(target)); self.tree.focus(str(target)); self.tree.see(str(target)); self.start(self.rows[target])
+    def remote_script(self):
+        # MPV has its own keyboard focus; send only fixed key names to Tk.
+        path=json.dumps(str(self.keyfile),ensure_ascii=False)
+        lines=['local path = '+path,'local function emit(key) local f=io.open(path,"a"); if f then f:write(key.."\\n"); f:close() end end']
+        for i,(key,action) in enumerate([('UP','prev'),('DOWN','next'),('PGUP','prev'),('PGDWN','next'),('LEFT','minus'),('RIGHT','plus'),('ENTER','enter'),('ESC','back'),('f','full'),('MOUSE_MOVE','motion')]):
+            lines.append('mp.add_forced_key_binding('+json.dumps(key)+', "turk'+str(i)+'", function() emit('+json.dumps(action)+') end)')
+        self.lua.write_text('\n'.join(lines))
+    def read_keys(self):
+        try:
+            with self.keyfile.open() as f:
+                f.seek(self.keypos); data=f.read(); self.keypos=f.tell()
+            for action in data.splitlines(): self.action(action)
+        except OSError: pass
+        self.root.after(100,self.read_keys)
+    def remote_key(self,event,action):
+        if isinstance(event.widget,(tk.Entry,ttk.Entry,tk.Listbox,ttk.Treeview)) and not self.full: return
+        self.action(action); return 'break'
+    def action(self,action):
+        if action=='prev': self.zap(-1)
+        elif action=='next': self.zap(1)
+        elif action=='minus': self.send(['add','volume',-5]); self.reveal()
+        elif action=='plus': self.send(['add','volume',5]); self.reveal()
+        elif action=='enter':
+            if self.playing and not self.external: self.fullscreen()
+        elif action=='back':
+            if self.external: self.send(['set_property','fullscreen',False]); self.root.lift(); self.root.focus_force()
+            elif self.full: self.fullscreen()
+            else: self.stop()
+        elif action=='full': self.fullscreen()
+        elif action=='motion' and self.full: self.reveal()
+    def reveal(self):
+        if self.hidejob: self.root.after_cancel(self.hidejob); self.hidejob=None
+        if not self.nowlabel.winfo_manager(): self.nowlabel.pack(fill='x',pady=3,before=self.screen)
+        if not self.controls.winfo_manager(): self.controls.pack(fill='x')
+        if not self.modebutton.winfo_manager(): self.modebutton.pack(fill='x')
+        if self.full: self.hidejob=self.root.after(5000,self.hide_controls)
+    def hide_controls(self):
+        self.hidejob=None
+        if self.full:
+            self.controls.pack_forget(); self.modebutton.pack_forget(); self.nowlabel.pack_forget()
+    def resume_last(self):
+        p=BASE/'last.txt'
+        if not p.exists(): return
+        r=self.db.execute('SELECT id,name,grp,url,kind FROM channels WHERE url=? LIMIT 1',(p.read_text(),)).fetchone()
+        if not r: return
+        self.search.set(''); self.switch(r[4])
+        if r[2] in self.groups:
+            self.groupbox.selection_clear(0,'end'); self.groupbox.selection_set(self.groups.index(r[2]))
+        self.offset=(self.db.execute('SELECT count(*) FROM channels WHERE kind=? AND grp=? AND id<?',(r[4],r[2],r[0])).fetchone()[0]//PAGE)*PAGE
+        self.show()
+        for i,row in enumerate(self.rows):
+            if row[0]==r[0]: self.tree.selection_set(str(i)); self.tree.see(str(i)); break
+        self.start(r[:4])
+    def settings(self):
+        dlg=tk.Toplevel(self.root); dlg.title('Turk Live Lite '+VERSION); dlg.configure(bg=BG); dlg.transient(self.root)
+        for label,cmd in [('تحديث التطبيق',self.update_app),('إنشاء اختصار',self.shortcut),('آخر قناة',self.resume_last),('إضافة اشتراك',self.source),('تحديث القوائم',self.refresh)]:
+            self.button(dlg,label,lambda cmd=cmd:(dlg.destroy(),cmd())).pack(fill='x',padx=15,pady=5)
+    def shortcut(self):
+        try:
+            target=Path.home()/'lite.py'
+            current=Path(__file__).resolve()
+            if current!=target.resolve():
+                if target.exists(): shutil.copy2(target,BASE/'previous-shortcut.py')
+                shutil.copy2(current,target)
+            dest=Path.home()/'.local/share/applications/turk-live.desktop'; dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_text('[Desktop Entry]\\nName=Turk Live Lite\\nExec=python3 "'+str(target)+'"\\nIcon=video-display\\nType=Application\\nTerminal=false\\nCategories=AudioVideo;\\n')
+            messagebox.showinfo('Turk Live Lite',rtl('تم إنشاء الاختصار في قائمة التطبيقات'))
+        except OSError: messagebox.showerror('Turk Live Lite',rtl('تعذر إنشاء الاختصار'))
+    def update_app(self):
+        if self.busy or self.updating: return
+        if not messagebox.askyesno('Turk Live Lite',rtl('فحص وتنزيل تحديث التطبيق من الموقع الرسمي؟')): return
+        self.updating=True
+        def work():
+            try:
+                req=urllib.request.Request(UPDATE_URL,headers={'Cache-Control':'no-cache','User-Agent':'TurkLiveLite/'+VERSION})
+                with urllib.request.urlopen(req,timeout=25) as f: data=f.read(1024*1024)
+                if not data.startswith(b'#!/usr/bin/env python3') or b'Turk Live Lite' not in data: raise ValueError('invalid file')
+                compile(data,'lite.py','exec')
+                self.events.put(('update_ready',data))
+            except Exception as e: self.events.put(('update_error',type(e).__name__))
+        threading.Thread(target=work,daemon=True).start()
+    def apply_update(self,data):
+        current=Path(__file__).resolve()
+        if data==current.read_bytes(): messagebox.showinfo('Turk Live Lite',rtl('أنت تستخدم آخر إصدار متاح')); return
+        if self.busy: messagebox.showinfo('Turk Live Lite',rtl('انتظر اكتمال تحديث القوائم')); return
+        if not messagebox.askyesno('Turk Live Lite',rtl('تم تنزيل التحديث. تثبيته وإعادة التشغيل؟')): return
+        target=Path.home()/'lite.py'; temp=target.with_suffix('.py.new')
+        try:
+            shutil.copy2(current,BASE/'previous.py'); temp.write_bytes(data); os.replace(temp,target)
+            subprocess.Popen([sys.executable,str(target)],start_new_session=True)
+            self.close()
+        except OSError: messagebox.showerror('Turk Live Lite',rtl('تعذر تثبيت التحديث'))
     def favorite(self):
         r=self.selected()
         if not r: return
