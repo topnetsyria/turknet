@@ -13,7 +13,7 @@ BG='#101722'; PANEL='#1b2939'; FG='#f2f6ff'; ACCENT='#327fa8'; MUTED='#a8bed1'
 PAGE=100
 BAR='#252b32'; BAR_HOVER='#364c56'; BAR_ACCENT='#39c3c9'
 QUALITY_MODES={'auto':None,'low':'min','medium':'1800000','hd':'3500000','high':'max'}
-VERSION='2.1.2'
+VERSION='2.1.3'
 UPDATE_URL='https://turknet.live/lite.py'
 LOGO64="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"
 # Explicit Arabic shaping for legacy Tk, independent of external libraries.
@@ -253,7 +253,7 @@ class App:
         self.leave_youtube()
         if self.full: self.fullscreen()
         self.stop(); self.home.pack_forget(); self.nav.pack_forget(); self.body.pack_forget(); self.foot.pack_forget(); self.on_home=False
-        self.yt_page=True; self.yt_kids=kids; self.yt_full=False; self.yt_limit=24; self.yt_last_title=''; self.yt_attempt=0
+        self.yt_page=True; self.yt_kids=kids; self.yt_full=False; self.yt_limit=12; self.yt_last_title=''; self.yt_attempt=0; self.yt_busy=False; self.yt_done=False; self.yt_failed=set(); self.yt_offset=0; self.yt_topic=''; self.yt_cache={}; self.yt_display_map=[]; self.yt_last_query=''
         self.yt_frame=tk.Frame(self.root,bg=BG); self.yt_frame.pack(fill='both',expand=True,padx=10,pady=5)
         bar=tk.Frame(self.yt_frame,bg=BG); self.yt_bar=bar; bar.pack(fill='x')
         tk.Label(bar,text='YouTube Kids • curated' if kids else 'YouTube Lite',fg='#ff7373',bg=BG,font=('Sans',16,'bold')).pack(side='right',padx=8)
@@ -262,33 +262,37 @@ class App:
         self.yt_label=tk.Label(self.yt_frame,textvariable=self.yt_note,bg=BG,fg=MUTED,wraplength=500); self.yt_label.pack(fill='x',pady=3)
         querybar=tk.Frame(self.yt_frame,bg=BG); self.yt_querybar=querybar; querybar.pack(fill='x',pady=4)
         self.yt_query=tk.StringVar()
-        entry=tk.Entry(querybar,textvariable=self.yt_query,bg=PANEL,fg=FG,insertbackground=FG,font=('Sans',12)); entry.pack(side='right',fill='x',expand=True); entry.bind('<Return>',lambda e:(self.youtube_search(),'break')[1])
+        entry=tk.Entry(querybar,textvariable=self.yt_query,bg=PANEL,fg=FG,insertbackground=FG,font=('Sans',12),justify='right'); entry.pack(side='right',fill='x',expand=True); entry.bind('<Return>',lambda e:(self.youtube_search(),'break')[1])
         self.button(querybar,'بحث',self.youtube_search).pack(side='right',padx=3)
         if kids:
-            self.yt_channel=tk.StringVar(value='@IftahYaSimsim')
-            ttk.Combobox(querybar,textvariable=self.yt_channel,values=('@IftahYaSimsim','@SesameStreet','@SuperSimpleSongs'),state='readonly',width=18).pack(side='left')
+            self.yt_channel=tk.StringVar(value='الكل')
+            ttk.Combobox(querybar,textvariable=self.yt_channel,values=('الكل','@IftahYaSimsim','@SesameStreet','@SuperSimpleSongs'),state='readonly',width=18).pack(side='left')
         self.yt_qvar=tk.StringVar(value=self.yt_quality)
         ttk.Combobox(querybar,textvariable=self.yt_qvar,values=('360','480','720'),state='readonly',width=5).pack(side='left')
         self.yt_topics=tk.Frame(self.yt_frame,bg=BG); self.yt_topics.pack(fill='x',pady=3)
         for label,query in [('مقترحات',''),('كرتون','كرتون'),('أناشيد','أناشيد'),('تعليم','تعليم')]: self.button(self.yt_topics,label,lambda q=query:self.youtube_topic(q)).pack(side='right',padx=2)
         self.button(self.yt_topics,'المزيد',self.youtube_more).pack(side='left',padx=2)
-        self.button(self.yt_topics,'مشابهة',self.youtube_related).pack(side='left',padx=2)
         area=tk.PanedWindow(self.yt_frame,bg=BG,sashwidth=4); self.yt_area=area; area.pack(fill='both',expand=True)
         left=tk.Frame(area,bg=PANEL); right=tk.Frame(area,bg=BG); self.yt_left=left; self.yt_right=right; area.add(left,minsize=160,width=310); area.add(right,minsize=200)
-        self.yt_list=tk.Listbox(left,bg=PANEL,fg=FG,selectbackground=ACCENT,exportselection=False,font=('Sans',10)); self.yt_list.pack(side='left',fill='both',expand=True); sb=ttk.Scrollbar(left,command=self.yt_list.yview); sb.pack(side='right',fill='y'); self.yt_list.configure(yscrollcommand=sb.set)
+        self.yt_list=tk.Listbox(left,bg=PANEL,fg=FG,selectbackground=ACCENT,exportselection=False,font=('Sans',10)); self.yt_list.pack(side='left',fill='both',expand=True); sb=ttk.Scrollbar(left,command=self.yt_list.yview); sb.pack(side='right',fill='y'); self.yt_list.configure(yscrollcommand=lambda a,b:(sb.set(a,b),self.youtube_scroll(a,b)))
         self.yt_list.bind('<Double-1>',lambda e:self.youtube_play()); self.yt_list.bind('<Return>',lambda e:(self.youtube_play(),'break')[1])
         self.yt_screen=tk.Frame(right,bg='black',width=320,height=220); self.yt_screen.pack(fill='both',expand=True)
         dock=tk.Frame(right,bg=BAR); dock.pack(fill='x')
-        for label,cmd in [('▶',self.youtube_play),('⏯',lambda:self.send(['cycle','pause'])),('−',lambda:self.send(['add','volume',-5])),('+',lambda:self.send(['add','volume',5])),('⛶',self.youtube_fullscreen),('■',self.youtube_stop)]: self.dock_button(dock,label,label,cmd).pack(side='left',expand=True,fill='x')
+        for label,cmd in [('▶',self.youtube_play),('⏯',lambda:self.send(['cycle','pause'])),('−',lambda:self.send(['add','volume',-5])),('+',lambda:self.send(['add','volume',5])),('⏭',self.youtube_next),('⛶',self.youtube_fullscreen),('■',self.youtube_stop)]: self.dock_button(dock,label,label,cmd).pack(side='left',expand=True,fill='x')
         self.youtube_search()
     def youtube_topic(self,q):
-        self.yt_query.set(q); self.youtube_search()
+        # Keep the real Unicode search term separate from its visual RTL rendering.
+        self.yt_topic=q; self.yt_query.set(''); self.youtube_search()
+    def youtube_scroll(self,a,b):
+        if not self.yt_page or self.yt_busy or self.yt_done or len(self.yt_rows)<8: return
+        if float(b)>=.90: self.root.after_idle(self.youtube_more)
     def youtube_more(self):
-        self.yt_limit=min(120,self.yt_limit+24); self.youtube_search(True)
-    def youtube_related(self):
-        if self.yt_last_title:
-            self.yt_query.set(self.yt_last_title[:70] if not self.yt_kids else ''); self.youtube_search()
-        else: self.youtube_search()
+        if not self.yt_page or self.yt_busy or self.yt_done or self.yt_offset>=120: return
+        self.youtube_search(True)
+    def youtube_next(self):
+        sel=self.yt_list.curselection(); i=sel[0]+1 if sel else 0
+        if i>=len(self.yt_rows): self.youtube_more(); return
+        self.yt_list.selection_clear(0,'end'); self.yt_list.selection_set(i); self.yt_list.see(i); self.youtube_play()
     def youtube_fullscreen(self):
         if not self.yt_page: return
         self.yt_full=not self.yt_full
@@ -304,39 +308,61 @@ class App:
     def youtube_search(self,more=False):
         if not self.yt_page: return
         exe=shutil.which('yt-dlp')
-        if not exe:
-            self.yt_note.set(rtl('أداة yt-dlp غير مثبتة؛ يلزم تثبيتها مرة واحدة')); return
-        if not more: self.yt_limit=24
-        limit=self.yt_limit
-        self.yt_serial+=1; serial=self.yt_serial; kids=self.yt_kids; query=self.yt_query.get().strip()
+        if not exe: self.yt_note.set(rtl('أداة yt-dlp غير مثبتة')); return
+        if more and (self.yt_busy or self.yt_done): return
+        if not more:
+            self.yt_offset=0; self.yt_done=False; self.yt_rows=[]; self.yt_list.delete(0,'end')
+            self.yt_last_query=self.yt_query.get().strip() or self.yt_topic
+        offset=self.yt_offset; count=12; query=self.yt_last_query; kids=self.yt_kids
         channel=self.yt_channel.get() if kids else ''
-        self.yt_note.set(rtl('جار البحث...')); self.yt_list.delete(0,'end'); self.yt_rows=[]
+        self.yt_serial+=1; serial=self.yt_serial; self.yt_busy=True
+        self.yt_note.set(rtl('جار تحميل المقترحات...'))
         def worker():
+            rows=[]; errors=[]; seen=set()
             try:
-                source='https://www.youtube.com/'+channel+'/videos' if kids else 'ytsearch'+str(limit)+':'+(query or 'فيديوهات عربية متنوعة تعليم وترفيه')
-                args=[exe,'--flat-playlist','--dump-json','--skip-download','--playlist-end',str(limit),'--no-warnings','--',source]
-                output=subprocess.run(args,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=65)
-                rows=[]
-                for line in output.stdout.splitlines():
-                    try: e=json.loads(line)
-                    except ValueError: continue
-                    if not e: continue
-                    vid=e.get('id',''); title=e.get('title','')
-                    if not re.fullmatch(r'[A-Za-z0-9_-]{11}',vid) or not title: continue
-                    if e.get('live_status') in ('is_live','is_upcoming') or e.get('availability') in ('private','subscriber_only','premium_only','needs_auth'): continue
-                    if kids and query and not any(word.casefold() in title.casefold() for word in query.split()): continue
-                    rows.append((vid,title))
-                error='' if rows or output.returncode==0 else (output.stderr.strip().splitlines() or ['yt-dlp failed'])[-1][:250]
-                self.events.put(('yt_results',(serial,rows,error)))
-            except (OSError,ValueError,subprocess.SubprocessError) as exc: self.events.put(('yt_results',(serial,[],str(exc)[:250])))
+                if kids:
+                    channels=['@IftahYaSimsim','@SesameStreet','@SuperSimpleSongs'] if channel=='الكل' else [channel]
+                    sources=['https://www.youtube.com/'+ch+'/videos' for ch in channels]
+                else:
+                    term=query or 'فيديوهات عربية متنوعة'
+                    sources=['ytsearch'+str(offset+count)+':'+term]
+                for source in sources:
+                    args=[exe,'--flat-playlist','--dump-json','--skip-download','--playlist-start',str(offset+1),'--playlist-end',str(offset+count),'--no-warnings','--',source]
+                    try: output=subprocess.run(args,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=30)
+                    except (OSError,subprocess.SubprocessError) as exc: errors.append(str(exc)); continue
+                    if output.returncode: errors.extend(output.stderr.strip().splitlines()[-1:])
+                    for line in output.stdout.splitlines():
+                        try: e=json.loads(line)
+                        except ValueError: continue
+                        if not isinstance(e,dict): continue
+                        vid=e.get('id') or ''; title=e.get('title') or ''
+                        if not re.fullmatch(r'[A-Za-z0-9_-]{11}',vid) or not title or vid in seen: continue
+                        if e.get('live_status') in ('is_live','is_upcoming') or e.get('availability') in ('private','subscriber_only','premium_only','needs_auth'): continue
+                        if kids and query:
+                            aliases={'كرتون':'cartoon animation sesame','أناشيد':'song songs music rhyme','تعليم':'learn learning educational alphabet'}
+                            terms=(query+' '+aliases.get(query,'')).casefold().split()
+                            if not any(word in title.casefold() for word in terms): continue
+                        rows.append((vid,title)); seen.add(vid)
+                # Interleave channels so the first screen is varied.
+                if kids and len(sources)>1 and rows: rows=rows[::3]+rows[1::3]+rows[2::3]
+                self.events.put(('yt_results',(serial,rows,errors[-1][:180] if errors and not rows else '',offset)))
+            except Exception as exc: self.events.put(('yt_results',(serial,[],str(exc)[:180],offset)))
         threading.Thread(target=worker,daemon=True).start()
     def youtube_results(self,result):
-        serial,rows,error=result
+        serial,rows,error,offset=result
         if not self.yt_page or serial!=self.yt_serial: return
-        self.yt_rows=rows; self.yt_list.delete(0,'end')
-        for vid,title in rows: self.yt_list.insert('end',rtl('▶ '+title))
-        if rows: self.yt_list.selection_set(0)
-        self.yt_note.set(rtl(error or ('اختر فيديو للتشغيل' if rows else 'لا توجد نتائج؛ جرّب بحثا آخر')))
+        self.yt_busy=False; self.yt_offset=offset+12
+        known={vid for vid,title in self.yt_rows}; added=0
+        for vid,title in rows:
+            if vid in known or vid in self.yt_failed: continue
+            known.add(vid); self.yt_rows.append((vid,title)); self.yt_list.insert('end',rtl('▶ '+title)); added+=1
+        if self.yt_rows and not self.yt_list.curselection(): self.yt_list.selection_set(0)
+        if not added and (not self.yt_kids or self.yt_offset>=120 or error): self.yt_done=True
+        if not self.yt_rows and self.yt_kids and self.yt_last_query and not error and self.yt_offset<48:
+            self.root.after(150,self.youtube_more); return
+        if not self.yt_rows:
+            self.yt_note.set(rtl('لا توجد نتائج مطابقة؛ اختر مقترحات أو قناة أخرى') if not error else error)
+        else: self.yt_note.set(rtl('اختر فيديو • مرر لأسفل للمزيد ('+str(len(self.yt_rows))+')'))
     def youtube_play(self):
         if not self.yt_page or not self.yt_list.curselection(): return
         exe=shutil.which('yt-dlp')
@@ -348,8 +374,10 @@ class App:
     def youtube_launch(self,vid,title):
         quality=self.yt_qvar.get(); quality=quality if quality in ('360','480','720') else '360'; self.yt_quality=quality
         fmt='best[height<='+quality+'][vcodec^=avc1]/bestvideo[height<='+quality+'][vcodec^=avc1]+bestaudio/best[height<='+quality+']/bestvideo[height<='+quality+']+bestaudio/worst'
-        if self.yt_attempt: fmt='worst[height<=480]/worstvideo[height<=480]+worstaudio/worst'
-        args=['mpv','--hwdec=auto','--force-window=yes','--ytdl=yes','--ytdl-format='+fmt,'--script='+str(self.lua),'--input-ipc-server='+str(self.ipc),'--wid='+str(self.yt_screen.winfo_id()),'--','ytdl://https://www.youtube.com/watch?v='+vid]
+        if self.yt_attempt==1: fmt='best[height<=480]/bestvideo[height<=480]+bestaudio/worst'
+        elif self.yt_attempt==2: fmt=None
+        args=['mpv','--hwdec=auto','--force-window=yes','--ytdl=yes','--script='+str(self.lua),'--input-ipc-server='+str(self.ipc),'--wid='+str(self.yt_screen.winfo_id()),'--','ytdl://https://www.youtube.com/watch?v='+vid]
+        if fmt: args.insert(1,'--ytdl-format='+fmt)
         try:
             with (BASE/'youtube.log').open('w',encoding='utf-8') as log:
                 self.player=subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
@@ -359,13 +387,17 @@ class App:
         if not self.yt_page or self.player is not p: return
         if p.poll() is not None:
             code=p.returncode; self.end_player()
-            if code and self.yt_attempt==0:
-                self.yt_attempt=1; self.ipc.unlink(missing_ok=True); self.youtube_launch(*self.yt_active); return
+            if code and self.yt_attempt<2:
+                self.yt_attempt+=1; self.ipc.unlink(missing_ok=True); self.youtube_launch(*self.yt_active); return
             if code:
+                self.yt_failed.add(self.yt_active[0])
+                for i,(vid,title) in enumerate(self.yt_rows):
+                    if vid==self.yt_active[0]: self.yt_list.itemconfigure(i,fg=MUTED); break
                 try:
                     lines=(BASE/'youtube.log').read_text(errors='replace').splitlines(); errors=[x for x in lines if 'error' in x.lower() or 'failed' in x.lower()]; self.yt_note.set((errors[-1] if errors else 'MPV exit '+str(code))[:220])
                 except OSError: self.yt_note.set('MPV exit '+str(code))
-            else: self.yt_note.set(rtl('انتهى الفيديو'))
+            else: self.yt_note.set(rtl('انتهى الفيديو • اختر الفيديو التالي'))
+            if len(self.yt_rows)<8 and not self.yt_done: self.youtube_more()
         else: self.root.after(2500,lambda:self.youtube_check(p))
     def youtube_stop(self):
         if self.yt_page: self.end_player(); self.ipc.unlink(missing_ok=True)
