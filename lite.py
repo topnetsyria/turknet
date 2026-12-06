@@ -49,11 +49,44 @@ class App:
         self.loadgroups(); self.show(); root.after(150,self.poll)
     def button(self,parent,text,cmd): return tk.Button(parent,text=text,command=cmd,bg=PANEL,fg=FG,activebackground=ACCENT,activeforeground=FG,relief='flat',padx=10,pady=5)
     def source(self):
-        u=simpledialog.askstring(NAME,'رابط M3U الكامل (HLS أو TS)',parent=self.root,show='*')
-        if not u: return
-        if urllib.parse.urlsplit(u.strip()).scheme not in ('http','https'): messagebox.showerror(NAME,'رابط HTTP أو HTTPS مطلوب'); return
         if self.busy: return
-        URL.write_text(u.strip()); os.chmod(URL,0o600); self.refresh()
+        dlg=tk.Toplevel(self.root); dlg.title('إضافة اشتراك'); dlg.configure(bg=BG); dlg.transient(self.root); dlg.grab_set(); dlg.resizable(False,False)
+        fields={}
+        old=urllib.parse.urlsplit(URL.read_text().strip()) if URL.exists() else None
+        q=urllib.parse.parse_qs(old.query) if old else {}
+        initial={'server':(old.scheme+'://'+old.netloc+old.path.rsplit('/',1)[0]) if old and old.path.endswith('/get.php') else '', 'username':q.get('username',[''])[0], 'password':q.get('password',[''])[0]}
+        for i,(key,label) in enumerate((('server','السيرفر (مع المنفذ)'),('username','اسم المستخدم'),('password','كلمة المرور'))):
+            tk.Label(dlg,text=label,bg=BG,fg=FG).grid(row=i,column=1,padx=10,pady=8,sticky='e')
+            e=tk.Entry(dlg,width=38,bg=PANEL,fg=FG,insertbackground=FG); e.grid(row=i,column=0,padx=10,pady=8); e.insert(0,initial[key]); fields[key]=e
+        visible=tk.BooleanVar(value=True)
+        def toggle(): fields['password'].configure(show='' if visible.get() else '*')
+        tk.Checkbutton(dlg,text='إظهار كلمة المرور',variable=visible,command=toggle,bg=BG,fg=FG,selectcolor=PANEL,activebackground=BG,activeforeground=FG).grid(row=3,column=0,sticky='w',padx=10)
+        fmt=tk.StringVar(value=q.get('output',['hls'])[0] if q.get('output',['hls'])[0] in ('hls','ts') else 'hls')
+        ttk.Combobox(dlg,textvariable=fmt,values=('hls','ts'),state='readonly',width=10).grid(row=3,column=1,padx=10)
+        def save():
+            server=fields['server'].get().strip().rstrip('/')
+            if '://' not in server: server='http://'+server
+            try:
+                p=urllib.parse.urlsplit(server)
+                if p.scheme not in ('http','https') or not p.hostname or p.username or p.password or p.query or p.fragment: raise ValueError()
+                _=p.port
+                user=fields['username'].get().strip(); pw=fields['password'].get().strip()
+                if not user or not pw: raise ValueError()
+            except ValueError:
+                messagebox.showerror(NAME,'تحقق من السيرفر واسم المستخدم وكلمة المرور',parent=dlg); return
+            endpoint=server if server.endswith('/get.php') else server+'/get.php'
+            u=endpoint+'?'+urllib.parse.urlencode({'username':user,'password':pw,'type':'m3u_plus','output':fmt.get()})
+            URL.write_text(u); os.chmod(URL,0o600); dlg.destroy(); self.refresh()
+        def m3u():
+            u=simpledialog.askstring(NAME,'رابط M3U الكامل',parent=dlg)
+            if not u: return
+            p=urllib.parse.urlsplit(u.strip())
+            if p.scheme not in ('http','https') or not p.hostname: messagebox.showerror(NAME,'رابط HTTP أو HTTPS مطلوب',parent=dlg); return
+            URL.write_text(u.strip()); os.chmod(URL,0o600); dlg.destroy(); self.refresh()
+        self.button(dlg,'حفظ واتصال',save).grid(row=4,column=1,padx=10,pady=12)
+        self.button(dlg,'إدخال رابط M3U كامل',m3u).grid(row=4,column=0,padx=10,pady=12,sticky='w')
+        fields['server'].focus_set()
+        dlg.bind('<Return>',lambda e:save())
     def refresh(self):
         if self.busy: return
         if not URL.exists(): self.source(); return
