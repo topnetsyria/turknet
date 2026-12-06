@@ -10,7 +10,26 @@ from functools import lru_cache
 NAME='Turk Live Lite | تورك لايف'
 BG='#101722'; PANEL='#1b2939'; FG='#f2f6ff'; ACCENT='#327fa8'; MUTED='#a8bed1'
 PAGE=100
-# Tk on older Linux does not shape Arabic or apply bidi itself.
+# Explicit Arabic shaping for legacy Tk, independent of external libraries.
+_forms={}
+for _cp in range(0xFB50,0xFF00):
+    _d=unicodedata.decomposition(chr(_cp)).split()
+    if len(_d)==2 and _d[0] in ('<isolated>','<initial>','<medial>','<final>'):
+        _forms.setdefault(chr(int(_d[1],16)),{})[_d[0][1:-1]]=chr(_cp)
+def _shape(s):
+    out=[]
+    for i,ch in enumerate(s):
+        f=_forms.get(ch,{})
+        if not f: out.append(ch); continue
+        p=i-1; n=i+1
+        while p>=0 and unicodedata.category(s[p])=='Mn': p-=1
+        while n<len(s) and unicodedata.category(s[n])=='Mn': n+=1
+        pf=_forms.get(s[p],{}) if p>=0 else {}
+        nf=_forms.get(s[n],{}) if n<len(s) else {}
+        prev=bool('initial' in pf and 'final' in f)
+        nxt=bool('initial' in f and 'final' in nf)
+        out.append(f.get('medial' if prev and nxt else 'final' if prev else 'initial' if nxt else 'isolated',ch))
+    return ''.join(out)
 try:
     _fb=ctypes.CDLL('libfribidi.so.0')
     _fb.fribidi_get_bidi_type.argtypes=[ctypes.c_uint32]
@@ -20,11 +39,15 @@ try:
 except (OSError,AttributeError): _fb=None
 @lru_cache(maxsize=4096)
 def rtl(s):
-    if not s or not _fb or not any(unicodedata.bidirectional(ch) in ('AL','R') for ch in s): return s
-    n=len(s); a=(ctypes.c_uint32*n)(*map(ord,s)); b=(ctypes.c_uint32*n)()
-    direction=ctypes.c_uint32(_fb.fribidi_get_bidi_type(ord(' ')))
-    if not _fb.fribidi_log2vis(a,n,ctypes.byref(direction),b,None,None,None): return s
-    return ''.join(map(chr,b)).replace('\ufeff','')
+    if not s or not any(unicodedata.bidirectional(ch) in ('AL','R') for ch in s): return s
+    shaped=_shape(s)
+    if _fb:
+        n=len(shaped); a=(ctypes.c_uint32*n)(*map(ord,shaped)); b=(ctypes.c_uint32*n)()
+        direction=ctypes.c_uint32(_fb.fribidi_get_bidi_type(ord(' ')))
+        if _fb.fribidi_log2vis(a,n,ctypes.byref(direction),b,None,None,None):
+            return ''.join(map(chr,b)).replace('\ufeff','')
+    # Preserve Latin words and digits while reversing Arabic runs.
+    return re.sub(r'[\u0590-\u08ff\ufb50-\ufdff\ufe70-\ufeff]+(?: +[\u0590-\u08ff\ufb50-\ufdff\ufe70-\ufeff]+)*',lambda m:m.group()[::-1],shaped)
 
 BASE=Path.home()/'.local/share/turk-live-lite'; BASE.mkdir(parents=True,exist_ok=True)
 os.chmod(BASE,0o700)
