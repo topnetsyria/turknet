@@ -3,14 +3,14 @@
 import os, re, sqlite3, subprocess, threading, queue, urllib.request, urllib.parse, tkinter as tk
 from tkinter import ttk, messagebox, simpledialog
 from pathlib import Path
-import ctypes, json, socket, unicodedata, sys, shutil, hashlib
+import ctypes, json, socket, unicodedata, sys, shutil, hashlib, time
 from functools import lru_cache
 
 # Change the appearance here without rebuilding the application.
 NAME='Turk Live Lite | تورك لايف'
 BG='#101722'; PANEL='#1b2939'; FG='#f2f6ff'; ACCENT='#327fa8'; MUTED='#a8bed1'
 PAGE=100
-VERSION='1.2'
+VERSION='1.3'
 UPDATE_URL='https://turknet.live/lite.py'
 # Explicit Arabic shaping for legacy Tk, independent of external libraries.
 _forms={}
@@ -61,6 +61,10 @@ def connect(path=DB):
     c.execute('CREATE TABLE IF NOT EXISTS channels(id INTEGER PRIMARY KEY,name TEXT,grp TEXT,url TEXT,kind TEXT)')
     c.execute('CREATE TABLE IF NOT EXISTS favorites(url TEXT PRIMARY KEY)')
     c.execute('CREATE INDEX IF NOT EXISTS category_idx ON channels(kind,grp,id)')
+    c.execute('CREATE TABLE IF NOT EXISTS history(url TEXT PRIMARY KEY,name TEXT,grp TEXT,kind TEXT,seen REAL,position REAL DEFAULT 0)')
+    c.execute('CREATE INDEX IF NOT EXISTS history_seen ON history(seen DESC)')
+    c.execute('CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY,name TEXT,source TEXT UNIQUE)')
+    c.commit()
     return c
 
 def category(group,url):
@@ -73,30 +77,40 @@ class App:
     def __init__(self,root):
         self.root=root; root.title('Turk Live Lite '+VERSION); root.geometry('1000x580'); root.minsize(640,400); root.configure(bg=BG)
         self.db=connect(); self.events=queue.Queue(); self.busy=False; self.player=None; self.offset=0; self.rows=[]; self.groups=[]; self.job=None; self.playing=None; self.full=False; self.external=False; self.ipc=BASE/('mpv-'+str(os.getpid())+'.sock'); self.keyfile=BASE/('keys-'+str(os.getpid())+'.txt'); self.keyfile.write_text(''); self.keypos=0; self.hidejob=None; self.updating=False; self.lua=BASE/('remote-'+str(os.getpid())+'.lua'); self.remote_script()
+        self.global_search=False; self.sleepjob=None; self.infojob=None; self.reconnect_count=0; self.manual_stop=True; self.started=0; self.last_position=0; self.last_duration=0; self.grid_favorites=False; self.auto_next=True; self.auto_retry=True; self.retryjob=None; self.last_saved=0
+        self.configfile=BASE/'preferences.json'
+        try:
+            prefs=json.loads(self.configfile.read_text()); self.auto_next=bool(prefs.get('auto_next',True)); self.auto_retry=bool(prefs.get('auto_retry',True)); self.grid_favorites=bool(prefs.get('grid',False))
+        except (OSError,ValueError): pass
+        if URL.exists():
+            old=URL.read_text().strip()
+            if old:
+                self.db.execute('INSERT OR IGNORE INTO accounts(name,source) VALUES(?,?)',('اشتراك 1',old)); self.db.commit()
         style=ttk.Style(root); style.theme_use('clam'); style.configure('Treeview',background=PANEL,fieldbackground=PANEL,foreground=FG,rowheight=29,borderwidth=0); style.configure('Treeview.Heading',background=BG,foreground=FG); style.map('Treeview',background=[('selected',ACCENT)])
         top=tk.Frame(root,bg=BG); self.top=top; top.pack(fill='x',padx=12,pady=8)
         tk.Label(top,text=rtl(NAME),bg=BG,fg=FG,font=('Sans',18,'bold')).pack(side='right')
         self.button(top,'إضافة اشتراك',self.source).pack(side='left',padx=3); self.button(top,'تحديث القائمة',self.refresh).pack(side='left',padx=3); self.button(top,'الإعدادات',self.settings).pack(side='left',padx=3)
         nav=tk.Frame(root,bg=BG); self.nav=nav; nav.pack(fill='x',padx=12)
         self.kind=tk.StringVar(value='المباشر'); self.search=tk.StringVar()
-        for k in ('المباشر','الأفلام','المسلسلات','المفضلة'):
+        for k in ('المباشر','الأفلام','المسلسلات','المفضلة','الأخيرة'):
             self.button(nav,k,lambda k=k:self.switch(k)).pack(side='right',padx=3)
-        entry=tk.Entry(nav,textvariable=self.search,bg=PANEL,fg=FG,insertbackground=FG,relief='flat',font=('Sans',12)); entry.pack(side='left',fill='x',expand=True,ipady=6); self.search.trace_add('write',self.debounce)
+        entry=tk.Entry(nav,textvariable=self.search,bg=PANEL,fg=FG,insertbackground=FG,relief='flat',font=('Sans',12)); entry.pack(side='left',fill='x',expand=True,ipady=6); self.search.trace_add('write',self.debounce); self.scopebutton=self.button(nav,'بحث محلي',self.search_scope); self.scopebutton.pack(side='left',padx=3)
         body=tk.PanedWindow(root,bg=BG,sashwidth=5); self.body=body; body.pack(fill='both',expand=True,padx=12,pady=9)
         left=tk.Frame(body,bg=PANEL); right=tk.Frame(body,bg=PANEL); body.add(left,width=175,minsize=100); body.add(right,width=290,minsize=150); self.left=left; self.right=right
         tk.Label(left,text=rtl('الفئات'),bg=PANEL,fg=MUTED).pack(fill='x',pady=5)
         self.groupbox=tk.Listbox(left,bg=PANEL,fg=FG,selectbackground=ACCENT,relief='flat',highlightthickness=0,exportselection=False); self.groupbox.pack(side='left',fill='both',expand=True); gs=ttk.Scrollbar(left,command=self.groupbox.yview); gs.pack(side='right',fill='y'); self.groupbox.configure(yscrollcommand=gs.set); self.groupbox.bind('<<ListboxSelect>>',lambda e:self.reset())
-        self.tree=ttk.Treeview(right,columns=('name','group'),show='headings',selectmode='browse'); self.tree.heading('name',text=rtl('القناة / المحتوى')); self.tree.heading('group',text=rtl('الفئة')); self.tree.column('name',width=240,anchor='e'); self.tree.column('group',width=90,anchor='e'); self.tree.pack(side='left',fill='both',expand=True); ts=ttk.Scrollbar(right,command=self.tree.yview); ts.pack(side='right',fill='y'); self.tree.configure(yscrollcommand=ts.set); self.tree.bind('<Double-1>',lambda e:self.play()); self.tree.bind('<Return>',lambda e:self.play())
+        self.tree=ttk.Treeview(right,columns=('name','group'),show='headings',selectmode='browse'); self.tree.heading('name',text=rtl('القناة / المحتوى')); self.tree.heading('group',text=rtl('الفئة')); self.tree.column('name',width=240,anchor='e'); self.tree.column('group',width=90,anchor='e'); self.tree.pack(side='left',fill='both',expand=True); ts=ttk.Scrollbar(right,command=self.tree.yview); ts.pack(side='right',fill='y'); self.tree.configure(yscrollcommand=ts.set); self.tree.bind('<Double-1>',lambda e:self.play()); self.tree.bind('<Return>',lambda e:self.play()); self.tree.bind('<Button-3>',lambda e:self.context_menu(e))
         video=tk.Frame(body,bg=BG); self.video=video; body.add(video,minsize=190)
-        self.now=tk.StringVar(value='Turk Live Lite'); self.nowlabel=tk.Label(video,textvariable=self.now,bg=BG,fg=FG,wraplength=300); self.nowlabel.pack(fill='x',pady=3)
+        self.now=tk.StringVar(value='Turk Live Lite'); self.nowlabel=tk.Label(video,textvariable=self.now,bg=BG,fg=FG,wraplength=300); self.nowlabel.pack(fill='x',pady=3); self.quality=tk.StringVar(value=''); self.qualitylabel=tk.Label(video,textvariable=self.quality,bg=BG,fg=MUTED); self.qualitylabel.pack(fill='x')
         self.screen=tk.Frame(video,bg='black',width=300,height=220); self.screen.pack(fill='both',expand=True)
         controls=tk.Frame(video,bg=BG); self.controls=controls; controls.pack(fill='x')
-        for label,cmd in [('◀',lambda:self.zap(-1)),('▶',lambda:self.zap(1)),('⏯',lambda:self.send(['cycle','pause'])),('−',lambda:self.send(['add','volume',-5])),('+',lambda:self.send(['add','volume',5])),('⛶',self.fullscreen),('■',self.stop)]:
+        for label,cmd in [('◀',lambda:self.zap(-1)),('▶',lambda:self.zap(1)),('⏯',lambda:self.send(['cycle','pause'])),('−',lambda:self.send(['add','volume',-5])),('+',lambda:self.send(['add','volume',5])),('▤',self.fullscreen),('⛶',self.fullscreen),('■',self.stop)]:
             self.button(controls,label,cmd).pack(side='left',expand=True,fill='x')
-        self.modebutton=self.button(video,'نافذة مستقلة / مدمجة',self.toggle_external); self.modebutton.pack(fill='x')
-        foot=tk.Frame(root,bg=BG); self.foot=foot; foot.pack(fill='x',padx=12,pady=(0,8)); self.status=tk.StringVar(value=rtl('جاهز')); tk.Label(foot,textvariable=self.status,bg=BG,fg=MUTED).pack(side='left');
+        self.modebutton=self.button(video,'نافذة مستقلة / مدمجة',self.toggle_external); self.modebutton.pack(fill='x'); self.extra=tk.Frame(video,bg=BG); self.extra.pack(fill='x'); self.seekvar=tk.DoubleVar(value=0); self.seeking=False; self.seekbar=ttk.Scale(self.extra,from_=0,to=100,variable=self.seekvar); self.seekbar.pack(fill='x'); self.seekbar.bind('<ButtonPress-1>',lambda e:setattr(self,'seeking',True)); self.seekbar.bind('<ButtonRelease-1>',self.seek_release); self.seekbar.pack_forget(); self.times=tk.StringVar(value=''); self.timelabel=tk.Label(self.extra,textvariable=self.times,bg=BG,fg=MUTED); self.timelabel.pack(fill='x'); self.timelabel.pack_forget(); self.extrabuttons=tk.Frame(self.extra,bg=BG); self.extrabuttons.pack(fill='x');
+        for label,cmd in [('لقطة',self.screenshot),('الصوت',lambda:self.tracks('audio')),('الترجمة',lambda:self.tracks('sub')),('النوم',self.sleep_timer)]: self.button(self.extrabuttons,label,cmd).pack(side='left',expand=True,fill='x')
+        foot=tk.Frame(root,bg=BG); self.foot=foot; foot.pack(fill='x',padx=12,pady=(0,8)); self.status=tk.StringVar(value=rtl('جاهز')); tk.Label(foot,textvariable=self.status,bg=BG,fg=MUTED).pack(side='left'); self.clock=tk.StringVar(); tk.Label(foot,textvariable=self.clock,bg=BG,fg=MUTED).pack(side='left',padx=5);
         for label,cmd in [('تشغيل',self.play),('♡',self.favorite),('صفحة تالية',lambda:self.page(1)),('صفحة سابقة',lambda:self.page(-1))]: self.button(foot,label,cmd).pack(side='right',padx=3)
-        self.loadgroups(); self.show(); root.after(150,self.poll); root.protocol('WM_DELETE_WINDOW',self.close); root.bind('<Escape>',lambda e:self.back()); root.bind('<Prior>',lambda e:self.zap(-1)); root.bind('<Next>',lambda e:self.zap(1)); root.bind('<Up>',lambda e:self.remote_key(e,'prev')); root.bind('<Down>',lambda e:self.remote_key(e,'next')); root.bind('<Left>',lambda e:self.remote_key(e,'minus')); root.bind('<Right>',lambda e:self.remote_key(e,'plus')); root.bind('<Return>',lambda e:self.remote_key(e,'enter')); root.bind('<Motion>',lambda e:self.reveal() if self.full else None); root.after(100,self.read_keys)
+        self.loadgroups(); self.show(); root.after(150,self.poll); root.protocol('WM_DELETE_WINDOW',self.close); root.bind('<Escape>',lambda e:self.back()); root.bind('<Prior>',lambda e:self.zap(-1)); root.bind('<Next>',lambda e:self.zap(1)); root.bind('<Up>',lambda e:self.remote_key(e,'prev')); root.bind('<Down>',lambda e:self.remote_key(e,'next')); root.bind('<Left>',lambda e:self.remote_key(e,'minus')); root.bind('<Right>',lambda e:self.remote_key(e,'plus')); root.bind('<Return>',lambda e:self.remote_key(e,'enter')); root.bind('<Motion>',lambda e:self.reveal() if self.full else None); root.after(100,self.read_keys); root.after(1500,self.monitor_player); root.after(1000,self.tick_clock)
     def button(self,parent,text,cmd): return tk.Button(parent,text=rtl(text),command=cmd,bg=PANEL,fg=FG,activebackground=ACCENT,activeforeground=FG,relief='flat',padx=7,pady=3)
     def source(self):
         if self.busy: return
@@ -126,13 +140,13 @@ class App:
                 messagebox.showerror('Turk Live Lite',rtl('تحقق من السيرفر واسم المستخدم وكلمة المرور'),parent=dlg); return
             endpoint=server if server.endswith('/get.php') else server+'/get.php'
             u=endpoint+'?'+urllib.parse.urlencode({'username':user,'password':pw,'type':'m3u_plus','output':fmt.get()})
-            URL.write_text(u); os.chmod(URL,0o600); dlg.destroy(); self.refresh()
+            dlg.destroy(); self.store_account(u)
         def m3u():
             u=simpledialog.askstring('Turk Live Lite',rtl('رابط M3U الكامل'),parent=dlg)
             if not u: return
             p=urllib.parse.urlsplit(u.strip())
             if p.scheme not in ('http','https') or not p.hostname: messagebox.showerror('Turk Live Lite',rtl('رابط HTTP أو HTTPS مطلوب'),parent=dlg); return
-            URL.write_text(u.strip()); os.chmod(URL,0o600); dlg.destroy(); self.refresh()
+            dlg.destroy(); self.store_account(u.strip())
         self.button(dlg,'حفظ واتصال',save).grid(row=4,column=1,padx=10,pady=12)
         self.button(dlg,'إدخال رابط M3U كامل',m3u).grid(row=4,column=0,padx=10,pady=12,sticky='w')
         fields['server'].focus_set()
@@ -172,9 +186,14 @@ class App:
                 else: self.busy=False; self.status.set(rtl('فشل الاستيراد؛ القائمة القديمة محفوظة')); messagebox.showerror('Turk Live Lite',rtl('تعذر تحميل القائمة: '+str(val)))
         except queue.Empty: pass
         self.root.after(150,self.poll)
-    def switch(self,k): self.kind.set(k); self.loadgroups(); self.reset()
+    def switch(self,k): self.kind.set(k); self.loadgroups(); self.reset(); self.tree.configure(displaycolumns=('name',) if k=='المفضلة' and self.grid_favorites else ('name','group'))
     def loadgroups(self):
-        k=self.kind.get(); sql='SELECT DISTINCT grp FROM channels WHERE '+('url IN (SELECT url FROM favorites)' if k=='المفضلة' else 'kind=?')+' ORDER BY grp'; self.groups=['الكل']+[r[0] for r in self.db.execute(sql,() if k=='المفضلة' else (k,))]; self.groupbox.delete(0,'end'); self.groupbox.insert('end',*[rtl(g) for g in self.groups]); self.groupbox.selection_set(0)
+        k=self.kind.get()
+        if k=='المفضلة': sql='SELECT DISTINCT grp FROM channels WHERE url IN (SELECT url FROM favorites) ORDER BY grp'; args=()
+        elif k=='الأخيرة': sql='SELECT DISTINCT grp FROM channels WHERE url IN (SELECT url FROM history) ORDER BY grp'; args=()
+        else: sql='SELECT DISTINCT grp FROM channels WHERE kind=? ORDER BY grp'; args=(k,)
+        self.groups=['الكل']+[r[0] for r in self.db.execute(sql,args)]
+        self.groupbox.delete(0,'end'); self.groupbox.insert('end',*[rtl(g) for g in self.groups]); self.groupbox.selection_set(0)
     def debounce(self,*_):
         if self.job: self.root.after_cancel(self.job)
         self.job=self.root.after(300,self.reset)
@@ -183,10 +202,17 @@ class App:
         if n>0 and len(self.rows)<PAGE: return
         self.offset=max(0,self.offset+n*PAGE); self.show()
     def show(self):
-        k=self.kind.get(); where=['url IN (SELECT url FROM favorites)' if k=='المفضلة' else 'kind=?']; args=[] if k=='المفضلة' else [k]; sel=self.groupbox.curselection()
-        if sel and sel[0]>0: where.append('grp=?'); args.append(self.groups[sel[0]])
+        k=self.kind.get(); sel=self.groupbox.curselection(); args=[]; where=[]
+        if self.global_search and self.search.get().strip(): pass
+        elif k=='المفضلة': where.append('url IN (SELECT url FROM favorites)')
+        elif k=='الأخيرة': where.append('url IN (SELECT url FROM history)')
+        else: where.append('kind=?'); args.append(k)
+        if not (self.global_search and self.search.get().strip()) and sel and sel[0]>0: where.append('grp=?'); args.append(self.groups[sel[0]])
         for word in self.search.get().split(): where.append('name LIKE ?'); args.append('%'+word+'%')
-        self.rows=self.db.execute('SELECT id,name,grp,url FROM channels WHERE '+' AND '.join(where)+' ORDER BY id LIMIT ? OFFSET ?',args+[PAGE,self.offset]).fetchall(); self.tree.delete(*self.tree.get_children())
+        order='(SELECT seen FROM history WHERE history.url=channels.url) DESC,id' if k=='الأخيرة' and not self.global_search else 'id'
+        if k=='المسلسلات' and not self.global_search: order='name COLLATE NOCASE,id'
+        self.rows=self.db.execute('SELECT id,name,grp,url FROM channels WHERE '+(' AND '.join(where) or '1')+' ORDER BY '+order+' LIMIT ? OFFSET ?',args+[PAGE,self.offset]).fetchall()
+        self.tree.delete(*self.tree.get_children())
         for i,(_,name,g,_) in enumerate(self.rows): self.tree.insert('','end',iid=str(i),values=(rtl(name),rtl(g)))
         if not self.busy: self.status.set(rtl(f'{self.offset+1 if self.rows else 0}–{self.offset+len(self.rows)} | {k}'))
     def selected(self):
@@ -198,11 +224,14 @@ class App:
             return True
         except OSError: return False
     def stop(self):
+        self.manual_stop=True
+        if self.retryjob: self.root.after_cancel(self.retryjob); self.retryjob=None
+        self.save_position()
         if self.player and self.player.poll() is None:
             self.player.terminate()
             try: self.player.wait(timeout=.35)
             except subprocess.TimeoutExpired: self.player.kill(); self.player.wait()
-        self.player=None; self.ipc.unlink(missing_ok=True); self.playing=None; self.now.set('Turk Live Lite')
+        self.player=None; self.ipc.unlink(missing_ok=True); self.playing=None; self.now.set('Turk Live Lite'); self.quality.set(''); self.seekbar.pack_forget(); self.timelabel.pack_forget()
     def close(self):
         self.stop(); self.db.close(); self.keyfile.unlink(missing_ok=True); self.lua.unlink(missing_ok=True); self.root.destroy()
     def back(self):
@@ -226,6 +255,7 @@ class App:
         self.now.set(rtl('نافذة مستقلة' if self.external else 'مشغل مدمج'))
         if r: self.start(r)
     def start(self,r):
+        self.save_position()
         if self.player and self.player.poll() is None and self.send(['loadfile',r[3],'replace']):
             self.send(['set_property','pause',False])
         else:
@@ -234,7 +264,7 @@ class App:
             if not self.external and os.environ.get('DISPLAY'): args+=['--wid='+str(self.screen.winfo_id())]
             try: self.player=subprocess.Popen(args+['--',r[3]],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             except OSError: messagebox.showerror('Turk Live Lite',rtl('تعذر تشغيل MPV')); return
-        self.playing=r; self.now.set(rtl(r[1])); self.reveal()
+        self.playing=r; self.now.set(rtl(r[1])); self.manual_stop=False; self.started=time.monotonic(); self.last_position=0; self.last_duration=0; self.last_saved=0; self.reconnect_count=0; self.reveal(); self.record_history(r)
         try: (BASE/'last.txt').write_text(r[3]); os.chmod(BASE/'last.txt',0o600)
         except OSError: pass
     def play(self):
@@ -292,11 +322,13 @@ class App:
         if not self.nowlabel.winfo_manager(): self.nowlabel.pack(fill='x',pady=3,before=self.screen)
         if not self.controls.winfo_manager(): self.controls.pack(fill='x')
         if not self.modebutton.winfo_manager(): self.modebutton.pack(fill='x')
+        if not self.qualitylabel.winfo_manager(): self.qualitylabel.pack(fill='x',before=self.screen)
+        if not self.extra.winfo_manager(): self.extra.pack(fill='x')
         if self.full: self.hidejob=self.root.after(5000,self.hide_controls)
     def hide_controls(self):
         self.hidejob=None
         if self.full:
-            self.controls.pack_forget(); self.modebutton.pack_forget(); self.nowlabel.pack_forget()
+            self.controls.pack_forget(); self.modebutton.pack_forget(); self.nowlabel.pack_forget(); self.qualitylabel.pack_forget(); self.extra.pack_forget()
     def resume_last(self):
         p=BASE/'last.txt'
         if not p.exists(): return
@@ -312,7 +344,7 @@ class App:
         self.start(r[:4])
     def settings(self):
         dlg=tk.Toplevel(self.root); dlg.title('Turk Live Lite '+VERSION); dlg.configure(bg=BG); dlg.transient(self.root)
-        for label,cmd in [('تحديث التطبيق',self.update_app),('إنشاء اختصار',self.shortcut),('آخر قناة',self.resume_last),('إضافة اشتراك',self.source),('تحديث القوائم',self.refresh)]:
+        for label,cmd in [('تحديث التطبيق',self.update_app),('إنشاء اختصار',self.shortcut),('آخر قناة',self.resume_last),('إضافة اشتراك',self.source),('تحديث القوائم',self.refresh),('الاشتراكات المحفوظة',self.accounts),('إعدادات التشغيل',self.playback_settings),('مؤقت النوم',self.sleep_timer),('تنظيف الكاش',self.clean_cache),('حالة الاشتراك',self.subscription_info)]:
             self.button(dlg,label,lambda cmd=cmd:(dlg.destroy(),cmd())).pack(fill='x',padx=15,pady=5)
     def shortcut(self):
         try:
@@ -349,6 +381,132 @@ class App:
             subprocess.Popen([sys.executable,str(target)],start_new_session=True)
             self.close()
         except OSError: messagebox.showerror('Turk Live Lite',rtl('تعذر تثبيت التحديث'))
+    def search_scope(self):
+        self.global_search=not self.global_search; self.scopebutton.configure(text=rtl('بحث عام' if self.global_search else 'بحث محلي')); self.reset()
+    def tick_clock(self):
+        self.clock.set(time.strftime('%H:%M')); self.root.after(1000,self.tick_clock)
+    def store_account(self,u):
+        old=self.db.execute('SELECT id FROM accounts WHERE source=?',(u,)).fetchone()
+        if not old:
+            n=self.db.execute('SELECT count(*) FROM accounts').fetchone()[0]+1
+            self.db.execute('INSERT INTO accounts(name,source) VALUES(?,?)',('اشتراك '+str(n),u)); self.db.commit()
+        URL.write_text(u); os.chmod(URL,0o600); self.refresh()
+    def accounts(self):
+        if self.busy: return
+        dlg=tk.Toplevel(self.root); dlg.title('Accounts'); dlg.configure(bg=BG); dlg.transient(self.root)
+        rows=self.db.execute('SELECT id,name,source FROM accounts ORDER BY id').fetchall()
+        for ident,name,source in rows:
+            row=tk.Frame(dlg,bg=BG); row.pack(fill='x',padx=8,pady=3)
+            self.button(row,name,lambda u=source:(dlg.destroy(),self.store_account(u))).pack(side='left',fill='x',expand=True)
+            def rename(i=ident,n=name):
+                v=simpledialog.askstring('Turk Live Lite',rtl('اسم الاشتراك'),initialvalue=n,parent=dlg)
+                if v: self.db.execute('UPDATE accounts SET name=? WHERE id=?',(v.strip(),i)); self.db.commit(); dlg.destroy(); self.accounts()
+            self.button(row,'تسمية',rename).pack(side='right')
+        self.button(dlg,'إضافة اشتراك',lambda:(dlg.destroy(),self.source())).pack(fill='x',padx=8,pady=5)
+    def subscription_info(self):
+        if not URL.exists(): messagebox.showinfo('Turk Live Lite',rtl('لا يوجد اشتراك محفوظ')); return
+        u=urllib.parse.urlsplit(URL.read_text().strip()); count=self.db.execute('SELECT count(*) FROM channels').fetchone()[0]
+        messagebox.showinfo('Turk Live Lite',rtl('السيرفر: '+str(u.hostname or '')+'\nالعناصر: '+str(count)+'\nانتهاء الاشتراك: غير متاح من قائمة M3U'))
+    def save_prefs(self):
+        self.configfile.write_text(json.dumps({'auto_next':self.auto_next,'auto_retry':self.auto_retry,'grid':self.grid_favorites}))
+    def playback_settings(self):
+        dlg=tk.Toplevel(self.root); dlg.title('Playback'); dlg.configure(bg=BG); dlg.transient(self.root)
+        options=[('تشغيل الحلقة التالية تلقائيا','auto_next'),('إعادة الاتصال تلقائيا','auto_retry'),('المفضلة: عرض مختصر','grid_favorites')]
+        for label,key in options:
+            v=tk.BooleanVar(value=getattr(self,key))
+            def change(k=key,val=v):
+                setattr(self,k,val.get()); self.save_prefs()
+                if k=='grid_favorites' and self.kind.get()=='المفضلة': self.switch('المفضلة')
+            cb=tk.Checkbutton(dlg,text=rtl(label),variable=v,command=change,bg=BG,fg=FG,selectcolor=PANEL,activebackground=BG,activeforeground=FG); cb.var=v; cb.pack(anchor='w',padx=15,pady=8)
+        self.button(dlg,'إغلاق',dlg.destroy).pack(fill='x',padx=10,pady=6)
+    def clean_cache(self):
+        rtl.cache_clear(); self.status.set(rtl('تم تنظيف ذاكرة العرض؛ الاشتراك محفوظ'))
+    def query_player(self,prop):
+        try:
+            with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as s:
+                s.settimeout(.12); s.connect(str(self.ipc)); s.sendall((json.dumps({'command':['get_property',prop],'request_id':1})+'\n').encode())
+                data=b''
+                while len(data)<262144:
+                    part=s.recv(4096)
+                    if not part: break
+                    data+=part
+                    while b'\n' in data:
+                        line,data=data.split(b'\n',1); obj=json.loads(line)
+                        if obj.get('request_id')==1: return obj.get('data')
+        except (OSError,ValueError): pass
+        return None
+    def record_history(self,r):
+        k=category(r[2],r[3])
+        row=self.db.execute('SELECT position FROM history WHERE url=?',(r[3],)).fetchone()
+        old=row[0] if row else 0
+        self.db.execute('INSERT OR REPLACE INTO history VALUES(?,?,?,?,?,?)',(r[3],r[1],r[2],k,time.time(),old)); self.db.commit()
+        self.resume_pending=old if k!='المباشر' and old>10 else 0
+        if self.resume_pending and not messagebox.askyesno('Turk Live Lite',rtl('متابعة من مكان التوقف؟')): self.resume_pending=0
+    def save_position(self):
+        if not self.playing or category(self.playing[2],self.playing[3])=='المباشر': return
+        pos=self.last_position
+        if pos>0 and self.last_duration>0:
+            if pos>=self.last_duration-10: pos=0
+            self.db.execute('UPDATE history SET position=? WHERE url=?',(pos,self.playing[3])); self.db.commit()
+    def seek_release(self,event):
+        self.seeking=False
+        if self.last_duration>0: self.send(['seek',self.seekvar.get(),'absolute-percent'])
+    def monitor_player(self):
+        try:
+            if self.playing and self.player:
+                vod=category(self.playing[2],self.playing[3])!='المباشر'
+                if self.player.poll() is not None:
+                    r=self.playing; elapsed=time.monotonic()-self.started
+                    ended=vod and self.last_duration>0 and self.last_position>=self.last_duration-15
+                    if ended:
+                        self.save_position(); self.manual_stop=True; self.player=None
+                        if self.auto_next and category(r[2],r[3])=='المسلسلات': self.zap(1)
+                    elif not self.manual_stop and self.auto_retry and self.reconnect_count<3:
+                        tries=self.reconnect_count+1; self.player=None; self.start(r); self.reconnect_count=tries
+                    else: self.player=None; self.quality.set(rtl('توقف البث'))
+                else:
+                    h=self.query_player('height'); w=self.query_player('width')
+                    if isinstance(h,(int,float)) and isinstance(w,(int,float)):
+                        q='4K' if h>=2160 else 'FHD' if h>=1080 else 'HD' if h>=720 else 'SD'
+                        self.quality.set(f'{q} | {int(w)} × {int(h)}')
+                        if time.monotonic()-self.started>25: self.reconnect_count=0
+                    if vod:
+                        pos=self.query_player('time-pos'); dur=self.query_player('duration')
+                        if isinstance(pos,(int,float)) and isinstance(dur,(int,float)) and dur>0:
+                            self.last_position=pos; self.last_duration=dur
+                            if getattr(self,'resume_pending',0)>0:
+                                self.send(['seek',self.resume_pending,'absolute']); self.resume_pending=0
+                            if not self.seekbar.winfo_manager(): self.seekbar.pack(fill='x',before=self.extrabuttons); self.timelabel.pack(fill='x',before=self.extrabuttons)
+                            if not self.seeking: self.seekvar.set(100*pos/dur)
+                            self.times.set(time.strftime('%H:%M:%S',time.gmtime(pos))+' / '+time.strftime('%H:%M:%S',time.gmtime(dur)))
+                            if time.monotonic()-self.last_saved>15: self.save_position(); self.last_saved=time.monotonic()
+                    else: self.seekbar.pack_forget(); self.timelabel.pack_forget()
+        finally: self.root.after(1800,self.monitor_player)
+    def screenshot(self):
+        if not self.playing: return
+        dest=Path.home()/'TurkLive-Screenshots'; dest.mkdir(exist_ok=True)
+        path=dest/(time.strftime('%Y%m%d-%H%M%S')+'.png')
+        if self.send(['screenshot-to-file',str(path),'video']): self.status.set(rtl('تم إرسال أمر التقاط الصورة'))
+    def tracks(self,kind):
+        tracks=self.query_player('track-list') or []
+        dlg=tk.Toplevel(self.root); dlg.title('Tracks'); dlg.configure(bg=BG); dlg.transient(self.root)
+        prop='aid' if kind=='audio' else 'sid'
+        self.button(dlg,'إيقاف',lambda:(self.send(['set_property',prop,'no']),dlg.destroy())).pack(fill='x',padx=10,pady=4)
+        for t in tracks:
+            if t.get('type')!=kind: continue
+            label=str(t.get('id'))+' '+str(t.get('lang',''))+' '+str(t.get('title',''))
+            self.button(dlg,label,lambda i=t.get('id'):(self.send(['set_property',prop,i]),dlg.destroy())).pack(fill='x',padx=10,pady=4)
+    def sleep_timer(self):
+        n=simpledialog.askinteger('Turk Live Lite',rtl('دقائق مؤقت النوم (0 للإلغاء)'),minvalue=0,maxvalue=720,parent=self.root)
+        if n is None: return
+        if self.sleepjob: self.root.after_cancel(self.sleepjob); self.sleepjob=None
+        if n: self.sleepjob=self.root.after(n*60000,self.stop)
+        self.status.set(rtl('تم ضبط مؤقت النوم' if n else 'تم إلغاء المؤقت'))
+    def context_menu(self,event):
+        iid=self.tree.identify_row(event.y)
+        if not iid: return
+        self.tree.selection_set(iid)
+        menu=tk.Menu(self.root,tearoff=0); menu.add_command(label=rtl('تشغيل'),command=self.play); menu.add_command(label=rtl('المفضلة'),command=self.favorite); menu.tk_popup(event.x_root,event.y_root)
     def favorite(self):
         r=self.selected()
         if not r: return
