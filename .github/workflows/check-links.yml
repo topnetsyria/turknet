@@ -29,10 +29,19 @@ jobs:
           jobSummary: true
       - name: Check YouTube channel and Adsterra privacy links
         run: |
-          for url in 'https://www.youtube.com/@turknetarabic' 'https://www.youtube.com/@turknetarabic/videos' 'https://adsterra.com/privacy-policy/'; do
+          adsterra_url='https://adsterra.com/privacy-policy/'
+          for url in 'https://www.youtube.com/@turknetarabic' 'https://www.youtube.com/@turknetarabic/videos' "$adsterra_url"; do
             echo "Checking $url"
-            curl --http1.1 --fail --location --silent --show-error \
+            if status=$(curl --http1.1 --fail --location --silent --show-error \
               --retry 2 --retry-all-errors --max-time 20 --output /dev/null \
               --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36' \
-              "$url"
+              --write-out '%{http_code}' "$url"); then
+              continue
+            fi
+            if [[ "$url" == "$adsterra_url" && "$status" == 403 ]]; then
+              echo "::warning::Adsterra denied automated access after retries (HTTP 403). Verify $url separately."
+              continue
+            fi
+            echo "::error::Unable to verify $url (HTTP $status)."
+            exit 1
           done
