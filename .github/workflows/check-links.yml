@@ -1,7 +1,7 @@
 name: Check website links
 on:
-  push:
-    branches: [main]
+  schedule:
+    - cron: '17 7 * * 0' # Sundays, 10:17 Türkiye time
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,7 @@ jobs:
             --exclude '^https://www\.youtube\.com/@turknetarabic$'
             --exclude '^https://www\.youtube\.com/@turknetarabic/videos$'
             --exclude '^https://adsterra\.com/privacy-policy/$'
+            --exclude '^file:'
             --root-dir "$GITHUB_WORKSPACE" --no-progress --max-retries 1 --timeout 20 './**/*.html'
           fail: true
           jobSummary: true

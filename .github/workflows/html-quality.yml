@@ -1,15 +1,7 @@
 name: HTML quality report
 
+# Automatic reporting is now part of site-check.yml. Keep manual access to this legacy report.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '*.html'
-      - '.github/workflows/html-quality.yml'
-  pull_request:
-    paths:
-      - '*.html'
-      - '.github/workflows/html-quality.yml'
   workflow_dispatch:
 
 permissions:
