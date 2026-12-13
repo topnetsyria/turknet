@@ -153,7 +153,29 @@ html[data-tn-theme="dark"] .apps .turk-live-vip h2,html[data-tn-theme="dark"] .t
         <li><div class="app-top"><img class="app-image" src="/assets/iptv/xt-v3.webp" width="112" height="112" alt="" loading="lazy" decoding="async"></div><h2><bdi>XT v3</bdi></h2><p>47.7 ميغابايت</p><a class="download" href="https://biif.uk/download/xt-v3" aria-label="تحميل XT v3 بصيغة APK">تحميل APK</a></li>
         <li><div class="app-top"><img class="app-image" src="/assets/iptv/ses-2023.webp" width="112" height="112" alt="" loading="lazy" decoding="async"></div><h2><bdi>SES 2023</bdi></h2><p>28.9 ميغابايت</p><a class="download" href="https://biif.uk/download/ses-2023" aria-label="تحميل SES 2023 بصيغة APK">تحميل APK</a></li>
       </ul>
-      
+      <section id="smart-tv-check" style="border:1px solid #b8d9e4;border-radius:15px;padding:16px;margin:16px 0;background:#fff;color:#163243">
+        <h2 style="margin:0 0 8px">📺 فحص الشاشة الذكية</h2>
+        <p>افتح هذه الصفحة من متصفح التلفزيون لمعرفة النظام والموديل إن أتاحهما المتصفح، وفحص توافق المشغّل.</p>
+        <button type="button" id="smart-tv-start" style="background:#075e75;color:white;border:0;border-radius:9px;padding:12px;font:inherit;cursor:pointer">ابدأ فحص الشاشة</button>
+        <div id="smart-tv-results" aria-live="polite" style="margin-top:12px;overflow-wrap:anywhere;word-wrap:break-word"></div>
+        <button type="button" id="smart-tv-remote" hidden style="padding:12px;font:inherit;margin-top:8px">اختبار الريموت: اضغط الأسهم أو OK</button>
+        <p id="smart-tv-key" aria-live="polite"></p>
+        <p style="font-size:.9rem">الفحص محلي في متصفحك ولا ترسل هذه الأداة النتائج إلى خادم. دعم الصيغ المعلن ليس ضماناً لتشغيل البث الفعلي.</p>
+      </section>
+      <script>
+      (function(){
+        var start=document.getElementById('smart-tv-start'), out=document.getElementById('smart-tv-results'), remote=document.getElementById('smart-tv-remote'), key=document.getElementById('smart-tv-key');
+        function line(label,value){var p=document.createElement('p');p.style.margin='5px 0';p.appendChild(document.createTextNode(label+': '+value));out.appendChild(p);}
+        start.onclick=function(){
+          out.innerHTML='';
+          var ua=navigator.userAgent||'', v=document.createElement('video'), model=ua.match(/(?:Model[\s\/:=]+)([A-Za-z0-9_.-]+)/i)||ua.match(/\b(Mxl[0-9]+[_A-Za-z0-9-]*)\b/i), brand=ua.match(/Vestel|Samsung|LG|Sony|Philips|Hisense|TCL|Panasonic/i), os=/Android/i.test(ua)?'Android (لا يعني بالضرورة Android TV)':/Tizen/i.test(ua)?'Tizen':/webOS|Web0S/i.test(ua)?'webOS':/HbbTV/i.test(ua)?'HbbTV (معيار تلفزيون، النظام غير مؤكد)':/Windows/i.test(ua)?'Windows':/Linux/i.test(ua)?'Linux (النظام الدقيق غير معروف)':'غير معروف';
+          function support(type){try{var r=v.canPlayType?v.canPlayType(type):'';return r==='probably'?'دعم مرجح':r==='maybe'?'دعم محتمل':'لا يعلن المتصفح عن دعم';}catch(e){return 'تعذر الفحص';}}
+          line('الشركة حسب المتصفح',brand?brand[0]:'غير معروفة');line('الموديل حسب المتصفح',model?model[1]:'المتصفح لا يكشف الموديل');line('النظام',os);line('دقة الشاشة',screen.width+' × '+screen.height);line('JavaScript','يعمل');line('HTML5 Video',v.canPlayType?'متاح':'غير متاح');line('HLS',support('application/vnd.apple.mpegurl'));line('MPEG-TS',support('video/mp2t'));line('MP4 H.264 / AAC',support('video/mp4; codecs="avc1.42E01E, mp4a.40.2"'));line('HEVC',support('video/mp4; codecs="hvc1"'));line('Media Source Extensions',window.MediaSource?'متاح':'غير متاح');line('تعريف المتصفح',ua||'غير متاح');remote.removeAttribute('hidden');
+        };
+        remote.onkeydown=function(e){e=e||window.event;key.textContent='آخر زر: '+(e.key||e.keyCode||'غير معروف');if(e.preventDefault)e.preventDefault();return false;};
+        remote.onclick=function(){remote.focus();key.textContent='اضغط الأسهم أو OK الآن';};
+      })();
+      </script>
     </div>
     <p style="text-align:center"><a href="/about.html">من نحن</a> <a href="/privacy-policy.html">سياسة الخصوصية</a></p>
 </main>
